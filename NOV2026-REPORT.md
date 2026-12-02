@@ -167,3 +167,10 @@ Run from the main session, scratch design `steinmetz-live-b` in `tmp` (closed af
 - Not run: `drc`, `report`, `libsearch` and `export` as standalone tasks. The pipeline already exercised DRC.
 
 Tests: 79 pass (`python -m unittest discover -s tests -t .`).
+
+### Fixed after the live checks (2026-12-02)
+
+- **Placement landing off target: fixed (`8f23585`).** Cause: after the restart Fusion was in **Push Violators** mode. A MOVE through a neighbour is deflected there and still reports status 0. Replaying the failing batch reproduced C4/C5/R1 at exactly the same wrong positions; in Ignore mode all parts land. `place.py` now reads the mode, switches to Ignore for its moves and restores the user's mode. On a fresh board in Push mode: 7/7 landed, pad check passed, mode restored to Push.
+- **Bend rollback leaving a wire: fixed (`e84fbc1`).** Cause: a point `RIPUP` over a pad picks the pad, reports status 0 and removes nothing. The bend route's 0.2 mm jog had its midpoint on C1's pad. Rollback now rips each wire at its midpoint, then its quarter points and ends, until `Wire.isValid` is false. Pipeline on a fresh board: 63 rollbacks, none failed, bends kept 6, routing **26.9 % → 53.8 % of all nets** (63.6 % of signal nets), 0 DRC errors.
+- **Found while debugging: Fusion's script output leak (`8f23585`).** The MCP server wraps `sys.stdout` once per call and never unwraps it. The chain grows by one per call, and after enough output every script returns an empty message (this is what blocked the agents last night). `execute()` now keeps the chain one deep; verified live.
+- Not reproduced: the earlier `Fusion and the model differ` airwire note. After the placement fix, Fusion's airwire length matched the model exactly (43.2 mm) on one run.
