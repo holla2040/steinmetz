@@ -202,6 +202,61 @@ class FusionSide(unittest.TestCase):
         self.assertEqual(len(s._wires), 1)
 
 
+class Paths(unittest.TestCase):
+    PATH = {"signal": "A", "layer": "top",
+            "steps": [[0, 0], [2, 0], {"layer": "bottom", "drill": 0.4}, [2, 3],
+                      {"layer": "top"}, [4, 3]]}
+
+    def test_plan_paths_normalizes_and_measures(self):
+        (p,) = route.plan_paths([self.PATH], make_live())
+        self.assertEqual(p["length"], 7.0)
+        self.assertEqual((p["start"], p["end"]), ("(0,0)", "(4,3)"))
+        self.assertEqual(p["steps"][2], {"layer": "bottom", "drill": 0.4, "diameter": 0.0})
+        self.assertEqual(p["styles"], [route.PATH])
+
+    def test_plan_paths_rejects_bad_input(self):
+        live = make_live()
+        bad = [
+            {"signal": "NOPE", "steps": [[0, 0], [1, 0]]},
+            {"signal": "A", "steps": [[0, 0]]},
+            {"signal": "A", "steps": [{"layer": "top"}, [1, 0]]},
+            {"signal": "A", "steps": [[0, 0], [0, 0]]},
+            {"signal": "A", "steps": [[0, 0], [1, 0], {"layer": "bottom"}]},
+            {"signal": "A", "steps": [[0, 0], "x"]},
+            {"signal": "A", "steps": [[0, 0], {"layer": "bottom"}]},
+        ]
+        for p in bad:
+            with self.assertRaises(ValueError, msg=repr(p)):
+                route.plan_paths([p], live)
+
+    def run_paths(self, board, paths):
+        live = {"signals": {s.name: {} for s in board._signals}}
+        return FusionSide.run_script(self, board, route.plan_paths(paths, live))
+
+    def test_clean_path_with_vias_is_kept(self):
+        board = fake_fusion.Board()
+        s = board.add_signal("A", [])
+        res = self.run_paths(board, [self.PATH])
+        r = res["results"][0]
+        self.assertTrue(r["kept"])
+        self.assertEqual((r["wires"], r["vias"], r["routed_length"]), (3, 2, 7.0))
+        self.assertEqual([w.layer for w in s._wires], [1, 304, 1])
+        self.assertEqual(len(s._vias), 2)
+
+    def test_failed_path_is_removed_with_its_vias(self):
+        board = fake_fusion.Board()
+        s = board.add_signal("A", [])
+        board.obstacles = [(2, 1.5)]                        # under the bottom segment
+        res = self.run_paths(board, [self.PATH])
+        r = res["results"][0]
+        self.assertFalse(r["kept"])
+        self.assertTrue(r["attempts"][0]["rolled_back"])
+        self.assertEqual(r["attempts"][0]["new_errors"][0]["x"], 2.0)
+        self.assertEqual((s._wires, s._vias), ([], []))
+        self.assertEqual(len(board.commands), 3)            # one RIPUP per wire
+        self.assertIsNone(res["abort"])
+
+
 class Rounds(unittest.TestCase):
     def reply(self, plan, kept, before, after):
         results = [dict(c, kept=k, attempts=[] if k else [{"style": 0, "rolled_back": True,

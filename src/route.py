@@ -5,6 +5,7 @@
     steinmetz route --only R4 C7         # only airwires touching these parts
     steinmetz route --nets "SPI_*"       # only these nets
     steinmetz route --dry-run            # show the plan, write nothing
+    steinmetz route --paths plan.json    # draw given paths (with vias), same check
     steinmetz route --ripup OUT LED_A    # unroute whole nets again
 
 What it is: a *draw-and-check* loop, not a router. Fusion's routing calls
@@ -37,6 +38,13 @@ Other measured facts handled here:
 * Only airwires whose two ends connect on one outer layer are candidates; nets
   with a pour or with hidden airwires are skipped unless asked for.
 
+**Given paths** (``--paths``, :func:`plan_paths`): when the planner - an agent
+or a person - supplies the geometry, each path (points and layer changes) is
+drawn with ``SignalRouting.route(RouteInput)`` and goes through the same DRC
+check and rollback (vias are removed with ``Via.deleteMe()``). The result says,
+per path, kept or which DRC errors at which positions it caused, which is what
+a planner needs to revise the path.
+
 Writes are unsaved. Nothing here saves the document.
 """
 from __future__ import annotations
@@ -57,6 +65,8 @@ STYLE_NAMES = {STRAIGHT: "straight", H_THEN_V: "horizontal-then-vertical",
                STRAIGHT_THEN_DIAG: "straight-then-diagonal",
                DIAG_THEN_STRAIGHT: "diagonal-then-straight"}
 BEND_STYLES = [STRAIGHT, STRAIGHT_THEN_DIAG, DIAG_THEN_STRAIGHT, H_THEN_V, V_THEN_H]
+PATH = -1                      # "style" of an explicit path (plan_paths)
+STYLE_NAMES[PATH] = "given path"
 
 
 def _part(contact: str | None) -> str | None:
@@ -116,7 +126,22 @@ def _keys(b):
                e.description)] += 1
     return c
 def _lengths(b):
-    return dict((s.name, s.totalLength) for s in _items(b.signals))
+    return dict((s.name, (s.totalLength, s.vias.count)) for s in _items(b.signals))
+def _layer(v, cu):
+    if v in (None, 'top'): return cu['top']
+    if v == 'bottom': return cu['bottom']
+    return int(v)
+def _draw_path(s, c, cu, width):
+    steps = c['steps']
+    ri = s.routing.createInput(_pt(steps[0][0], steps[0][1]), _layer(c.get('layer'), cu),
+                               _iu(c.get('width') or 0) or width)
+    for st in steps[1:]:
+        if isinstance(st, dict):
+            ri.changeLayer(_layer(st['layer'], cu), _iu(st.get('drill') or 0),
+                           _iu(st.get('diameter') or 0))
+        else:
+            ri.lineTo(_pt(st[0], st[1]))
+    return s.routing.route(ri)
 def _find(s, c):
     tol = 4          # internal units, about 0.01 um
     p, q = (_iu(c['x1']), _iu(c['y1'])), (_iu(c['x2']), _iu(c['y2']))
@@ -128,6 +153,7 @@ def _find(s, c):
     return None
 def run(_context):
     b = _board()
+    cu = _copper(b)
     plan, width = __PLAN__, _iu(__WIDTH__)
     t0 = time.time()
     pours = [(p, bool(p.fillVisible)) for s in _items(b.signals) for p in _items(s.polyPours)]
@@ -143,13 +169,17 @@ def run(_context):
         results.append(entry)
         if s is None:
             entry['skipped'] = 'no such signal'; continue
+        is_path = 'steps' in c
         for style in c['styles']:
-            aw = _find(s, c)
-            if aw is None:
+            aw = None if is_path else _find(s, c)
+            if aw is None and not is_path:
                 entry['skipped'] = 'airwire no longer present'; break
             before = _lengths(b)
             try:
-                r = s.routing.routeAirWires([aw], c['layer'], width, style)
+                if is_path:
+                    r = _draw_path(s, c, cu, width)
+                else:
+                    r = s.routing.routeAirWires([aw], c['layer'], width, style)
             except Exception as ex:
                 entry['attempts'].append({'style': style, 'error': str(ex)})
                 continue
@@ -163,13 +193,27 @@ def run(_context):
             if not new:
                 entry['kept'] = True; entry['style'] = style
                 entry['routed_length'] = round(routed, 4); entry['wires'] = len(wires)
+                entry['vias'] = len(vias)
                 entry['width'] = _mm(wires[0].width) if wires else None
                 base = now
                 break
+            # vias first: a deleted via leaves an airwire, then each wire is ripped
+            # up at its midpoint. If a via refuses (airwires out of date), rip the
+            # wires and try the vias again.
+            left = []
+            for v in vias:
+                try:
+                    v.deleteMe()
+                except Exception:
+                    left.append(v)
             cmds = ['RIPUP (%.5fmm %.5fmm);' % m for m in mids]
             res = _commands(b, cmds)
-            for v in vias:
-                v.deleteMe()
+            for v in left:
+                try:
+                    if v.isValid:
+                        v.deleteMe()
+                except Exception as ex:
+                    res.append({'command': 'Via.deleteMe', 'status': 2, 'messages': [str(ex)]})
             ripped = True
             ok = _lengths(b) == before
             entry['attempts'].append({
@@ -178,8 +222,9 @@ def run(_context):
                                 'y': e[4], 'description': e[5], 'count': n}
                                for e, n in sorted(new.items())]})
             if not ok:
-                abort = ('rollback of %s (%s-%s) did not restore the routed lengths; '
-                         'RIPUP results %r' % (c['signal'], c['start'], c['end'], res))
+                abort = ('rollback of %s (%s-%s) did not restore the routed lengths and '
+                         'via counts; RIPUP results %r'
+                         % (c['signal'], c['start'], c['end'], res))
                 break
         if abort:
             break
@@ -206,8 +251,11 @@ def route_stubs(bridge: FusionBridge, plan: list[dict], width: float = 0.0,
 
     Returns ``{"doc", "results", "abort", "airwires_before", "airwires_after",
     "errors_before", "errors_after", "drc_runs", "pours_refilled", "seconds"}``.
+    ``plan`` entries come from :func:`plan_stubs` (airwires) or
+    :func:`plan_paths` (explicit paths, possibly with vias); both kinds are
+    drawn, checked and rolled back the same way.
     Each result is the plan entry plus ``kept`` and either ``style``,
-    ``routed_length``, ``wires``, ``width`` (kept) or ``attempts`` - one per
+    ``routed_length``, ``wires``, ``vias``, ``width`` (kept) or ``attempts`` - one per
     style tried, with the new DRC errors that caused the rollback, or the
     error text when Fusion refused the route - or ``skipped``.
     ``abort`` is None unless a rollback could not be confirmed.
@@ -215,6 +263,62 @@ def route_stubs(bridge: FusionBridge, plan: list[dict], width: float = 0.0,
     script = (_ROUTE_SCRIPT.replace("__PLAN__", repr(plan))
               .replace("__WIDTH__", repr(float(width))))
     return bridge.run_json(boardapi._HELPERS + script, expect_doc)
+
+
+def plan_paths(paths: list[dict], live: dict) -> list[dict]:
+    """Validate explicit route paths and turn them into plan entries.
+
+    This is the call for an agent (or a person) that has planned the geometry:
+    Fusion's routing API draws whatever path it is given, so the planner
+    supplies the path and DRC is the check. Each path::
+
+        {"signal": "OUT", "layer": "top", "width": 0,
+         "steps": [[23.075, 11.365], [21.3, 11.365],
+                   {"layer": "bottom", "drill": 0.4},
+                   [22.6, 8.6], {"layer": "top"}, [30.65, 14.0]]}
+
+    ``steps`` starts with a point (mm); each further step is a point (a
+    straight wire to it on the current layer) or a layer change (a via at the
+    current point). ``layer`` is ``top``, ``bottom`` or a layer number;
+    ``width`` 0 means the net class width; ``drill`` 0 the class drill;
+    ``diameter`` 0 the design rules' annular ring. Raises ``ValueError``
+    naming the first bad path. Pure; no Fusion calls.
+    """
+    out = []
+    for k, p in enumerate(paths):
+        where = f"path {k} ({p.get('signal')!r})"
+        if p.get("signal") not in live["signals"]:
+            raise ValueError(f"{where}: no such signal on the board")
+        steps = p.get("steps") or []
+        is_pt = lambda s: (isinstance(s, (list, tuple)) and len(s) == 2
+                           and all(isinstance(v, (int, float)) for v in s))
+        if len(steps) < 2 or not is_pt(steps[0]):
+            raise ValueError(f"{where}: steps must start with a point and have a second step")
+        pts, clean = [], []
+        for s in steps:
+            if is_pt(s):
+                if pts and tuple(s) == pts[-1] and not isinstance(clean[-1], dict):
+                    raise ValueError(f"{where}: two consecutive points are equal")
+                pts.append((float(s[0]), float(s[1])))
+                clean.append([float(s[0]), float(s[1])])
+            elif isinstance(s, dict) and "layer" in s:
+                clean.append({"layer": s["layer"], "drill": float(s.get("drill") or 0),
+                              "diameter": float(s.get("diameter") or 0)})
+            else:
+                raise ValueError(f"{where}: a step must be [x, y] or {{'layer': ...}}")
+        if isinstance(clean[-1], dict):
+            raise ValueError(f"{where}: the path ends on a layer change")
+        if len(pts) < 2:
+            raise ValueError(f"{where}: needs at least two points")
+        length = sum(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+                     for a, b in zip(pts, pts[1:]))
+        out.append({"signal": p["signal"], "layer": p.get("layer", "top"),
+                    "width": float(p.get("width") or 0), "steps": clean,
+                    "x1": pts[0][0], "y1": pts[0][1], "x2": pts[-1][0], "y2": pts[-1][1],
+                    "start": f"({pts[0][0]:g},{pts[0][1]:g})",
+                    "end": f"({pts[-1][0]:g},{pts[-1][1]:g})",
+                    "length": round(length, 4), "styles": [PATH]})
+    return out
 
 
 def _akey(c: dict) -> tuple:
@@ -340,6 +444,10 @@ def main() -> int:
     ap.add_argument("--include-poured", action="store_true",
                     help="also route nets that have a pour (skipped by default)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and stop")
+    ap.add_argument("--paths", default=None, metavar="FILE",
+                    help="instead of airwires: draw the explicit paths in this JSON "
+                         "file (a list, or {\"paths\": [...]}; see plan_paths), "
+                         "DRC-check each and roll back the ones that fail")
     ap.add_argument("--ripup", nargs="+", default=[], metavar="NET",
                     help="instead of routing: unroute these nets completely")
     ap.add_argument("--doc", default=None, metavar="NAME",
@@ -368,11 +476,19 @@ def main() -> int:
                           args.layer, styles)
 
     plan = planner(live)
+    if args.paths:
+        with open(args.paths, encoding="utf-8") as f:
+            given = json.load(f)
+        try:
+            plan = plan_paths(given["paths"] if isinstance(given, dict) else given, live)
+        except ValueError as exc:
+            ap.error(str(exc))
     print(f"Document:   {live['doc']['name']}")
     print(f"Airwires:   {len(live['airwires'])} "
-          f"({boardapi.airwire_total(live):.1f} mm); {len(plan)} candidate(s) "
-          f"<= {args.max_length:g} mm"
-          + (f"; skipping nets {', '.join(sorted(skip))}" if skip else ""))
+          f"({boardapi.airwire_total(live):.1f} mm); "
+          + (f"{len(plan)} given path(s)" if args.paths else
+             f"{len(plan)} candidate(s) <= {args.max_length:g} mm"
+             + (f"; skipping nets {', '.join(sorted(skip))}" if skip else "")))
     if args.dry_run or not plan:
         for c in plan:
             print(f"  {c['signal']:<12} {c['start'] or '(copper)':<8} -> "
@@ -380,12 +496,16 @@ def main() -> int:
         print("Dry run: nothing written." if args.dry_run else "Nothing to route.")
         return 0
 
-    res = route_rounds(bridge, planner, args.width, expect_doc=args.doc)
+    if args.paths:
+        res = dict(route_stubs(bridge, plan, args.width, expect_doc=args.doc), rounds=1)
+    else:
+        res = route_rounds(bridge, planner, args.width, expect_doc=args.doc)
     for r in res["results"]:
         ends = f"{r['start'] or '(copper)'} -> {r['end'] or '(copper)'}"
         if r["kept"]:
             print(f"  kept     {r['signal']:<12} {ends:<20} {r['routed_length']:7.3f} mm  "
-                  f"{STYLE_NAMES[r['style']]}, layer {r['layer']}")
+                  f"{STYLE_NAMES[r['style']]}, layer {r['layer']}"
+                  + (f", {r['vias']} via(s)" if r.get("vias") else ""))
         elif r.get("skipped"):
             print(f"  skipped  {r['signal']:<12} {ends:<20} {r['skipped']}")
         else:

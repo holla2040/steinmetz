@@ -61,9 +61,55 @@ class Pour:
         self.fillVisible = True
 
 
+class Via:
+    def __init__(self, signal, at):
+        self.signal, self.center, self.isValid = signal, Pt(*at), True
+
+    def deleteMe(self):
+        self.signal._vias.remove(self)
+        self.isValid = False
+        return True
+
+
+class RouteInput:
+    def __init__(self, start, layer, width):
+        self.points, self.layer, self.width = [(start.x, start.y, layer)], layer, width
+        self.via_at = []
+
+    def lineTo(self, pt):
+        self.points.append((pt.x, pt.y, self.layer))
+        return self
+
+    def changeLayer(self, layer, drill=0, diameter=0):
+        self.via_at.append(self.points[-1][:2])
+        self.layer = layer
+        self.points.append(self.points[-1][:2] + (layer,))
+        return self
+
+
 class Routing:
     def __init__(self, signal):
         self.signal = signal
+
+    def createInput(self, start, layer, width=0):
+        return RouteInput(start, layer, width)
+
+    def route(self, ri):
+        s, board = self.signal, self.signal.board
+        if any(l in board.refuse_layers for _, _, l in ri.points):
+            raise RuntimeError("3 : layer is not a copper layer of this board")
+        rid = ("path", len(board.route_calls))
+        new = []
+        for p, q in zip(ri.points, ri.points[1:]):
+            if p[:2] != q[:2]:
+                w = Wire(p[:2], q[:2], ri.width or s.class_width)
+                w.route, w.layer = rid, p[2]
+                new.append(w)
+        vias = [Via(s, at) for at in ri.via_at]
+        s._wires += new
+        s._vias += vias
+        board.route_calls.append((s.name, "path"))
+        return types.SimpleNamespace(wires=Coll(new), vias=Coll(vias))
 
     def routeAirWires(self, airwires, layer, width, style):
         s, board = self.signal, self.signal.board
@@ -94,7 +140,8 @@ class Routing:
 class Signal:
     def __init__(self, board, name, class_width=80000):
         self.board, self.name, self.class_width = board, name, class_width
-        self._wires, self._airwires, self._pours = [], [], []
+        self._wires, self._airwires, self._pours, self._vias = [], [], [], []
+        self.vias = Coll(lambda: self._vias)
         self.wires = Coll(lambda: self._wires)
         self.airWires = Coll(lambda: self._airwires)
         self.polyPours = Coll(lambda: self._pours)
@@ -121,6 +168,9 @@ class Board:
         self.errors = Coll(lambda: self._errors())
         self.airWires = Coll(lambda: [a for s in self._signals for a in s._airwires])
         self.drc_runs, self.commands, self.route_calls = 0, [], []
+        self.layers = Coll([types.SimpleNamespace(name="Top", number=1),
+                            types.SimpleNamespace(name="Route16", number=16),
+                            types.SimpleNamespace(name="Bottom", number=304)])
         self.refuse_layers, self.ripup_works = set(), True
 
     def add_signal(self, name, airwires, pour=False):
@@ -192,7 +242,7 @@ def install(board: Board) -> dict:
                             s._wires.remove(w)
                             w.isValid = False
                             # once the whole route is gone it is an airwire again
-                            if not any(o.route == w.route for o in s._wires):
+                            if w.route[0] != "path" and                                     not any(o.route == w.route for o in s._wires):
                                 s._airwires.append(AirWire(s, w.route[0], w.route[1]))
                             break
                 for s in board._signals:
