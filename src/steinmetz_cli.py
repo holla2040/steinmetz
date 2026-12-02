@@ -6,6 +6,12 @@
     steinmetz place [place.py flags] # place the selected parts, e.g. --only U1 --rotate 45
     steinmetz screenshot [PATH]      # snapshot the board to the Fusion scratch dir
     steinmetz validate [flags]       # numpy engine vs scalar spec (read-only)
+    steinmetz airwires               # Fusion's airwires vs the placer's MST model (read-only)
+    steinmetz drc [--near REF...]    # run Fusion's DRC, attribute errors to parts
+    steinmetz route [flags]          # route short airwires, DRC-checked, rolled back on failure
+    steinmetz report [--json PATH]   # measured placement / routing / DRC quality
+    steinmetz libsearch TEXT         # search the library index (read-only)
+    steinmetz export status|pdf|cam  # PDF / CAM exports; never saves the design
 
 Everything after the task name is passed to the underlying tool unchanged, so
 ``steinmetz place --help`` shows the placer's own options. Installed as a console
@@ -30,6 +36,14 @@ TASKS = {
     "screenshot": ("Snapshot the board to a PNG in the Fusion scratch dir", "screenshot"),
     "validate": ("Check the numpy placement engine against the scalar spec "
                  "(read-only)", "scripts/validate_placevec.py"),
+    "airwires": ("Fusion's own airwires next to the placer's MST model (read-only)",
+                 "airwires"),
+    "drc": ("Run Fusion's design rule check and attribute errors to parts", "drc"),
+    "route": ("Route short same-layer airwires; DRC-check each, roll back failures",
+              "route"),
+    "report": ("Measured placement / routing / DRC quality of the board", "report"),
+    "libsearch": ("Search Fusion's library index for components (read-only)", "libsearch"),
+    "export": ("PDF and CAM exports of the active board (never saves)", "export"),
 }
 
 
