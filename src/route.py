@@ -20,7 +20,8 @@ Per airwire, inside one ``execute`` call:
 1. draw it with ``routeAirWires([airwire], layer, width, bendStyle)``;
 2. ``runDrc()``; compare the active errors with the list before the route;
 3. no new error -> keep. Any new error or warning -> roll back with one
-   ``RIPUP (x y);`` per new wire (at its midpoint) and try the next style.
+   point ``RIPUP (x y);`` per new wire (midpoint first, then other points on
+   the wire until ``Wire.isValid`` says it is gone) and try the next style.
 
 Why ``RIPUP``: ``Wire.deleteMe()`` is refused on a board linked to a schematic,
 and ``UNDO;`` is unusable here because ``runDrc()`` is itself an undo step. A
@@ -142,6 +143,42 @@ def _draw_path(s, c, cu, width):
         else:
             ri.lineTo(_pt(st[0], st[1]))
     return s.routing.route(ri)
+def _rip_points(w):
+    """Where to click a wire with RIPUP, best first: the midpoint, the quarter
+    points, then the ends (internal units). Ends come last because an end on a
+    pad may also be the end of a route that was kept; the length check after
+    the rollback catches that if it happens."""
+    sx, sy, ex, ey = w.startPoint.x, w.startPoint.y, w.endPoint.x, w.endPoint.y
+    at = lambda f: (sx + (ex - sx) * f, sy + (ey - sy) * f)
+    return [at(0.5), at(0.25), at(0.75), (ex, ey), (sx, sy)]
+def _rip_wires(b, wires):
+    """Remove each wire with point RIPUPs until Wire.isValid says it is gone.
+
+    A point RIPUP takes the object under the point, and over a pad that is the
+    pad: it reports status 0 and removes nothing. Measured 2026-12-02: a bend
+    route drew a 0.2 mm jog whose midpoint lay on C1's pad, so a midpoint-only
+    rollback left it on the board. Midpoints go first, for every wire (a shared
+    bend corner is only free once the other wire is gone), then the remaining
+    wires are tried at their other points."""
+    res, todo = [], [(w, _rip_points(w)) for w in wires]
+    for rnd in range(5):
+        left = []
+        for w, pts in todo:
+            if not w.isValid:
+                continue
+            if rnd >= len(pts):
+                left.append((w, pts)); continue
+            x, y = pts[rnd]
+            res += _commands(b, ['RIPUP (%.5fmm %.5fmm);' % (_mm(x), _mm(y))])
+            if w.isValid:
+                left.append((w, pts))
+        todo = left
+        if not todo:
+            break
+    for w, _ in todo:
+        res.append({'command': 'RIPUP (wire)', 'status': 2,
+                    'messages': ['wire still present after RIPUP at every point tried']})
+    return res
 def _find(s, c):
     tol = 4          # internal units, about 0.01 um
     p, q = (_iu(c['x1']), _iu(c['y1'])), (_iu(c['x2']), _iu(c['y2']))
@@ -184,8 +221,6 @@ def run(_context):
                 entry['attempts'].append({'style': style, 'error': str(ex)})
                 continue
             wires = _items(r.wires); vias = _items(r.vias)
-            mids = [(_mm((w.startPoint.x + w.endPoint.x) // 2),
-                     _mm((w.startPoint.y + w.endPoint.y) // 2)) for w in wires]
             routed = sum(_mm(w.length) for w in wires)
             b.runDrc(); drc_runs += 1
             now = _keys(b)
@@ -206,8 +241,7 @@ def run(_context):
                     v.deleteMe()
                 except Exception:
                     left.append(v)
-            cmds = ['RIPUP (%.5fmm %.5fmm);' % m for m in mids]
-            res = _commands(b, cmds)
+            res = _rip_wires(b, wires)
             for v in left:
                 try:
                     if v.isValid:
