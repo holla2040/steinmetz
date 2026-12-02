@@ -74,6 +74,65 @@ def run(_context):
     print("__CMD_START__" + json.dumps(out) + "__CMD_END__")
 '''
 
+# Internal units of the adsk.electron object model: every getter, setter and
+# point argument is an integer count of these (measured on 2707.1.23;
+# adsk.electron.Units.mm2u(1.0) == 320000). The MCP read tool returns the
+# document unit instead - never mix the two.
+IU_PER_MM = 320000
+
+_JSON_START, _JSON_END = "__SZ_JSON_START__", "__SZ_JSON_END__"
+
+# Prelude for object-API scripts run through FusionBridge.run_json. Names are
+# underscore-prefixed because Fusion executes every script in one shared,
+# persistent __main__ namespace.
+API_PRELUDE = '''import adsk.core, adsk.electron, json
+_E = adsk.electron
+_app = adsk.core.Application.get()
+_IU = 320000
+def _mm(u):
+    return round(u / float(_IU), 6)
+def _iu(mm):
+    return int(round(mm * _IU))
+def _pt(x_mm, y_mm):
+    return _E.EcadPoint2D.create(_iu(x_mm), _iu(y_mm))
+def _items(coll):
+    return [coll.item(i) for i in range(coll.count)]
+def _doc():
+    d = _app.activeDocument
+    return {"name": d.name, "type": d.objectType.split("::")[-1],
+            "modified": bool(d.isModified), "version": _app.version}
+def _expect(part):
+    name = _app.activeDocument.name
+    if part and part.lower() not in name.lower():
+        raise RuntimeError("active document is %r, expected a name containing %r; "
+                           "nothing was changed" % (name, part))
+def _board():
+    b = _E.Board.cast(_app.activeProduct)
+    if not b:
+        p = _app.activeProduct
+        raise RuntimeError("the active tab is not a board editor (%s)"
+                           % (p.objectType if p else None))
+    return b
+def _schematic():
+    s = _E.Schematic.cast(_app.activeProduct)
+    if not s:
+        p = _app.activeProduct
+        raise RuntimeError("the active tab is not a schematic editor (%s)"
+                           % (p.objectType if p else None))
+    return s
+def _commands(drawing, cmds, stop=False, rollback=False):
+    ci = drawing.createCommandInput()
+    ci.stopOnError = stop
+    ci.rollbackOnError = rollback
+    for c in cmds:
+        ci.add(c)
+    r = drawing.executeCommands(ci)
+    return [{"command": x.command, "status": x.status,
+             "messages": [m.text for m in x.messages]} for x in r.commandResults]
+def _emit(obj):
+    print("__SZ_JSON_START__" + json.dumps(obj) + "__SZ_JSON_END__")
+'''
+
 
 def default_gateway() -> str:
     """Windows host IP as seen from WSL2 *in NAT mode* = the default-route
@@ -304,6 +363,48 @@ class FusionBridge:
         if not payload.get("success", False):
             raise FusionError(payload.get("error") or payload.get("message") or payload)
         return payload
+
+    def run_json(self, body: str, expect_doc: str | None = None) -> Any:
+        """Run an object-API script inside Fusion and return what it ``_emit``s.
+
+        ``body`` must define ``def run(_context):`` and call ``_emit(obj)``
+        once; :data:`API_PRELUDE` is prepended (``_E``, ``_app``, ``_mm``,
+        ``_iu``, ``_pt``, ``_items``, ``_doc``, ``_board``, ``_schematic``,
+        ``_commands``). With ``expect_doc`` the script first checks that the
+        active document's name contains that text and raises before touching
+        anything otherwise - the guard against acting on the wrong open design.
+
+        The result is taken from the *last* marker pair in the output: after a
+        script-handler crash Fusion can deliver the crashed script's stdout at
+        the start of the next response.
+        """
+        guard = ("\n_expect(%r)\n" % expect_doc) if expect_doc else "\n"
+        msg = self.execute(API_PRELUDE + guard + body).get("message", "") or ""
+        if _JSON_START not in msg or _JSON_END not in msg:
+            raise FusionError(f"script produced no result: {msg[-500:]!r}")
+        return json.loads(msg.rsplit(_JSON_START, 1)[1].split(_JSON_END, 1)[0])
+
+    def active_document(self) -> dict:
+        """``{"name", "type", "modified", "version"}`` of Fusion's active tab."""
+        return self.run_json("def run(_context):\n    _emit(_doc())\n")
+
+    def api_features(self, names: list[str]) -> dict[str, bool]:
+        """Which ``adsk.electron`` members exist on this build.
+
+        ``names`` are ``"Class"`` or ``"Class.member"`` (``"Board.runDrc"``).
+        The preview API has removed members between builds, so new tools probe
+        before they depend on one.
+        """
+        body = "\n".join([
+            "def run(_context):",
+            "    out = {}",
+            f"    for n in {list(names)!r}:",
+            "        cls, _, member = n.partition('.')",
+            "        c = getattr(_E, cls, None)",
+            "        out[n] = c is not None and (not member or hasattr(c, member))",
+            "    _emit(out)",
+        ])
+        return self.run_json(body)
 
     def has_command_api(self) -> bool:
         """True when this Fusion build has ``EcadDrawing.executeCommands``.
