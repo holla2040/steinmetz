@@ -64,8 +64,18 @@ baseline screenshot to `C:\tmp\place_before.png` and create
 **Each iteration**
 1. Run `python src/place.py --rotate 90`; parse BEFORE and AFTER airwire from its
    output.
-2. Capture and VIEW a screenshot; confirm the result looks right (parts on-board,
-   no overlaps, airwire visibly shorter).
+2. Read the two lines `place.py` prints after its verify step (Insider builds
+   with the object API):
+   - `Fusion airwires, signal nets: <BEFORE> mm -> <AFTER> mm (model after: …)`
+     is Fusion's own ratsnest. It should match the model unless some nets
+     already have copper.
+   - `DRC (…): <n> -> <m> active error(s); <k> new, <j> of them within 3 mm of a
+     moved part.` is Fusion's design rule check. **`k` must be 0.** If the
+     placement introduced errors, they are listed with the nearest part; STOP
+     and report them (try a larger `--clearance` only if the user asked you to
+     tune). `steinmetz drc --near <refs>` repeats the check on its own.
+   Then capture and VIEW a screenshot as a second look (parts on-board,
+   airwire visibly shorter).
 3. Persist iteration count, starting airwire, and latest AFTER to
    `~/tmp/place_loop_state.json` (you lose memory between firings — read it back
    at the start of each firing).
@@ -84,8 +94,8 @@ un-terminated.
 
 **When converged**
 1. Capture the final board to `C:\tmp\place_after.png`.
-2. Report: starting vs final airwire (mm and %), iteration count, that no
-   clearance/edge violations remain, and the screenshot paths.
+2. Report: starting vs final airwire (mm and %), iteration count, the DRC
+   line of the last pass (no new errors), and the screenshot paths.
 3. Update `docs/PLACE.md` to match the current selection-only placer (90°
    rotation always on, always writes + verifies, clearance heuristic,
    GROUP-select input), replacing `docs/img/place-before.png` and

@@ -47,6 +47,7 @@ the cause. If a field is unknown, write "unknown".
 | Date/time | Fusion build | Project / tool | Write path | Editor | Last command(s) | Symptom | Visible? | Cleared by | Time lost |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-11-24, first run after a Windows restart | 2707.1.13 | steinmetz `steinmetz validate --only R9 R13` had just finished (ALL PASS); the block was found by the next script call | `executeCommands` for the earlier steps; `validate` itself is read only | Board (`temp brd`) | In order, each preceded by a script that activates `temp brd`: `steinmetz read`, `run-command` (`WINDOW FIT;`), `screenshot` twice (`WINDOW FIT;`, `EXPORT IMAGE 'C:/tmp/steinmetz_view.png' 150;`), `validate --only R9 R13`. All five exited 0. | Every following `fusion_mcp_execute` refused: "Cannot perform 'script' while a command dialog is open. Close the active dialog and retry." `electronics_read` kept working (ThomsonLint's board export still succeeded). hendley's `EDIT .S1;` and ThomsonLint's schematic and image exports were refused. | Yes: the owner reported an "Unroute" dialog open in Fusion. The owner did nothing in Fusion to open it; it appeared on its own. Which bridge call opened it is not yet isolated. | The owner closed the dialog by hand | A few minutes; three tools' runs failed and had to be repeated |
+| 2026-12-01 22:02 | 2707.1.23 | steinmetz, Nov2026 overnight run (session helper script) | object API through `fusion_mcp_execute` | Schematic (`temp sch`) active; Fusion had been restarted at 21:57 after a crash at 21:56 during another project's script | `app.documents.open(<DataFile 'steinmetz-nov2026-a' .fprj in project tmp>, True)`. That scratch design had been created and saved at 21:51, then moved/routed through the bridge and closed with `close(False)` (no save) at 21:52, four minutes before the crash. | The call never returned: `requests` read timeout after 180 s. After that `fusion_mcp_read {queryType: activeCommand}` and `fusion_mcp_execute` both timed out at 25 s. `Fusion360.exe` reported `Responding: True`. | Yes: a modal Qt window titled "Open recovery document instead?" owned by Fusion (found by listing the process's windows; nobody was at the machine). A separate "Fusion Error Report" window (`cer_dialog.exe`) from the crash was also open. | Not cleared by the agent: the run rules say to log and move on, and the bridge cannot answer a dialog. | All Fusion work of all three projects stopped from 22:02 until the dialog was answered |
 
 ## Sessions with no incident
 
@@ -60,6 +61,7 @@ the cause. If a field is unknown, write "unknown".
 | 2026-11-24 15:22 | 2707.1.13 | steinmetz bridge, native Windows, schematic write test | `executeCommands` | Schematic tab of a scratch design, six batches with a script probe after each: `ADD R-0603@holla 'R90' R0 (243.84 190.50);`, a second `ADD` ('R91'), `VALUE` x2, `NETROUTE N 2 R90 1 R91 1;` (two unconnected pins), `NETROUTE N 2 R90 2 R1 2;` (pin to named net 5V0), `SET CONFIRM YES; NETROUTE N 2 R91 1 R2 1;` (a true merge of `N$1` into GND). Every readback matched. `ui.activeCommand` was empty after every batch. | 0 |
 | 2026-11-24 15:22 | 2707.1.13 | same test, parts R92/R93 | `Electron.run` (legacy, forced) | The same six batches. Every readback matched, including the merge of `N$4` into GND with no prompt. | 0 |
 | 2026-11-24 | 2707.1.13 | hendley app Refresh (`/api/intake`), native Windows | read only, plus view changes and `EXPORT IMAGE` | One full Refresh of a scratch design: schematic read, a sheet image, the switch to the board, a board image and per-part crops, 37 placements read. It took 27 s and completed. | 0 |
+| 2026-12-01 21:47-21:52 | 2707.1.23 | steinmetz, native Windows, Nov2026 overnight run | object API and `executeCommands`, plus one ULP `RUN` through `Electron.run` | About 45 execute calls. Created a design, schematic and board with the three command definitions (`NewElectronDesignDocumentCommand`, `NewElectronSchDocumentCommand`, `SwitchPcbDocCmd`); `Instances.add` x13, `Classes.add`, `Nets.addByPins` x8; outline, element setters, `saveAs` into project `tmp`. Then on the board tab: `steinmetz read`, `run-command`, `selection` (ULP `RUN`), `screenshot` x2, `validate`, `place` (nothing selected), `place --only` (3 `ROTATE` + 7 `MOVE`, all accepted), `routeAirWires` x5, `runDrc` x2, `UNDO;`, `RIPUP (x y);` x5, `RIPUP <name>;` x2, `RATSNEST;`, `close(False)` x3, `activate`. A script was accepted after every step. | 0 |
 
 ## Notes for the Insider report
 
@@ -84,3 +86,11 @@ the cause. If a field is unknown, write "unknown".
   session used `executeCommands` and saw no block, but it was short and
   board-only. That is too little to say the problem is fixed on the command
   API; schematic commands (`ADD`, `NETROUTE`, `VALUE`) have not been re-run.
+
+- **2026-12-01: a crash-recovery prompt blocks the whole server.** Opening a
+  document over the bridge after a crash raised "Open recovery document
+  instead?" and the MCP server stopped answering everything, reads included.
+  The document had been closed without saving before the crash, so a caller
+  has no reason to expect recovery data for it. Request for Autodesk: an
+  option on `documents.open` to decline recovery, or have the server fail the
+  call instead of waiting on a modal dialog.
