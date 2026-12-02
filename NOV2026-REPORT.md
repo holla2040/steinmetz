@@ -152,3 +152,18 @@ No other failure. No test fails.
 4. **Decide D1–D6**, D6 first if routing is going to touch a real design.
 5. **After a Fusion crash, expect the recovery prompt on the next `documents.open`** and have a person present for the restart; agents should build scratch designs fresh instead of reopening documents from the crashed session.
 6. Report to Autodesk: the stale wire in `Signal.wires` after `RIPUP`; `runDrc()` consuming an undo step; the recovery prompt blocking the MCP server; plus the probe's list.
+
+## Live checks, 2026-12-02 (after the dialog was cleared)
+
+Run from the main session, scratch design `steinmetz-live-b` in `tmp` (closed afterwards without saving the pipeline's changes).
+
+- `scripts/make_scratch_design.py --title steinmetz-live-b`: PASS, 13 parts, 8 nets, 26 airwires, saved, 11.7 s.
+- `scripts/layout_pipeline.py --only "C*" "R*" D1`: first run crashed decoding the placer's cp1252 output (`·`). Fixed in `72f919b` (`PYTHONIOENCODING=utf-8`). Re-run measured:
+  - **Placement:** 6 parts moved and 4 rotated, but only **3/6 verified within 0.05 mm**; pad positions disagree with the board for **C4, C5, R1** ("rotate/move transform may not match Fusion"). Not yet investigated. Fusion's signal-net airwire length went 48.5 → 49.1 mm, while the model predicted 47.8 mm.
+  - **Routing:** the stubs round kept 7 of 13, with 6 DRC rollbacks. Routing completion reached 54.5 % of signal nets and 26.9 % of all nets, with 18.5 mm of copper and 0 DRC errors.
+  - **Bends:** 0 of 1 kept, then **STOPPED**. The rollback of GND (C1.2–U1.1) didn't restore the routed lengths: both `RIPUP` commands returned status 0, but one wire (0.2 mm) stayed. Point-`RIPUP` rollback isn't reliable for bend routes.
+- `steinmetz airwires`: works. 3V3 is the one unrouted net where Fusion and the MST model differ (52.07 vs 50.32 mm).
+- `steinmetz validate --only "C*" "R*" D1`: **3 failures** (`fits` R0/R90, `fits_rows` on 70024). The same 3 failures occur on `main` on the same board, so they predate this branch.
+- Not run: `drc`, `report`, `libsearch` and `export` as standalone tasks. The pipeline already exercised DRC.
+
+Tests: 79 pass (`python -m unittest discover -s tests -t .`).
