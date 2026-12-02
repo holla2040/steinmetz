@@ -52,6 +52,8 @@ import math
 import re
 import time
 
+import boardapi
+import drc as drc_mod
 from board import Board, ContactBox, read_board
 from bridge import (CMD_FAILED, CMD_NOT_EXECUTED, FusionBridge, FusionError,
                     fusion_scratch_path)
@@ -63,8 +65,27 @@ _POWER = re.compile(r"^(GND|AGND|DGND|VSS|VDD|VCC|VEE|VBAT|VREF|VTT|[+]?\d+V\d*|
                     r"3V3|1V1|2V5|5V|1V2|1V8)\d*$", re.I)
 
 
-def is_power(name: str, pin_count: int, extra: list[str]) -> bool:
-    if _POWER.match(name) or any(fnmatch.fnmatch(name, p) for p in extra):
+def is_power(name: str, pin_count: int, extra: list[str],
+             poured: set[str] | None = None) -> bool:
+    """True when a net is left out of the airwire objective (plane-routed).
+
+    ``extra`` (``--ignore-nets`` patterns) always wins. ``poured`` is the set
+    of net names that have a copper pour on the board (``Signal.polyPours``,
+    read by ``boardapi.read_live``):
+
+    * **The board has pours** (``poured`` non-empty): a net is a plane net if
+      it has a pour, or if its name looks like a supply (its pour may not be
+      drawn yet). Fan-out alone no longer counts - a 12-pin enable line with
+      no pour is a signal and is optimized.
+    * **No pour information** (``None``: older build, or the read failed) or
+      **no pours drawn yet** (empty set): the old guess - supply-like name, or
+      8 or more pins.
+    """
+    if any(fnmatch.fnmatch(name, p) for p in extra):
+        return True
+    if poured:
+        return name in poured or bool(_POWER.match(name))
+    if _POWER.match(name):
         return True
     return pin_count >= 8          # large fan-out => plane-like
 
@@ -318,7 +339,10 @@ class Placer:
                  orientation_weight: float = 0.15,
                  grid_step: float | None = None,
                  grid_mode: str = "fine",
-                 bridge: FusionBridge | None = None):
+                 bridge: FusionBridge | None = None,
+                 poured: set[str] | None = None,
+                 hidden: set[str] | None = None,
+                 locked: set[str] | None = None):
         self.b = board
         self.clearance = clearance
         self.margin = margin
@@ -337,8 +361,14 @@ class Placer:
         self.grid_mode = grid_mode
         self.grid_step = grid_step if grid_step and grid_step > 0 else None
         self.net_pads = board.net_pads()
+        # Plane nets: pours first (when the board has any), names as fallback,
+        # plus nets whose airwires the user has hidden in Fusion.
+        self.poured = set(poured) if poured is not None else None
+        hidden = set(hidden or ())
         self.ignore = {sid for sid, pads in self.net_pads.items()
-                       if is_power(board.signals.get(sid, ""), len(pads), ignore_nets)}
+                       if is_power(board.signals.get(sid, ""), len(pads), ignore_nets,
+                                   self.poured)
+                       or board.signals.get(sid, "") in hidden}
         # original centers; pads move rigidly relative to these
         self.orig = {eid: (e.x, e.y) for eid, e in board.elements.items()}
 
@@ -348,6 +378,13 @@ class Placer:
         self.only = list(only or [])
         picked = {eid for eid, e in board.elements.items()
                   if any(fnmatch.fnmatch(e.name, p) for p in self.only)}
+        # Locked parts stay where they are: Fusion refuses to move them
+        # ("device is locked"), so freeze them up front instead of finding out
+        # from a refused MOVE.
+        locked = set(locked or ())
+        self.locked_skipped = sorted(board.elements[e].name for e in picked
+                                     if board.elements[e].name in locked)
+        picked = {e for e in picked if board.elements[e].name not in locked}
         self.anchors = set(board.elements) - picked
         self.movable = [e for e in board.elements if e not in self.anchors]
         # Mirrored (bottom-side) parts rotate the opposite way; the angle field
@@ -832,6 +869,11 @@ def main():
                     help="soft board-edge margin penalty (default: 0 = off)")
     ap.add_argument("--edge-margin", type=float, default=2.0, metavar="MM",
                     help="edge soft-margin distance in mm (default: 2.0)")
+    ap.add_argument("--no-drc", action="store_true",
+                    help="skip Fusion's design rule check before and after the write")
+    ap.add_argument("--doc", default=None, metavar="NAME",
+                    help="refuse unless the active document's name contains NAME "
+                         "(guards against writing to another open design)")
     args = ap.parse_args()
     if args.rotate <= 0:
         ap.error("--rotate step must be a positive number of degrees")
@@ -854,12 +896,24 @@ def main():
             return
         setting("Selected", f"{len(only)} ({', '.join(only)})")
 
+    # Fusion's own view through the object API (Insider builds): airwires,
+    # pours, locked parts. None on a build without it - the placer then runs
+    # on the MCP read alone, as before.
+    live = _read_live(bridge, args.doc)
+    if live is not None:
+        setting("Document", live["doc"]["name"])
     board = read_board(bridge)
     placer = Placer(board, args.ignore_nets, args.clearance, args.margin,
                     args.cross_weight, only=only,
                     halo_weight=args.halo_weight, halo_gap=args.halo_gap,
                     edge_weight=args.edge_weight, edge_margin=args.edge_margin,
-                    grid_mode=args.grid_mode, bridge=bridge)
+                    grid_mode=args.grid_mode, bridge=bridge,
+                    poured=boardapi.poured_nets(live) if live else None,
+                    hidden=boardapi.hidden_nets(live) if live else None,
+                    locked={n for n, e in live["elements"].items() if e["locked"]}
+                    if live else None)
+    if placer.locked_skipped:
+        setting("Locked", f"{', '.join(placer.locked_skipped)} (left in place)")
     if placer.fusion_grid_step is None:
         setting("Placement grid", "off")
     else:
@@ -877,8 +931,18 @@ def main():
     setting("Board", f"{board.outline[2]-board.outline[0]:.0f} x "
             f"{board.outline[3]-board.outline[1]:.0f} mm · {len(board.elements)} parts · "
             f"{len(board.net_pads())} nets ({len(placer.ignore)} power/plane ignored)")
+    plane = sorted(board.signals.get(sid, "?") for sid in placer.ignore)
+    how = ("pours, then names" if placer.poured else
+           "names and pin count" + ("" if live is None else "; no pours on the board"))
+    setting("Plane nets", f"{', '.join(plane) or 'none'} (by {how})")
     placing = sorted(board.elements[e].name for e in placer.movable)
     setting("Placing", f"{', '.join(placing)} ({len(placer.anchors)} parts frozen)")
+    drc_before = None
+    if live is not None and not args.no_drc:
+        try:
+            drc_before = drc_mod.check(bridge, board, expect_doc=args.doc)
+        except FusionError as exc:
+            print(f"DRC before the write failed ({exc}); continuing without it.")
 
     before_len = placer.airwire(placer.orig)
     before_cross = placer.crossings(placer.orig)
@@ -907,6 +971,7 @@ def main():
     pct = (100 * (before_len - after_len) / before_len) if before_len else 0.0
     print(f"\nSignal-airwire: {before_len:.1f} mm  ->  {after_len:.1f} mm  ({pct:+.0f}%)")
     print(f"Airwire crossings: {before_cross}  ->  {after_cross}\n")
+    plane_names = {board.signals.get(sid, "") for sid in placer.ignore}
 
     # Each action: (name, nx, ny, |d|, delta_deg, eid). A part appears if it
     # would move or rotate.
@@ -990,8 +1055,70 @@ def main():
                   "sign). Inspect these parts before saving.")
     else:
         print(f"Pad-position check passed for all {len(actions)} part(s).")
+    # Fusion's own numbers next to the model's: its airwires (the ratsnest it
+    # draws, which also knows about copper already routed) and its DRC.
+    if live is not None:
+        _report_fusion(bridge, args, live, plane_names, after_len, after_board,
+                       [a[0] for a in actions], drc_before)
     print(f"Elapsed: {format_elapsed(time.monotonic() - started)}")
     print("Changes are unsaved — save in Fusion to keep them.")
+
+
+def _read_live(bridge: FusionBridge, expect_doc: str | None) -> dict | None:
+    """``boardapi.read_live``, or None when this build can't answer.
+
+    A document-name mismatch (``--doc``) is not swallowed: it must stop the run.
+    """
+    try:
+        return boardapi.read_live(bridge, expect_doc)
+    except FusionError as exc:
+        if "expected a name containing" in str(exc):
+            raise
+        print(f"Object API read unavailable ({str(exc)[:120]}); using the MCP read only.")
+        return None
+
+
+def _report_fusion(bridge, args, live, plane_names, model_after, after_board,
+                   moved, drc_before) -> None:
+    """Print Fusion's airwire totals before/after and the DRC result."""
+    try:
+        after_live = boardapi.read_live(bridge, args.doc)
+    except FusionError as exc:
+        print(f"Could not re-read Fusion's airwires: {exc}")
+        return
+    b_sig = boardapi.airwire_total(live, plane_names)
+    a_sig = boardapi.airwire_total(after_live, plane_names)
+    b_all, a_all = boardapi.airwire_total(live), boardapi.airwire_total(after_live)
+    print(f"Fusion airwires, signal nets: {b_sig:.1f} mm  ->  {a_sig:.1f} mm   "
+          f"(model after: {model_after:.1f} mm)")
+    print(f"Fusion airwires, all nets:    {b_all:.1f} mm  ->  {a_all:.1f} mm   "
+          f"({len(live['airwires'])} -> {len(after_live['airwires'])} airwires)")
+    if abs(a_sig - model_after) > 0.05:
+        routed = sorted(n for n, s in after_live["signals"].items()
+                        if n not in plane_names and (s["wires"] or s["vias"]))
+        print("  Fusion and the model differ"
+              + (f": {', '.join(routed)} already have copper, which the MST model "
+                 "does not see." if routed else
+                 " on an unrouted board - run `steinmetz airwires` to see which net."))
+    if args.no_drc:
+        return
+    try:
+        res = drc_mod.check(bridge, after_board, expect_doc=args.doc)
+    except FusionError as exc:
+        print(f"DRC after the write failed: {exc}")
+        return
+    new = drc_mod.attribute(drc_mod.new_errors(drc_before["errors"] if drc_before else [],
+                                               res["errors"]),
+                            drc_mod.part_points(after_board))
+    mine = drc_mod.near_parts(new, moved, 3.0) if moved else []
+    n_before = len(drc_before["active"]) if drc_before else 0
+    print(f"DRC ({res['seconds']:.2f} s): {n_before} -> {len(res['active'])} active "
+          f"error(s); {len(new)} new, {len(mine)} of them within 3 mm of a moved part.")
+    for line in drc_mod.format_lines(new, limit=20):
+        print(line)
+    if new:
+        print("  The placement is written; nothing was rolled back. Fix or re-place "
+              "before saving.")
 
 
 def _pads_match(pred, actual, tol: float = 0.1) -> bool:
