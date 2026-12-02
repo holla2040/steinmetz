@@ -15,7 +15,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 
-from bridge import FusionBridge
+import boardapi
+from bridge import FusionBridge, FusionError
 
 # EAGLE "Dimension" layer — board outline wires live here.
 OUTLINE_LAYER = 20
@@ -90,6 +91,7 @@ class Board:
     exclude_boxes: dict[int, list[ContactBox]]  # element_id -> local component-exclude boxes
     outline: tuple[float, float, float, float]  # (min_x, min_y, max_x, max_y)
     unit: str = "mm"
+    pad_source: str = "mcp"           # "api" when contact_boxes are exact pad geometry
 
     def by_name(self) -> dict[str, Element]:
         return {e.name: e for e in self.elements.values()}
@@ -177,8 +179,64 @@ def _rotated_box(points: list[tuple[float, float]], angle: float) -> ContactBox:
     return ContactBox(min(xs), min(ys), max(xs), max(ys))
 
 
-def read_board(bridge: FusionBridge) -> Board:
-    """Pull the active Fusion Electronics board into a :class:`Board`."""
+AUTO_PAD_RING = 0.25      # mm of copper assumed around the drill of an "auto" pad
+
+
+def pad_boxes(geometry: dict) -> list[ContactBox]:
+    """Package-local copper boxes for one element's pads.
+
+    ``geometry`` is one value of :func:`boardapi.read_pad_geometry`: every SMD
+    (its ``dx`` x ``dy`` rectangle, turned by the SMD's own angle) and every
+    through-hole pad (its diameter; an automatic pad reads 0, so the drill plus
+    a :data:`AUTO_PAD_RING` ring is assumed).
+    """
+    boxes: list[ContactBox] = []
+    for s in geometry.get("smds", []):
+        hx, hy = s["dx"] / 2, s["dy"] / 2
+        if hx <= 0 or hy <= 0:
+            continue
+        b = _rotated_box([(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)],
+                         float(s.get("angle") or 0.0))
+        boxes.append(ContactBox(s["x"] + b.x1, s["y"] + b.y1,
+                                s["x"] + b.x2, s["y"] + b.y2))
+    for d in geometry.get("pads", []):
+        dia = d.get("diameter") or 0.0
+        if dia <= 0:
+            dia = (d.get("drill") or 0.0) + 2 * AUTO_PAD_RING
+        r = dia / 2
+        boxes.append(ContactBox(d["x"] - r, d["y"] - r, d["x"] + r, d["y"] + r))
+    return boxes
+
+
+def apply_pad_geometry(board: Board, geometry: dict) -> int:
+    """Replace ``board.contact_boxes`` with exact pad boxes where known.
+
+    ``geometry`` is :func:`boardapi.read_pad_geometry` (keyed by element
+    name). Elements it does not cover keep their estimated boxes. Returns the
+    number of elements updated and sets ``board.pad_source`` to ``"api"``.
+    """
+    by_name = board.by_name()
+    n = 0
+    for name, g in geometry.items():
+        e = by_name.get(name)
+        boxes = pad_boxes(g) if e is not None else []
+        if boxes:
+            board.contact_boxes[e.object_id] = boxes
+            n += 1
+    if n:
+        board.pad_source = "api"
+    return n
+
+
+def read_board(bridge: FusionBridge, api_geometry: bool = True) -> Board:
+    """Pull the active Fusion Electronics board into a :class:`Board`.
+
+    With ``api_geometry`` (the default) the fallback keepout boxes
+    (``contact_boxes``) come from the real pad geometry of each package
+    (``Package.smds`` / ``pads`` through the object API): every pad, connected
+    or not, through-hole included. On a build without that API, or if the call
+    fails, they are estimated from the connected SMD rows as before.
+    """
     els = bridge.electronics_read(
         "electronics.Element",
         fields=["object_id", "name", "value", "x", "y", "angle", "package_object_id"])
@@ -318,6 +376,12 @@ def read_board(bridge: FusionBridge) -> Board:
         ys = [p.y for p in pads] or [0.0]
         outline = (min(xs) - 5, min(ys) - 5, max(xs) + 5, max(ys) + 5)
 
-    return Board(elements=elements, packages=packages, signals=signals,
-                 pads=pads, contact_boxes=contact_boxes,
-                 exclude_boxes=exclude_boxes, outline=outline)
+    board = Board(elements=elements, packages=packages, signals=signals,
+                  pads=pads, contact_boxes=contact_boxes,
+                  exclude_boxes=exclude_boxes, outline=outline)
+    if api_geometry:
+        try:
+            apply_pad_geometry(board, boardapi.read_pad_geometry(bridge))
+        except (FusionError, KeyError, TypeError, ValueError):
+            pass              # older build or an unexpected shape: keep the estimate
+    return board
