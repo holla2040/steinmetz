@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -81,7 +82,11 @@ def main() -> int:
     t = time.monotonic()
     cmd = [sys.executable, str(ROOT / "src" / "place.py"), "--only", *args.only,
            "--rotate", f"{args.rotate:g}", "--doc", args.doc, *args.place_args]
-    out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    # The child writes its console encoding (cp1252 on Windows) unless told
+    # otherwise, and the placer prints '·': ask it for UTF-8.
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                         errors="replace", env=env)
     times["place"] = round(time.monotonic() - t, 2)
     steps["place"] = {"returncode": out.returncode, "output": out.stdout[-6000:],
                       "stderr": out.stderr[-2000:]}
