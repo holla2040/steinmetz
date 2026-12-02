@@ -39,6 +39,7 @@ import os
 import socket
 import subprocess
 import sys
+import time
 from typing import Any
 
 import requests
@@ -85,6 +86,31 @@ _JSON_START, _JSON_END = "__SZ_JSON_START__", "__SZ_JSON_END__"
 # Prelude for object-API scripts run through FusionBridge.run_json. Names are
 # underscore-prefixed because Fusion executes every script in one shared,
 # persistent __main__ namespace.
+# Prepended to every script. Fusion 2707.1.23's MCP server wraps sys.stdout /
+# sys.stderr in a ``_NsSanitizedWriter`` per call and never unwraps it: the
+# chain grows by one per call (measured 3, 4, 5, ... 382 on 2026-12-02), every
+# old wrapper keeps counting bytes toward its ``_MAX_BYTES``, and once they are
+# past it every script "succeeds" with an empty message until Fusion restarts.
+# Pointing this call's wrapper straight at Fusion's own capture object (the
+# bottom of the chain) keeps the chain one deep. It also repairs a session that
+# is already broken. Errors are swallowed: a build without the wrapper is fine.
+_STDOUT_FIX = (
+    "import sys as _sfx\n"
+    "def _sfx_fix(name):\n"
+    "    try:\n"
+    "        top = getattr(_sfx, name)\n"
+    "        if type(top).__name__ != '_NsSanitizedWriter':\n"
+    "            return\n"
+    "        w, n = object.__getattribute__(top, '_original'), 0\n"
+    "        while type(w).__name__ == '_NsSanitizedWriter' and n < 100000:\n"
+    "            w, n = object.__getattribute__(w, '_original'), n + 1\n"
+    "        object.__setattr__(top, '_original', w)\n"
+    "    except Exception:\n"
+    "        pass\n"
+    "_sfx_fix('stdout'); _sfx_fix('stderr')\n"
+    "del _sfx_fix\n"
+)
+
 API_PRELUDE = '''import adsk.core, adsk.electron, json
 _E = adsk.electron
 _app = adsk.core.Application.get()
@@ -359,7 +385,7 @@ class FusionBridge:
         """
         payload = self._tool("fusion_mcp_execute",
                              {"featureType": "script",
-                              "object": {"script": python_source}})
+                              "object": {"script": _STDOUT_FIX + python_source}})
         if not payload.get("success", False):
             raise FusionError(payload.get("error") or payload.get("message") or payload)
         return payload
@@ -405,6 +431,51 @@ class FusionBridge:
             "    _emit(out)",
         ])
         return self.run_json(body)
+
+    # Fusion's live-DRC violation mode for board edits, as shown in
+    # ViolationModeCommand's list, and the command that selects each one.
+    VIOLATION_MODES = {"Ignore Violators": "IgnoreViolatorsCommand",
+                       "Walkaround Violators": "WalkaroundViolatorsCommand",
+                       "Push Violators": "PushViolatorsCommand"}
+
+    def violation_mode(self) -> str | None:
+        """The selected live-DRC violation mode (``"Push Violators"``, …), or
+        ``None`` when this build has no ``ViolationModeCommand``.
+
+        Matters for every board MOVE: in Push mode (measured on 2707.1.23 after a
+        restart) a MOVE that would overlap a neighbour is deflected and still
+        reports status 0, so parts land short of their targets. In Ignore mode it
+        lands where it was sent."""
+        return self.run_json(
+            "def run(_context):\n"
+            "    ui = adsk.core.Application.get().userInterface\n"
+            "    cd = ui.commandDefinitions.itemById('ViolationModeCommand')\n"
+            "    items = getattr(cd.controlDefinition, 'listItems', None) if cd else None\n"
+            "    _emit(next((li.name for li in items if li.isSelected), None) if items else None)\n")
+
+    def set_violation_mode(self, mode: str) -> str | None:
+        """Select a violation mode and return the mode Fusion then reports.
+
+        Selecting goes through the mode's own command definition (each is a
+        plain button; running one selects that mode). Command definitions run
+        after the script returns, so the mode is polled from later calls (it
+        changed by the first poll, 0.5 s, on 2707.1.23) and read back rather
+        than assumed, so a toggle that misbehaves is visible."""
+        cmd_id = self.VIOLATION_MODES[mode]
+        if self.violation_mode() == mode:
+            return mode
+        self.execute(
+            "import adsk.core\n"
+            "def run(_context):\n"
+            "    ui = adsk.core.Application.get().userInterface\n"
+            f"    ui.commandDefinitions.itemById({cmd_id!r}).execute()\n")
+        now = None
+        for _ in range(10):
+            time.sleep(0.5)
+            now = self.violation_mode()
+            if now == mode:
+                break
+        return now
 
     def has_command_api(self) -> bool:
         """True when this Fusion build has ``EcadDrawing.executeCommands``.

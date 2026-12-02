@@ -1002,9 +1002,32 @@ def main():
             cmds.append(f"ROTATE R{rot:g} '{name}'")
         if d > 0.01:
             cmds.append(f"MOVE {name} ({nx} {ny})")
+    # Live DRC's violation mode decides where a MOVE lands. In Push mode (what
+    # Fusion 2707.1.23 came up in after a restart) a move that passes through
+    # a neighbour is deflected and still reports success: measured 2026-12-02,
+    # C4, C5 and R1 landed 0.2-0.3 mm off target. Ignore mode lands every part
+    # exactly; the user's mode is put back afterwards.
+    restore_mode = None
+    mode = bridge.violation_mode() if cmds else None
+    if mode and mode != "Ignore Violators":
+        now = bridge.set_violation_mode("Ignore Violators")
+        if now == "Ignore Violators":
+            restore_mode = mode
+            print(f"Violation mode: {mode} -> Ignore Violators for the moves "
+                  "(restored afterwards).")
+        else:
+            print(f"WARNING: could not switch the violation mode from {mode} to Ignore "
+                  f"Violators (Fusion reports {now}); parts may land off target.")
     progress.log(f"applying {len(cmds)} command(s) over the bridge")
     print(f"\nApplying {len(cmds)} command(s) over the bridge...")
-    applied = bridge.run_eagle_batch(cmds, grid="MM")
+    try:
+        applied = bridge.run_eagle_batch(cmds, grid="MM")
+    finally:
+        if restore_mode:
+            back = bridge.set_violation_mode(restore_mode)
+            if back != restore_mode:
+                print(f"WARNING: violation mode is now {back}; it was {restore_mode}. "
+                      "Set it back in Fusion's navigation toolbar.")
 
     # With the command API the envelope carries per-command results; report
     # anything Fusion refused (2 failed, 3 not executed) before verifying, so a

@@ -207,6 +207,22 @@ def run(_context):
     `WalkaroundViolatorsCommand`.
   - `place.py` prints every refused command and, on this message, a hint to
     turn Ignore Violators on.
+  - **Fusion 2707.1.23 (2026-12-02): Push Violators does not refuse, it deflects.**
+    After a restart the mode was Push Violators. A MOVE that passes through a
+    neighbour is deflected and still returns status 0, so parts land 0.2-0.3 mm
+    off target in x or y. The mode is readable: `ViolationModeCommand`'s
+    `controlDefinition.listItems` (Ignore / Walkaround / Push, `isSelected`).
+    Executing a mode's command definition takes effect after the script
+    returns (poll from a later call). `FusionBridge.violation_mode()` /
+    `set_violation_mode()` do this, and `place.py` switches to Ignore for its
+    moves and restores the user's mode afterwards.
+  - **Script output leak (2707.1.23).** The MCP server wraps `sys.stdout` in a
+    `_NsSanitizedWriter` per call and never unwraps it. The chain grows by one
+    per call (382 deep after an evening); once the old wrappers pass their
+    `_MAX_BYTES`, every script returns `success: true` with an empty message.
+    `FusionBridge.execute` prepends `_STDOUT_FIX`, which points each call's
+    wrapper at Fusion's own `CatchOut` so the chain stays one deep (and repairs
+    an already-broken session without a restart).
 - **Setters.** Most objects are now writable directly: `Element.x/y/angle/
   locked`, `Part.value`, `Instance.angle`, `Net.name`, `Bus.name` (base name
   must not end in a digit), `Grid.distance`, `Layer.color`
