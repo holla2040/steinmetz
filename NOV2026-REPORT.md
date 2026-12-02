@@ -2,7 +2,7 @@
 
 Date: 2026-12-01, Fusion `2707.1.23` (Insider), native Windows. Branch `Nov2026`, not pushed.
 
-**Status in one paragraph.** The baseline passed, the plan's read-side and new-capability code is written with 75 offline tests, and a first live session measured placement and the routing/rollback primitives on a scratch board. Then Fusion was blocked by a modal dialog ("Open recovery document instead?") at 22:02 and stopped answering every call. From that point nothing could be run in Fusion, so **most of the new tools have not been run live** (section 2 says exactly which). The dialog needs one click from a person.
+**Status in one paragraph.** The baseline passed, the plan's read-side and new-capability code is written with 79 offline tests, and a first live session measured placement and the routing/rollback primitives on a scratch board. Fusion crashed at 21:56 during another project's script, and since 21:58 it has been blocked by a modal dialog ("Open recovery document instead?", for `temp 3D.f3d`) and answers no call. Nothing could be run in Fusion after the first session, so **most of the new tools have not been run live** (section 2 says exactly which). A last check at 23:01 still timed out. The dialog needs an answer from Craig.
 
 ## 1. What was built
 
@@ -19,7 +19,8 @@ Date: 2026-12-01, Fusion `2707.1.23` (Insider), native Windows. Branch `Nov2026`
 | `c16854b` | `libsearch.py` / `steinmetz libsearch` (read-only `LibraryManager.search` / SQL). `export.py` / `steinmetz export status|pdf|cam`: never saves; a CAM export of a board with unsaved changes is refused unless `--allow-stale`. |
 | `36875b6` | The six new tasks registered in `steinmetz_cli.py` and `pyproject.toml`. |
 | `ecf6cae` | `route.route_rounds`: re-read and re-plan between rounds, because routing one connection changes the net's remaining airwires. |
-| `9e424c6` | Docs: "The object API on Insider 2707.1.23" in `docs/fusion-bridge.md`, dialog-log entries, README table, DRC step in `docs/tighten-placement.md`. |
+| `9e424c6`, and the commit that carries this report | Docs: "The object API on Insider 2707.1.23" in `docs/fusion-bridge.md`, dialog-log entries, README table, DRC step in `docs/tighten-placement.md`. |
+| `4ecdb20` | Tests for the Fusion airwire and DRC lines `place.py` prints. |
 | `8115d0f` | `route.plan_paths` / `steinmetz route --paths FILE`: explicit paths with layer changes, drawn with `SignalRouting.route(RouteInput)`, same DRC check and rollback (vias by `Via.deleteMe`). |
 
 Commit trailers name the model that did the work (`Claude Fable 5.2`), as this session's harness requires; `NOV2026-RUN.md` asks for `Claude Opus 5.5`. The session link is the one the run file gives.
@@ -66,10 +67,10 @@ Everything below was written after the first session and could not be run once F
 
 ## 3. Tests
 
-`python -m unittest discover -s tests -t .` (stdlib only; `pytest` is not installed in the venv and was not added): **75 tests, all pass**, 0.05 s, no Fusion needed.
+`python -m unittest discover -s tests -t .` (stdlib only; `pytest` is not installed in the venv and was not added): **79 tests, all pass**, 0.05 s, no Fusion needed.
 
 - `test_bridge`: `run_json` marker handling, the document guard, the prelude's unit helpers run against a stub `adsk`.
-- `test_place`: `is_power` with and without pour data; hidden nets; locked parts frozen.
+- `test_place`: `is_power` with and without pour data; hidden nets; locked parts frozen; the Fusion airwire and DRC lines `place.py` prints.
 - `test_drc`, `test_airwires`, `test_report`, `test_board`: attribution, before/after error comparison, MST vs airwires, report numbers, pad boxes, API-read fallback.
 - `test_route`: planning; the **real Fusion-side routing script** run against an in-memory fake of the routing API (`tests/fake_fusion.py`): kept routes, rollback and pour refill, next bend style after a rollback, pre-existing and approved errors, refused routes, an unconfirmed rollback stopping the run, stale and duplicated plan entries, paths with vias, re-planning rounds.
 - `test_schematic`, `test_export_libsearch`, `test_cli`: generated scripts, the CAM refusal on unsaved changes, "nothing ever saves", every CLI task packaged.
@@ -80,16 +81,20 @@ The existing live check `steinmetz validate` passed (ALL PASS) before the pad-ge
 
 | Time | Call | Symptom |
 |---|---|---|
-| 21:56 | (ThomsonLint's script, not steinmetz) | Fusion crashed; ThomsonLint restarted it at 21:57 and held the lock until about 22:02. |
-| 22:02:22 | `app.documents.open(<DataFile 'steinmetz-nov2026-a' .fprj>, True)` through `fusion_mcp_execute` | Never returned: `requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=27182): Read timed out. (read timeout=180)` |
+| 21:56 | (ThomsonLint's diagnostic script, not steinmetz) | Fusion crashed. ThomsonLint restarted it at 21:57. |
+| 21:58 | (ThomsonLint) `app.documents.open(<tmp/temp project>)` to restore the tabs | Fusion raised the modal **"Open recovery document instead?"** for `temp 3D.f3d` ("If you do not open the recovery document, it will be deleted"). Details in `C:\Users\holla\fusion\FUSION-BLOCKED.md`. |
+| 22:02:22 | steinmetz: `app.documents.open(<DataFile 'steinmetz-nov2026-a' .fprj>, True)` through `fusion_mcp_execute` (the lock was free; I did not know about the dialog) | Never returned: `requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=27182): Read timed out. (read timeout=180)` |
 | 22:05:40 | `fusion_mcp_read {queryType: activeCommand}`, then a one-line `fusion_mcp_execute` | Both `ReadTimeout` at 25 s |
-| 22:06 | Listing the windows of `Fusion360.exe` (pid 28524, `Responding: True`) | A modal window **"Open recovery document instead?"**, plus a "Fusion Error Report" window from `cer_dialog.exe` |
+| 22:06 | Listing the windows of `Fusion360.exe` (pid 28524, `Responding: True`) | The "Open recovery document instead?" window, plus a "Fusion Error Report" window from `cer_dialog.exe` |
+| 23:01:13 | One check under the lock: `active_document()` with a 15 s timeout | `ReadTimeout`. The "Fusion Error Report" window was still open; I did not list Fusion's other windows again. Lock released at 23:01:28. |
 
-Cause, as far as it can be told: the scratch design had been modified through the bridge and closed with `close(False)` (no save) at 21:52; Fusion crashed four minutes later; reopening the design after the restart raised the recovery prompt, and the MCP server waits on it.
+The dialog was already open when my 22:02 call went in, so that call did not cause the block; it queued behind it. Whether it runs when the dialog is answered is unknown: **`steinmetz-nov2026-a` may open by itself at that point** (it is a saved scratch design in `tmp`; close it without saving).
 
-What I did: logged it (`docs/fusion-mcp-dialog-log.md`), released the lock at 22:07, and did not click the dialog or retry the open. hendley took the lock at 22:07:17 and will have met the same timeouts.
+What I did: logged it (`docs/fusion-mcp-dialog-log.md`), released the lock at 22:07, did not answer either dialog, did not kill or restart Fusion, and did no further live work.
 
-**To clear it: answer the dialog in Fusion ("No" keeps the saved version).** The same prompt may appear again for `steinmetz-nov2026-a`; the later batches avoid reopening it by building a fresh design each time (`scripts/make_scratch_design.py`, 12 s).
+**To clear it, Craig answers the dialog.** The answer decides whether the recovery file of `temp 3D.f3d` is kept or deleted, which is why no agent answered it.
+
+The scratch design was modified through the bridge and closed with `close(False)` at 21:52, before the crash. It may have recovery data of its own, so the same prompt can appear when it is opened; build a fresh design instead (`scripts/make_scratch_design.py`, 12 s).
 
 No other failure. No test fails.
 
@@ -97,7 +102,7 @@ No other failure. No test fails.
 
 | Item | Why |
 |---|---|
-| Live run of everything in 2.2; the placement → route → DRC table | Fusion blocked from 22:02 |
+| Live run of everything in 2.2; the placement → route → DRC table | Fusion blocked from 21:58 |
 | E1/E2 (targeted verify, single in-Fusion snapshot) | Not justified: `read_board` takes 0.16–0.3 s. The plan made these conditional on timing. |
 | E3 (setters for the placer's write) | Left on `executeCommands` as the plan and the task say. The probe adds a reason: setters bypass live DRC and cost three undo steps a part. |
 | A6 (non-rectangular outline, cutouts) | Not a 1.23 item; not started |
@@ -137,13 +142,13 @@ No other failure. No test fails.
 
 **Schematic capture: ready** (13 parts and 8 nets in 1.0 s, correct by read-back, no prompt).
 
-**Unattended operation: fragile.** One crash plus one recovery prompt stopped three agents for the night. An agent cannot answer a Fusion dialog over the bridge.
+**Unattended operation: fragile.** One crash plus one recovery prompt stopped three agents for the night. The bridge cannot answer a Fusion dialog, and this one decides whether a recovery file is deleted.
 
 ### What steinmetz should do next for the upcoming design
 
-1. **Clear the dialog and run the prepared batch.** `scripts/make_scratch_design.py --title steinmetz-<x>` then `scripts/layout_pipeline.py --doc steinmetz-<x> --only "C*" "R*" D1 --json out.json` gives the placement → stubs → bends → DRC table in about a minute. Then `steinmetz validate`, `airwires`, `drc`, `report`, `export`, `libsearch` once each. Fix what the first live run of 2.2 shows.
+1. **Once the dialog is answered, run the live batch.** `scripts/make_scratch_design.py --title steinmetz-<x>` then `scripts/layout_pipeline.py --doc steinmetz-<x> --only "C*" "R*" D1 --json out.json` gives the placement → stubs → bends → DRC table in about a minute. Then `steinmetz validate`, `airwires`, `drc`, `report`, `export`, `libsearch` once each. Fix what the first live run of 2.2 shows.
 2. **Use the placer as the agent's placement step** with anchors placed first (connectors, ICs), then `place --only` for the passives, then `steinmetz drc` and `report` as the acceptance check. Passives that touch only plane nets are not moved (seen with `C2`/`C3`): give decoupling capacitors a rule (nearest supply pin of their IC) before relying on this.
 3. **Let the agent plan routes and use `route --paths` as its hands.** The agent supplies points and layer changes per net; the tool draws, checks with DRC, keeps or removes, and returns the error positions. Run `steinmetz route` first to take the short stubs off the table.
 4. **Decide D1–D6**, D6 first if routing is going to touch a real design.
-5. **Never reopen a document that was closed unsaved in a session that later crashed**; build scratch designs fresh, and save before closing anything that will be reopened.
+5. **After a Fusion crash, expect the recovery prompt on the next `documents.open`** and have a person present for the restart; agents should build scratch designs fresh instead of reopening documents from the crashed session.
 6. Report to Autodesk: the stale wire in `Signal.wires` after `RIPUP`; `runDrc()` consuming an undo step; the recovery prompt blocking the MCP server; plus the probe's list.

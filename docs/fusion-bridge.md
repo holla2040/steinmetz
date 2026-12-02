@@ -358,14 +358,14 @@ board **as saved**: unsaved changes are missing and nothing warns. Output goes
 to `<folder>\<hub>\<project>\CAMOutputs\...`. `export.py` refuses a board with
 unsaved changes unless told `--allow-stale`, and never saves.
 
-**A recovery prompt can block `documents.open`.** After a Fusion crash, opening
-a document that had been edited in the crashed session raises a modal "Open
-recovery document instead?" dialog - even when that document had been closed
-without saving minutes before the crash. The `execute` call that opened it
-never returns, and every later call (reads included) times out until someone
-answers the dialog in Fusion (seen 2026-12-01, logged in
-`fusion-mcp-dialog-log.md`). There is no way to answer it over the bridge.
-After a crash, expect this for any document touched in that session.
+**A recovery prompt can block the whole server.** After a Fusion crash,
+`documents.open` on a document that has recovery data raises a modal "Open
+recovery document instead?" dialog. The `execute` call that opened it never
+returns, and every later call (reads included) times out until someone answers
+the dialog in Fusion (seen 2026-12-01, logged in `fusion-mcp-dialog-log.md`).
+The bridge cannot answer it, and the answer decides whether the recovery file
+is deleted, so it is a person's call. After a crash, have a person restart
+Fusion; do not reopen documents from a script.
 
 ### Schematic auto-routing — `NETROUTE` (Insider builds)
 
