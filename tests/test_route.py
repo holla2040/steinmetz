@@ -202,6 +202,59 @@ class FusionSide(unittest.TestCase):
         self.assertEqual(len(s._wires), 1)
 
 
+class Rounds(unittest.TestCase):
+    def reply(self, plan, kept, before, after):
+        results = [dict(c, kept=k, attempts=[] if k else [{"style": 0, "rolled_back": True,
+                                                         "new_errors": []}],
+                        **({"routed_length": c["length"], "style": 0, "wires": 1} if k else {}))
+                   for c, k in zip(plan, kept)]
+        return {"doc": {"name": "steinmetz-test"}, "results": results, "abort": None,
+                "airwires_before": before, "airwires_after": after, "errors_before": 0,
+                "errors_after": 0, "drc_runs": len(plan) + 2, "pours_refilled": 0,
+                "seconds": 0.1}
+
+    def test_replans_and_does_not_retry_failures(self):
+        live1 = make_live()
+        planner = lambda live: route.plan_stubs(live, 5.0)
+        plan1 = planner(live1)                       # A, B, GND(U1.3-C1.1)
+        live2 = make_live()
+        live2["airwires"] = [a for a in live2["airwires"] if a["signal"] != "A"]
+        # GND's remaining airwire now ends on the new copper and got short enough
+        live2["airwires"][2].update(x2=9.0, y2=9.5, end=None, length=1.118)
+        plan2_expected = [c for c in planner(live2) if c["signal"] == "GND"
+                          and c["end"] is None]
+        live3 = make_live()
+        live3["airwires"] = [a for a in live3["airwires"] if a["signal"] == "B"]
+        b = FakeBridge([live1, self.reply(plan1, [True, False, True], 5, 3),
+                        live2, self.reply(plan2_expected, [True], 3, 2),
+                        live3])
+        res = route.route_rounds(b, planner, expect_doc="steinmetz")
+        self.assertEqual(res["rounds"], 2)
+        self.assertEqual([(r["signal"], r["kept"], r["round"]) for r in res["results"]],
+                         [("A", True, 1), ("B", False, 1), ("GND", True, 1), ("GND", True, 2)])
+        self.assertEqual((res["airwires_before"], res["airwires_after"]), (5, 2))
+        self.assertEqual(res["drc_runs"], 5 + 3)
+        # round 2's plan left out B (already failed) and the stale GND entry
+        self.assertIn(repr(plan2_expected), b.scripts[3])
+        self.assertEqual(len(b.scripts), 5)          # live, route, live, route, live
+        self.assertEqual(route.summarize(res)["kept"], 3)
+
+    def test_nothing_to_route(self):
+        live = make_live()
+        b = FakeBridge([live])
+        res = route.route_rounds(b, lambda l: [])
+        self.assertEqual((res["results"], res["rounds"], res["airwires_after"]), ([], 0, 5))
+
+    def test_a_round_that_keeps_nothing_ends_the_loop(self):
+        live = make_live()
+        planner = lambda l: route.plan_stubs(l, 5.0, nets=["A"])
+        plan = planner(live)
+        b = FakeBridge([live, self.reply(plan, [False], 5, 5)])
+        res = route.route_rounds(b, planner)
+        self.assertEqual(res["rounds"], 1)
+        self.assertEqual(len(b.scripts), 2)
+
+
 class RouteStubsCall(unittest.TestCase):
     def test_script_carries_plan_width_and_guard(self):
         b = FakeBridge([{"results": [], "abort": None}])

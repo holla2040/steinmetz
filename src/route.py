@@ -217,6 +217,61 @@ def route_stubs(bridge: FusionBridge, plan: list[dict], width: float = 0.0,
     return bridge.run_json(boardapi._HELPERS + script, expect_doc)
 
 
+def _akey(c: dict) -> tuple:
+    """Identity of an airwire: its signal and its two end points (to 1 um)."""
+    ends = sorted([(round(c["x1"], 3), round(c["y1"], 3)),
+                   (round(c["x2"], 3), round(c["y2"], 3))])
+    return (c["signal"], ends[0], ends[1])
+
+
+def route_rounds(bridge: FusionBridge, plan_fn, width: float = 0.0,
+                 expect_doc: str | None = None, max_rounds: int = 8) -> dict:
+    """Plan, route, re-read and plan again until a round adds nothing.
+
+    Routing one connection of a net changes that net's remaining airwires
+    (Fusion recomputes them, and their ends can move onto the new wire), so a
+    plan made once goes stale. Each round calls ``plan_fn(live)`` on a fresh
+    :func:`boardapi.read_live`, leaves out airwires that already failed, and
+    runs :func:`route_stubs`. Stops when the plan is empty, when a round keeps
+    nothing, on an abort, or after ``max_rounds``.
+
+    Returns one merged :func:`route_stubs` result (each entry gains ``round``)
+    plus ``rounds``; ``results`` is empty when there was nothing to try.
+    """
+    tried: set[tuple] = set()
+    merged: dict | None = None
+    live = None
+    for rnd in range(1, max_rounds + 1):
+        live = boardapi.read_live(bridge, expect_doc)
+        plan = [c for c in plan_fn(live) if _akey(c) not in tried]
+        if not plan:
+            break
+        res = route_stubs(bridge, plan, width, expect_doc)
+        for r in res["results"]:
+            r["round"] = rnd
+            if not r.get("skipped"):
+                tried.add(_akey(r))
+        if merged is None:
+            merged = dict(res, rounds=1)
+        else:
+            merged["results"] += res["results"]
+            merged["rounds"] = rnd
+            for k in ("drc_runs", "pours_refilled"):
+                merged[k] += res[k]
+            merged["seconds"] = round(merged["seconds"] + res["seconds"], 3)
+            for k in ("airwires_after", "errors_after", "abort", "doc"):
+                merged[k] = res[k]
+        if res["abort"] or not any(r["kept"] for r in res["results"]):
+            break
+    if merged is None:
+        n = len(live["airwires"]) if live else 0
+        merged = {"doc": live["doc"] if live else None, "results": [], "abort": None,
+                  "airwires_before": n, "airwires_after": n, "errors_before": None,
+                  "errors_after": None, "drc_runs": 0, "pours_refilled": 0,
+                  "seconds": 0.0, "rounds": 0}
+    return merged
+
+
 def ripup(bridge: FusionBridge, signals: list[str],
           expect_doc: str | None = None) -> dict:
     """Unroute whole signals with ``RIPUP <names>;`` and refill the pours.
@@ -306,8 +361,13 @@ def main() -> int:
     skip = set(boardapi.hidden_nets(live))
     if not args.include_poured:
         skip |= boardapi.poured_nets(live)
-    plan = plan_stubs(live, args.max_length, args.only, args.nets, skip, args.layer,
-                      BEND_STYLES if args.bends else [STRAIGHT])
+    styles = BEND_STYLES if args.bends else [STRAIGHT]
+
+    def planner(snapshot: dict) -> list[dict]:
+        return plan_stubs(snapshot, args.max_length, args.only, args.nets, skip,
+                          args.layer, styles)
+
+    plan = planner(live)
     print(f"Document:   {live['doc']['name']}")
     print(f"Airwires:   {len(live['airwires'])} "
           f"({boardapi.airwire_total(live):.1f} mm); {len(plan)} candidate(s) "
@@ -320,7 +380,7 @@ def main() -> int:
         print("Dry run: nothing written." if args.dry_run else "Nothing to route.")
         return 0
 
-    res = route_stubs(bridge, plan, args.width, expect_doc=args.doc)
+    res = route_rounds(bridge, planner, args.width, expect_doc=args.doc)
     for r in res["results"]:
         ends = f"{r['start'] or '(copper)'} -> {r['end'] or '(copper)'}"
         if r["kept"]:
@@ -342,8 +402,8 @@ def main() -> int:
     s = summarize(res)
     print(f"\nRouted {s['kept']} of {s['candidates']} candidate(s), "
           f"{s['routed_length']:.1f} mm of copper; {s['failed']} rolled back, "
-          f"{s['skipped']} skipped. {res['drc_runs']} DRC runs, {res['seconds']:.2f} s "
-          f"in Fusion.")
+          f"{s['skipped']} skipped. {res['rounds']} round(s), {res['drc_runs']} DRC runs, "
+          f"{res['seconds']:.2f} s in Fusion.")
     print(f"Airwires:   {s['airwires_before']} -> {s['airwires_after']}")
     print(f"DRC errors: {s['errors_before']} -> {s['errors_after']} (active, not airwires)")
 
@@ -367,7 +427,7 @@ def main() -> int:
               "than before.")
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
-            json.dump({"plan": plan, "result": res, "summary": s}, f, indent=1)
+            json.dump({"first_plan": plan, "result": res, "summary": s}, f, indent=1)
     print(f"Elapsed: {time.monotonic() - started:.1f}s. Changes are unsaved - "
           "save in Fusion to keep them.")
     return 0 if ok else 1

@@ -36,15 +36,16 @@ from screenshot import capture
 
 
 def _route_step(bridge, doc, max_length, styles, include_poured):
-    live = boardapi.read_live(bridge, doc)
-    skip = set(boardapi.hidden_nets(live))
-    if not include_poured:
-        skip |= boardapi.poured_nets(live)
-    plan = route.plan_stubs(live, max_length, skip_nets=skip, styles=styles)
-    if not plan:
-        return {"plan": [], "summary": None, "result": None}
-    res = route.route_stubs(bridge, plan, expect_doc=doc)
-    return {"plan": plan, "summary": route.summarize(res), "result": res}
+    def planner(live):
+        skip = set(boardapi.hidden_nets(live))
+        if not include_poured:
+            skip |= boardapi.poured_nets(live)
+        return route.plan_stubs(live, max_length, skip_nets=skip, styles=styles)
+
+    res = route.route_rounds(bridge, planner, expect_doc=doc)
+    if not res["results"]:
+        return {"summary": None, "result": None}
+    return {"summary": route.summarize(res), "result": res}
 
 
 def main() -> int:
