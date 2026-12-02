@@ -209,10 +209,12 @@ def run(_context):
     turn Ignore Violators on.
 - **Setters.** Most objects are now writable directly: `Element.x/y/angle/
   locked`, `Part.value`, `Instance.angle`, `Net.name`, `Bus.name` (base name
-  must not end in a digit), `Junction.x`, `Grid.distance`, `Layer.color`
+  must not end in a digit), `Grid.distance`, `Layer.color`
   (ARGB hex string, e.g. `'0xccff00ff'`) / `visible`, `Text.value`,
   `Circle.radius` (not on circles locked inside a placed package), `PolyPour.
   isolate/width/rank`, and library `Package`/`Symbol`/`Pin`/`Contact` fields.
+  (`Junction.x`/`y` were settable on 2707.0.73 and are read-only from
+  2707.1.23; add a junction with `Junctions.addByPosition` instead.)
 - **In the bridge:** `has_command_api()` probes once; `execute_commands()` is
   the raw batch; `run_eagle_batch()` uses it when present (`stop_on_error=False`,
   so semantics match `Electron.run`) and returns the results under
