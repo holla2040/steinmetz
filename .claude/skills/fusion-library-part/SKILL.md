@@ -116,7 +116,8 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
    - Add a row with the build, the exact batch and the result to
      `docs/fusion-mcp-dialog-log.md` (write only: find the table's end, don't use its
      earlier rows): under "Incidents" if it blocked, otherwise under
-     "Sessions with no incident". Leave it uncommitted and mention it in the report.
+     "Sessions with no incident". The log is a local, git-ignored file: create it with those two
+     tables if it is missing, and never commit it.
 
    If B or C blocks, the job can still go ahead: create items with the object API (A)
    and avoid `REMOVE`. If A's `EDIT` fails, fill the items through the object API
@@ -643,7 +644,7 @@ Signs: a call times out, or `Cannot perform 'script' while a command dialog is o
 4. When it answers again, **read the state back before continuing**: some of the batch may
    have run, and commands queued behind an error dialog have landed in the wrong place
    (measured).
-5. Add the incident to `docs/fusion-mcp-dialog-log.md`.
+5. Add the incident to `docs/fusion-mcp-dialog-log.md` (local and git-ignored; never commit it).
 
 If reads fail as well and no dialog is showing, Fusion has hung. Only the user restarts
 it. Say what was unsaved.
