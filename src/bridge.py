@@ -75,6 +75,101 @@ def run(_context):
     print("__CMD_START__" + json.dumps(out) + "__CMD_END__")
 '''
 
+# Internal units of the adsk.electron object model: every getter, setter and
+# point argument is an integer count of these (measured on 2707.1.23;
+# adsk.electron.Units.mm2u(1.0) == 320000). The MCP read tool returns the
+# document unit instead - never mix the two.
+IU_PER_MM = 320000
+
+_JSON_START, _JSON_END = "__SZ_JSON_START__", "__SZ_JSON_END__"
+
+# Prelude for object-API scripts run through FusionBridge.run_json. Names are
+# underscore-prefixed because Fusion executes every script in one shared,
+# persistent __main__ namespace.
+# Prepended to every script. Fusion 2707.1.23's MCP server wraps sys.stdout /
+# sys.stderr in a ``_NsSanitizedWriter`` per call and never unwraps it: the
+# chain grows by one per call (measured 3, 4, 5, ... 382 on 2026-12-02), every
+# old wrapper keeps counting bytes toward its ``_MAX_BYTES``, and once they are
+# past it every script "succeeds" with an empty message until Fusion restarts.
+# Pointing this call's wrapper straight at Fusion's own capture object (the
+# bottom of the chain) keeps the chain one deep. It also repairs a session that
+# is already broken. Errors are swallowed: a build without the wrapper is fine.
+_STDOUT_FIX = (
+    "import sys as _sfx\n"
+    "def _sfx_fix(name):\n"
+    "    try:\n"
+    "        top = getattr(_sfx, name)\n"
+    "        if type(top).__name__ != '_NsSanitizedWriter':\n"
+    "            return\n"
+    "        w, n = object.__getattribute__(top, '_original'), 0\n"
+    "        while type(w).__name__ == '_NsSanitizedWriter' and n < 100000:\n"
+    "            w, n = object.__getattribute__(w, '_original'), n + 1\n"
+    "        object.__setattr__(top, '_original', w)\n"
+    "    except Exception:\n"
+    "        pass\n"
+    "_sfx_fix('stdout'); _sfx_fix('stderr')\n"
+    "del _sfx_fix\n"
+)
+
+API_PRELUDE = '''import adsk.core, adsk.electron, json
+_E = adsk.electron
+_app = adsk.core.Application.get()
+_IU = 320000
+def _mm(u):
+    return round(u / float(_IU), 6)
+def _iu(mm):
+    return int(round(mm * _IU))
+def _pt(x_mm, y_mm):
+    return _E.EcadPoint2D.create(_iu(x_mm), _iu(y_mm))
+def _items(coll):
+    return [coll.item(i) for i in range(coll.count)]
+def _doc():
+    d = _app.activeDocument
+    return {"name": d.name, "type": d.objectType.split("::")[-1],
+            "modified": bool(d.isModified), "version": _app.version}
+def _identity():
+    d = _app.activeDocument
+    f = d.dataFile if d.isSaved else None
+    return dict(name=d.name, type=d.objectType, creation=d.creationId,
+                hub=_app.data.activeHub.id, project=f.parentProject.id if f else None,
+                file=f.id if f else None, revision=f.versionNumber if f else None)
+def _expect(part):
+    if isinstance(part, dict):
+        actual = _identity()
+        if actual != part or not actual['creation'] or not actual['hub']:
+            raise RuntimeError("document identity changed; nothing was changed")
+        return
+    name = _app.activeDocument.name
+    if part and part.lower() not in name.lower():
+        raise RuntimeError("active document is %r, expected a name containing %r; "
+                           "nothing was changed" % (name, part))
+def _board():
+    b = _E.Board.cast(_app.activeProduct)
+    if not b:
+        p = _app.activeProduct
+        raise RuntimeError("the active tab is not a board editor (%s)"
+                           % (p.objectType if p else None))
+    return b
+def _schematic():
+    s = _E.Schematic.cast(_app.activeProduct)
+    if not s:
+        p = _app.activeProduct
+        raise RuntimeError("the active tab is not a schematic editor (%s)"
+                           % (p.objectType if p else None))
+    return s
+def _commands(drawing, cmds, stop=False, rollback=False):
+    ci = drawing.createCommandInput()
+    ci.stopOnError = stop
+    ci.rollbackOnError = rollback
+    for c in cmds:
+        ci.add(c)
+    r = drawing.executeCommands(ci)
+    return [{"command": x.command, "status": x.status,
+             "messages": [m.text for m in x.messages]} for x in r.commandResults]
+def _emit(obj):
+    print("__SZ_JSON_START__" + json.dumps(obj) + "__SZ_JSON_END__")
+'''
+
 
 def default_gateway() -> str:
     """Windows host IP as seen from WSL2 *in NAT mode* = the default-route
@@ -330,10 +425,101 @@ class FusionBridge:
         """
         payload = self._tool("fusion_mcp_execute",
                              {"featureType": "script",
-                              "object": {"script": python_source}})
+                              "object": {"script": _STDOUT_FIX + python_source}})
         if not payload.get("success", False):
             raise FusionError(payload.get("error") or payload.get("message") or payload)
         return payload
+
+    def run_json(self, body: str, expect_doc: str | dict | None = None) -> Any:
+        """Run an object-API script inside Fusion and return what it ``_emit``s.
+
+        ``body`` must define ``def run(_context):`` and call ``_emit(obj)``
+        once; :data:`API_PRELUDE` is prepended (``_E``, ``_app``, ``_mm``,
+        ``_iu``, ``_pt``, ``_items``, ``_doc``, ``_board``, ``_schematic``,
+        ``_commands``). With ``expect_doc`` the script first checks that the
+        active document. A document_identity() snapshot requires an exact match.
+        Legacy string arguments still match a substring for CLI compatibility.
+
+        The result is taken from the *last* marker pair in the output: after a
+        script-handler crash Fusion can deliver the crashed script's stdout at
+        the start of the next response.
+        """
+        guard = ("\n_expect(%r)\n" % expect_doc) if expect_doc is not None else "\n"
+        msg = self.execute(API_PRELUDE + guard + body).get("message", "") or ""
+        if _JSON_START not in msg or _JSON_END not in msg:
+            raise FusionError(f"script produced no result: {msg[-500:]!r}")
+        return json.loads(msg.rsplit(_JSON_START, 1)[1].split(_JSON_END, 1)[0])
+
+    def document_identity(self) -> dict:
+        """Capture the active tab once. Verify it before reusing it as expect_doc."""
+        return self.run_json("def run(_context):\n    _emit(_identity())\n")
+
+    def active_document(self) -> dict:
+        """``{"name", "type", "modified", "version"}`` of Fusion's active tab."""
+        return self.run_json("def run(_context):\n    _emit(_doc())\n")
+
+    def api_features(self, names: list[str]) -> dict[str, bool]:
+        """Which ``adsk.electron`` members exist on this build.
+
+        ``names`` are ``"Class"`` or ``"Class.member"`` (``"Board.runDrc"``).
+        The preview API has removed members between builds, so new tools probe
+        before they depend on one.
+        """
+        body = "\n".join([
+            "def run(_context):",
+            "    out = {}",
+            f"    for n in {list(names)!r}:",
+            "        cls, _, member = n.partition('.')",
+            "        c = getattr(_E, cls, None)",
+            "        out[n] = c is not None and (not member or hasattr(c, member))",
+            "    _emit(out)",
+        ])
+        return self.run_json(body)
+
+    # Fusion's live-DRC violation mode for board edits, as shown in
+    # ViolationModeCommand's list, and the command that selects each one.
+    VIOLATION_MODES = {"Ignore Violators": "IgnoreViolatorsCommand",
+                       "Walkaround Violators": "WalkaroundViolatorsCommand",
+                       "Push Violators": "PushViolatorsCommand"}
+
+    def violation_mode(self) -> str | None:
+        """The selected live-DRC violation mode (``"Push Violators"``, …), or
+        ``None`` when this build has no ``ViolationModeCommand``.
+
+        Matters for every board MOVE: in Push mode (measured on 2707.1.23 after a
+        restart) a MOVE that would overlap a neighbour is deflected and still
+        reports status 0, so parts land short of their targets. In Ignore mode it
+        lands where it was sent."""
+        return self.run_json(
+            "def run(_context):\n"
+            "    ui = adsk.core.Application.get().userInterface\n"
+            "    cd = ui.commandDefinitions.itemById('ViolationModeCommand')\n"
+            "    items = getattr(cd.controlDefinition, 'listItems', None) if cd else None\n"
+            "    _emit(next((li.name for li in items if li.isSelected), None) if items else None)\n")
+
+    def set_violation_mode(self, mode: str) -> str | None:
+        """Select a violation mode and return the mode Fusion then reports.
+
+        Selecting goes through the mode's own command definition (each is a
+        plain button; running one selects that mode). Command definitions run
+        after the script returns, so the mode is polled from later calls (it
+        changed by the first poll, 0.5 s, on 2707.1.23) and read back rather
+        than assumed, so a toggle that misbehaves is visible."""
+        cmd_id = self.VIOLATION_MODES[mode]
+        if self.violation_mode() == mode:
+            return mode
+        self.execute(
+            "import adsk.core\n"
+            "def run(_context):\n"
+            "    ui = adsk.core.Application.get().userInterface\n"
+            f"    ui.commandDefinitions.itemById({cmd_id!r}).execute()\n")
+        now = None
+        for _ in range(10):
+            time.sleep(0.5)
+            now = self.violation_mode()
+            if now == mode:
+                break
+        return now
 
     def has_command_api(self) -> bool:
         """True when this Fusion build has ``EcadDrawing.executeCommands``.
@@ -353,7 +539,8 @@ class FusionBridge:
         return self._command_api
 
     def execute_commands(self, commands: list[str], stop_on_error: bool = True,
-                         rollback_on_error: bool = False) -> dict:
+                         rollback_on_error: bool = False, *,
+                         expect_doc: dict | None = None) -> dict:
         """Run EAGLE commands as one batch through ``EcadDrawing.executeCommands``.
 
         Targets the active Electronics editor. Returns ``{"success", "rolledBack",
@@ -373,6 +560,10 @@ class FusionBridge:
                   .replace("__STOP__", repr(bool(stop_on_error)))
                   .replace("__ROLLBACK__", repr(bool(rollback_on_error)))
                   .replace("__COMMANDS__", repr([c.strip() for c in commands])))
+        if expect_doc is not None:
+            if not isinstance(expect_doc, dict) or not expect_doc:
+                raise ValueError("expected a document_identity() snapshot")
+            script = API_PRELUDE + "\n_expect(%r)\n" % expect_doc + script
         msg = self.execute(script).get("message", "") or ""
         if "__CMD_START__" not in msg or "__CMD_END__" not in msg:
             raise FusionError(f"executeCommands produced no parseable result: {msg!r}")

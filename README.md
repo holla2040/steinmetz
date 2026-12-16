@@ -117,9 +117,20 @@ flowchart LR
 | `src/selection.py` | Read the user's live selection over the bridge — GROUP-select parts in Fusion and a ULP (`ingroup()`) captures their refs. The "what's selected" layer. |
 | `src/place.py` | **Tool:** minimal-airwire placement of the **selected** parts (everything else frozen) — chooses position and rotation jointly, snaps origins to a live Fusion-derived grid, legalizes against component-exclude regions, writes `ROTATE`/`MOVE`s back, verifies. Methodology + before/after: [docs/PLACE.md](docs/PLACE.md). |
 | `src/placevec.py` | The placer's numpy engine — the optimization loops, batched (seconds instead of minutes; even `--rotate 1` is tractable). The scalar methods on `Placer` remain the readable spec. How and why: [docs/PLACE-VECTOR.md](docs/PLACE-VECTOR.md). |
+| `src/boardapi.py` | What only the object API has (Insider 2707.1.23): Fusion's own airwires, pours per net, routed length, lock state, `Board.runDrc()`, exact pad geometry. Millimetres out; read-only apart from running DRC. |
+| `src/drc.py` | **Tool:** `steinmetz drc` — run Fusion's DRC (never with a rules file) and attribute each error to the nearest part. The legality check `place.py` runs after it writes. |
+| `src/airwires.py` | **Tool:** `steinmetz airwires` — Fusion's airwires next to the placer's MST model, per net (read-only). |
+| `src/route.py` | **Tool:** `steinmetz route` — draw short same-layer airwires with `routeAirWires`, DRC-check each one, take it out again with `RIPUP` if DRC objects. A draw-and-check loop, not a router. |
+| `src/report.py` | **Tool:** `steinmetz report` — measured layout quality: airwires, routing completion, routed copper, DRC errors by kind and part. |
+| `src/schematic.py` | Schematic edits through the object API: place parts (`Instances.add`), net classes, connect pins by reference (`Nets.addByPins`), open pins, ERC. |
+| `src/libsearch.py` | **Tool:** `steinmetz libsearch` — search Fusion's library index (`LibraryManager.search` / SQL views), read-only. |
+| `src/export.py` | **Tool:** `steinmetz export status|pdf|cam` — board/schematic PDFs and CAM jobs. Never saves; refuses a CAM export of a board with unsaved changes unless `--allow-stale`. |
 | `src/screenshot.py` | Snapshot the board to a PNG (`WINDOW FIT` + EAGLE `EXPORT IMAGE`) for visual verification; Fusion writes it to its scratch dir (`C:\tmp` on Windows, `/tmp` on macOS, `STEINMETZ_FUSION_TMP` overrides). |
 | `src/steinmetz_cli.py` | The `steinmetz` command (`steinmetz read`, `place`, `screenshot`, …) — the Makefile's tasks, cross-platform. |
 | `scripts/evaluate_place.py` | Read-only placement evaluator for live-board experiments; computes the candidate and overlap report without writing `MOVE`/`ROTATE` commands. |
+| `scripts/make_scratch_design.py` | Build and save a scratch design (schematic, board, naive layout) in a hub project for placement/routing tests. Titles must contain `steinmetz`. |
+| `scripts/layout_pipeline.py` | Run place → route on a scratch board with a `report` snapshot between steps; prints them side by side. |
+| `tests/` | Offline unit tests (`python -m unittest discover -s tests -t .`): no Fusion needed. A fake bridge compiles every generated Fusion-side script; the routing script's keep/roll-back logic runs against an in-memory fake of the routing API. |
 | `scripts/validate_placevec.py` | Read-only spec check (`make validate`): asserts the numpy engine agrees with `Placer`'s scalar methods on randomized states of the live board. |
 | `docs/fusion-bridge.md` | The verified handshake + write-path recipe and the gotchas behind every rule. |
 | `examples/` | `read_design.py` (read + summarize), `run_command.py` (prove the write path). |

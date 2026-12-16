@@ -207,12 +207,30 @@ def run(_context):
     `WalkaroundViolatorsCommand`.
   - `place.py` prints every refused command and, on this message, a hint to
     turn Ignore Violators on.
+  - **Fusion 2707.1.23 (2026-12-02): Push Violators does not refuse, it deflects.**
+    After a restart the mode was Push Violators. A MOVE that passes through a
+    neighbour is deflected and still returns status 0, so parts land 0.2-0.3 mm
+    off target in x or y. The mode is readable: `ViolationModeCommand`'s
+    `controlDefinition.listItems` (Ignore / Walkaround / Push, `isSelected`).
+    Executing a mode's command definition takes effect after the script
+    returns (poll from a later call). `FusionBridge.violation_mode()` /
+    `set_violation_mode()` do this, and `place.py` switches to Ignore for its
+    moves and restores the user's mode afterwards.
+  - **Script output leak (2707.1.23).** The MCP server wraps `sys.stdout` in a
+    `_NsSanitizedWriter` per call and never unwraps it. The chain grows by one
+    per call (382 deep after an evening); once the old wrappers pass their
+    `_MAX_BYTES`, every script returns `success: true` with an empty message.
+    `FusionBridge.execute` prepends `_STDOUT_FIX`, which points each call's
+    wrapper at Fusion's own `CatchOut` so the chain stays one deep (and repairs
+    an already-broken session without a restart).
 - **Setters.** Most objects are now writable directly: `Element.x/y/angle/
   locked`, `Part.value`, `Instance.angle`, `Net.name`, `Bus.name` (base name
-  must not end in a digit), `Junction.x`, `Grid.distance`, `Layer.color`
+  must not end in a digit), `Grid.distance`, `Layer.color`
   (ARGB hex string, e.g. `'0xccff00ff'`) / `visible`, `Text.value`,
   `Circle.radius` (not on circles locked inside a placed package), `PolyPour.
   isolate/width/rank`, and library `Package`/`Symbol`/`Pin`/`Contact` fields.
+  (`Junction.x`/`y` were settable on 2707.0.73 and are read-only from
+  2707.1.23; add a junction with `Junctions.addByPosition` instead.)
 - **In the bridge:** `has_command_api()` probes once; `execute_commands()` is
   the raw batch; `run_eagle_batch()` uses it when present (`stop_on_error=False`,
   so semantics match `Electron.run`) and returns the results under
@@ -220,6 +238,150 @@ def run(_context):
   `STEINMETZ_LEGACY_WRITE=1` forces `Electron.run`.
 - **Preview API** ("may change in future releases"). Production builds without
   it keep working through the `Electron.run` fallback.
+
+### The object API on Insider 2707.1.23
+
+2707.1.23 adds object-API calls for the things steinmetz used to do through
+command strings or could not do at all: airwires, DRC, routing, pours, part
+and net creation, exports, library search. The full measured results are in
+`C:\Users\holla\fusion\api-probe-2707.1.23.md`; this section is what the
+steinmetz code relies on. Everything is a **preview API** ("may change in
+future releases"); `FusionBridge.api_features([...])` probes for a member
+before a tool depends on it.
+
+**How steinmetz calls it.** `FusionBridge.run_json(body, expect_doc=None)` runs
+a script with a shared prelude (`bridge.API_PRELUDE`) and returns the object
+the script passes to `_emit(...)`:
+
+```python
+from bridge import FusionBridge
+b = FusionBridge()
+n = b.run_json("def run(_context):\n    _emit(_board().airWires.count)\n",
+               expect_doc="my-board")       # refuses if another design is active
+```
+
+- **Units.** Every object-model getter, setter and point argument is an
+  integer in internal units, **320,000 per mm** (`bridge.IU_PER_MM`). Inputs
+  must be `int`; a float raises `TypeError`, and so does `Units.u2mm(float)`.
+  The prelude's `_mm(u)`, `_iu(mm)` and `_pt(x_mm, y_mm)` convert. The MCP read
+  tool returns the document unit (mm) instead. Never mix the two.
+- **Wrong-design trap.** With a design (`.fprj`) tab active and several designs
+  open, the read tool silently returns another design's rows. Reads and
+  commands still follow the active tab. `expect_doc` makes a script check the
+  active document's name before it touches anything; every steinmetz tool that
+  writes takes `--doc NAME` for it.
+- **Shared namespace.** Scripts run in one persistent `__main__`; a script
+  with no `run()` re-runs the previous one. Prelude names start with `_`.
+- **Output.** Over 1 MiB the output is replaced, not cut. After a
+  script-handler crash the crashed script's stdout arrives at the start of the
+  next response, so `run_json` takes the *last* result marker.
+- **Bulk writes** slow down inside one script (15 ms to 62 ms a write over 300
+  writes) unless `adsk.doEvents()` runs every ~25 writes.
+- **`Board.get3dPcbDesign(False)`** on a board with no 3D PCB returns an object
+  that kills the script handler when touched. Steinmetz never calls it.
+
+**What is where in steinmetz**
+
+| Need | API | Module |
+|---|---|---|
+| Fusion's airwires, pours per net, routed length, lock/mirror state | `Board.airWires`, `Signal.polyPours`, `Signal.totalLength`, `Element.locked` | `boardapi.read_live` |
+| Legality check | `Board.runDrc()` | `boardapi.run_drc`, `drc.py` |
+| Exact pad geometry | `Element.package` → `Package.smds` / `pads` | `boardapi.read_pad_geometry`, `board.apply_pad_geometry` |
+| Route an airwire | `SignalRouting.routeAirWires` | `route.py` |
+| Place parts, connect pins | `Instances.add`, `Nets.addByPins` | `schematic.py` |
+| Library search | `LibraryManager.search` / `executeQuery` | `libsearch.py` |
+| PDF / CAM export | `Board.exportManager` | `export.py` |
+
+**Airwires.** Current after every move, route and pour; no `RATSNEST`. On an
+unrouted board their total equals the Euclidean MST over each net's pads, which
+is what the placer optimizes (`steinmetz airwires` checks this per net). An
+airwire's end is a contact (`C1.1`) or, after partial routing, a point on a
+wire, via or pour (contact `None`). Airwire objects go stale after any route
+of their signal: look them up again by end points.
+
+**Pours.** `Signal.polyPours` lists a net's pours with their layers. Pours are
+un-filled on a freshly opened document and after any `RIPUP`; `RATSNEST` does
+not refill them, `pour.fillVisible = True` does. An un-filled pour's net shows
+its airwires again.
+
+**DRC.** `Board.runDrc()` takes 0.02-0.24 s, opens no dialog, leaves the
+modified flag alone and keeps approvals.
+
+- Never pass a rules file from a tool: `runDrc(file)` *replaces* the board's
+  design rules.
+- `Error.errorType` is 1 warning, 2 error, 4 airwire - one above the
+  `ErrorTypes` enum (`boardapi.ERR_*`).
+- DRC errors have position and layer but **no net or part names**; `drc.py`
+  attributes each to the nearest part.
+- `runDrc()` **is an undo step**: after a route and a `runDrc()`, one `UNDO;`
+  left the wire in place and only reset `Board.checked`. Do not count `UNDO;`s
+  to roll back work that had a DRC run in between.
+- Airwire and most copper errors are live (present without a run); a run adds
+  the checks live DRC skips, such as wire stubs.
+
+**Routing is drawing.** `routeAirWires`, `routeContacts`, `routePath` and
+`route(RouteInput)` draw the path you give and avoid nothing: a straight route
+through another net's pad is accepted. Only DRC says whether it is legal.
+
+- Calls are not idempotent: repeating `routeContacts` / `routePath` stacks
+  duplicate wires. `routeAirWires` refuses a stale airwire, which is why
+  `route.py` uses it.
+- Width 0 means the net class width and fails if that is 0 as well.
+- Bottom copper is the layer *named* `Bottom`: **304** on boards made by this
+  build (inner layers 2, 3, ... 303), 16 on older boards. Layer 16 is
+  `Route16` here and is not copper. Read the layer table.
+- **Unrouting.** `Wire.deleteMe()` is refused on a board linked to a schematic
+  (`Via.deleteMe()` works). Use `RIPUP`:
+  - `RIPUP (x y);` with a point on a wire (`RIPUP (23.9mm 10.5175mm);`) removes
+    exactly that wire. This is `route.py`'s rollback: one per wire, at its
+    midpoint.
+  - `RIPUP NET1 NET2;` unroutes whole signals (`steinmetz route --ripup`).
+  - Steinmetz never sends a bare `RIPUP;`.
+- **After a `RIPUP`, `Signal.wires` can still list one deleted wire**
+  (`isValid` false; touching its `layer` raises "This wire was deleted"). It
+  moves to whichever signal was ripped up last. Count valid wires only, or use
+  `Signal.totalLength`, which is correct.
+- `Signal.totalLength` is wire length plus the board thickness (1.535 mm) per
+  via; no airwires, no pours.
+- `Element.x` / `y` / `angle` setters bypass live DRC and cost three undo steps
+  a part; `MOVE` through `executeCommands` is one batch with a status per
+  command. `place.py` stays on `executeCommands`.
+
+**New documents** have no API: run the command definitions
+`NewElectronDesignDocumentCommand`, `NewElectronSchDocumentCommand` and
+`SwitchPcbDocCmd` with `commandDefinitions.itemById(id).execute()`. Each returns
+before it has run, so poll `app.activeDocument`; the board tab is active about
+a second before its elements exist, so poll `elements.count` too.
+`scripts/make_scratch_design.py` does all of this. `linkedSchematic`,
+`parentDesign` and in-design library searches need the design saved once.
+
+**Schematic edits.** `Instances.add` and `Nets.addByPins` replace `ADD` and
+`NETROUTE` for new work (`schematic.py`):
+
+- `InstanceInput.name` is a property, so a name is never parsed as a rotation.
+- `Nets.addByPins` exists only on a **sheet's** nets, takes `InstancePin`
+  objects, never opens the merge prompt and reports merges as data
+  (`mergedNetNames`). With the default policy a join of two differently named
+  nets fails with a message naming both; `MergeNetMergePolicy` with a name
+  merges silently.
+- It routes on a 0.1 inch grid: place parts on multiples of 2.54 mm. The
+  wiring is electrically right and visually poor.
+- ERC has no method; `ERC;` through `executeCommands` fills `Schematic.errors`.
+- A part added to the schematic appears on the board at once.
+
+**Exports.** `executeCamExport` runs the `.cam` job whose path you pass, on the
+board **as saved**: unsaved changes are missing and nothing warns. Output goes
+to `<folder>\<hub>\<project>\CAMOutputs\...`. `export.py` refuses a board with
+unsaved changes unless told `--allow-stale`, and never saves.
+
+**A recovery prompt can block the whole server.** After a Fusion crash,
+`documents.open` on a document that has recovery data raises a modal "Open
+recovery document instead?" dialog. The `execute` call that opened it never
+returns, and every later call (reads included) times out until someone answers
+the dialog in Fusion (seen 2026-12-01, logged in `fusion-mcp-dialog-log.md`).
+The bridge cannot answer it, and the answer decides whether the recovery file
+is deleted, so it is a person's call. After a crash, have a person restart
+Fusion; do not reopen documents from a script.
 
 ### Schematic auto-routing — `NETROUTE` (Insider builds)
 
