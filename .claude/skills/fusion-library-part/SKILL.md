@@ -321,7 +321,8 @@ When the IPC result and a limit disagree:
 
 | Case | Do |
 |---|---|
-| Silkscreen | Use the board maker's minimum or larger. If it then comes too close to a pad, shorten or move it |
+| Silkscreen lines | Use the board maker's minimum or larger. If it then comes too close to a pad, shorten or move it |
+| `>NAME` / `>VALUE` text | Keep the 0.75 mm size set below, even if the board maker's minimum height is larger. Report the difference; it is not a HOLD |
 | Pad smaller than the minimum, and there is room | Enlarge to the minimum. Then recalculate the gaps, toe, heel and side allowances, and record the change from IPC |
 | Pad smaller than the minimum, and no room | Keep the IPC size and mark it HOLD |
 | Anything else outside a limit | HOLD, with the value and the limit |
@@ -381,7 +382,7 @@ Besides the pads, draw (sizes after the board maker check above):
 |---|---|
 | 21 tPlace | Silkscreen corners and a pin 1 mark, lines at least the board maker's minimum width (0.15 mm if none is set), at least 0.15 mm clear of copper. Check mask clearance and distinct marker separation against fab limits |
 | 51 tDocu | Body outline at nominal size, pin 1 mark |
-| 25 / 27 | `>NAME` / `>VALUE` |
+| 25 / 27 | `>NAME` / `>VALUE`: size 0.75 mm, ratio 14 %, proportional font. Send `CHANGE FONT PROPORTIONAL;`, `CHANGE RATIO 14;` and `CHANGE SIZE 0.75mm;` before `TEXT`, and read `size`, `ratio` and `font` (1 = proportional) back |
 | 39 | Closed courtyard rectangle. Steinmetz's placer and Fusion's DRC use this layer (ComponentExcludeTop), so do not leave it out |
 | 31 tCream | Exposed pads, and any other pad (such as a SOT-223 tab) that the datasheet's stencil example splits: turn the pad's own paste off (`Smd.cream = False`) and draw separate openings with `Rectangles.addByCenterSize(centre, w, h, 31)` (documented; sizes must be even integers). Scale the datasheet's openings to our pad, keeping them inside it; with no stencil example, cover 50-80 % of an exposed pad. Every other pad keeps its default paste. Read the openings and `cream` back, and report the coverage |
 
