@@ -8,6 +8,7 @@
 #   -Do clickxy -X -Y ; -Do wheel -X -Y -Max -12      for controls with no name
 #   -Do fill -Text values.json                        {"fieldId": "8.8 mm"} into an open command dialog
 param([string]$Do='tree',[string]$Name='',[string]$Type='',[int]$X=0,[int]$Y=0,[string]$Out='',[int]$Max=400,[string]$Text='')
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing,System.Windows.Forms
 Add-Type @'
 using System;using System.Runtime.InteropServices;using System.Text;using System.Collections.Generic;
@@ -25,6 +26,13 @@ public static class W{
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h,StringBuilder s,int n);
  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h,out R r);
  [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(PT p);
+ [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr h,uint flag);
+ [DllImport("user32.dll")] public static extern bool GetCursorPos(out PT point);
+ public static bool OnTarget(int x,int y,IntPtr h){
+   PT point;
+   return GetCursorPos(out point) && point.X==x && point.Y==y &&
+     GetAncestor(WindowFromPoint(point),2)==h && GetForegroundWindow()==h;
+ }
  public struct PT{public int X,Y;}
  public static uint PidAt(int x,int y){PT p;p.X=x;p.Y=y;uint o;GetWindowThreadProcessId(WindowFromPoint(p),out o);return o;}
  public struct R{public int L,T,Ri,B;}
@@ -34,45 +42,118 @@ public static class W{
 }
 '@
 [void][W]::SetProcessDpiAwarenessContext([IntPtr](-4))
-$p=Get-Process Fusion360 | Where-Object MainWindowHandle -ne 0 | Select-Object -First 1
+$processes=@(Get-Process Fusion360 | Where-Object MainWindowHandle -ne 0)
+if($processes.Count -ne 1){throw 'Expected exactly one Fusion window process'}
+$p=$processes[0]
 if(-not $p){throw 'Fusion is not running'}
 $A=[System.Windows.Automation.AutomationElement]
 function Roots{ $c=New-Object System.Windows.Automation.PropertyCondition($A::ProcessIdProperty,$p.Id); $A::RootElement.FindAll('Children',$c) }
 function Show($e){ try{$c=$e.Current;$r=$c.BoundingRectangle; '{0} | {1} | {2} | {3} | {4},{5} {6}x{7} | en={8}' -f $c.ControlType.ProgrammaticName.Replace('ControlType.',''),$c.Name,$c.AutomationId,$c.ClassName,$r.X,$r.Y,$r.Width,$r.Height,$c.IsEnabled}catch{} }
 function Find{ foreach($r in Roots){ foreach($e in $r.FindAll('Descendants',[System.Windows.Automation.Condition]::TrueCondition)){ try{$c=$e.Current}catch{continue}; if($c.Name -like $Name -and ($Type -eq '' -or $c.ControlType.ProgrammaticName -eq "ControlType.$Type")){$e} } } }
-function Front{ if([W]::IsIconic($p.MainWindowHandle)){[void][W]::ShowWindow($p.MainWindowHandle,9)}
- $f=0; [void][W]::GetWindowThreadProcessId([W]::GetForegroundWindow(),[ref]$f); if($f -ne $p.Id){ $w=New-Object -ComObject WScript.Shell; [void]$w.AppActivate($p.Id); Start-Sleep -m 400; [void][W]::SetForegroundWindow($p.MainWindowHandle); Start-Sleep -m 400; [void][W]::GetWindowThreadProcessId([W]::GetForegroundWindow(),[ref]$f) }
- if($f -ne $p.Id){throw 'Fusion is not in front; nothing sent'} }
-function Click([int]$cx,[int]$cy,[string]$b='L'){ Front; if([W]::PidAt($cx,$cy) -ne $p.Id){throw "point $cx,$cy is not Fusion; nothing clicked"}
- [void][W]::SetCursorPos($cx,$cy); Start-Sleep -m 150; if($b -eq 'R'){[W]::mouse_event(8,0,0,0,0);[W]::mouse_event(16,0,0,0,0)}else{[W]::mouse_event(2,0,0,0,0);[W]::mouse_event(4,0,0,0,0)}; "clicked $b $cx,$cy" }
-function One{ $m=@(Find | ?{ $_.Current.BoundingRectangle.Width -gt 0 }); if($m.Count -eq 0){throw "no element '$Name' $Type"}; if($m.Count -gt 1){ $m|%{Show $_}; throw "$($m.Count) matches for '$Name'; nothing clicked" }; $m[0] }
+function Get-FusionWindow {
+  $handle=[W]::GetForegroundWindow()
+  $owner=0
+  [void][W]::GetWindowThreadProcessId($handle,[ref]$owner)
+  if($owner -ne $p.Id){throw 'Fusion lost focus. No input sent.'}
+  $handle
+}
+function Get-ActiveRoot {
+  $script:targetWindow=Get-FusionWindow
+  $A::FromHandle($script:targetWindow)
+}
+function Assert-TargetPoint([int]$cx,[int]$cy) {
+  if(-not [W]::OnTarget($cx,$cy,$script:targetWindow)){throw 'Window or cursor moved. Input stopped.'}
+}
+function Click([int]$cx,[int]$cy,[string]$b='L'){
+  if(-not $script:targetWindow){$script:targetWindow=Get-FusionWindow}
+  if((Get-FusionWindow) -ne $script:targetWindow -or [W]::PidAt($cx,$cy) -ne $p.Id){throw 'Wrong input target'}
+  [void][W]::SetCursorPos($cx,$cy)
+  Start-Sleep -Milliseconds 150
+  Assert-TargetPoint $cx $cy
+  if($b -eq 'R'){[W]::mouse_event(8,0,0,0,0);[W]::mouse_event(16,0,0,0,0)}
+  else{[W]::mouse_event(2,0,0,0,0);[W]::mouse_event(4,0,0,0,0)}
+  "clicked $b $cx,$cy"
+}
+function Get-Matches($root,$label,$kind){
+  foreach($element in $root.FindAll('Descendants',[System.Windows.Automation.Condition]::TrueCondition)){
+    $c=$element.Current
+    if($c.Name -ceq $label -and (-not $kind -or $c.ControlType.ProgrammaticName -eq "ControlType.$kind") -and
+       $c.IsEnabled -and -not $c.IsOffscreen -and $c.BoundingRectangle.Width -gt 0){$element}
+  }
+}
+function One {
+  $items=@(Get-Matches (Get-ActiveRoot) $Name $Type)
+  if($items.Count -ne 1){throw "Expected one visible '$Name', found $($items.Count)"}
+  $items[0]
+}
+function Send-FieldInput($field,$value){
+  if((Get-FusionWindow) -ne $script:targetWindow -or -not $field.Current.HasKeyboardFocus){throw 'Field lost focus'}
+  [System.Windows.Forms.SendKeys]::SendWait($value)
+  Start-Sleep -Milliseconds 60
+}
 switch($Do){
  'click'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) }
- 'dclick'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2); Start-Sleep -m 90; [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0) }
+ 'dclick'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2); Start-Sleep -Milliseconds 90; Assert-TargetPoint ($r.X+$r.Width/2) ($r.Y+$r.Height/2); [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0) }
  'savewait'{ $pkg=$Name; $lib=$Text; if(-not $pkg -or -not $lib){throw 'savewait needs -Name package and -Text library'}; $t=Get-Date; $quiet=0; $saved=$false
-   function Has($n,$ty){ $script:Name=$n; $script:Type=$ty; @(Find | ?{ $_.Current.BoundingRectangle.Width -gt 0 }) }
-   function Hit($e){ $r=$e.Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) }
-   while(((Get-Date)-$t).TotalSeconds -lt 90){ Start-Sleep -m 700
-     if(@(Has 'Unsaved changes' 'Text').Count){ $quiet=0
-       if(-not @(Has "*unsaved changes to $pkg will be discarded*" 'Text').Count){throw "the save prompt is not about $pkg; nothing clicked"}
-       $k=@(Has 'Save' 'Button'); if($k.Count -ne 1){throw "$($k.Count) Save buttons; nothing clicked"}; Hit $k[0]; $saved=$true; 'answered: Unsaved changes -> Save'; Start-Sleep 1; continue }
-     if(@(Has 'Description:' 'Text').Count){ $quiet=0
-       if(-not $saved){throw 'a version-description dialog is open that this run did not cause; nothing clicked'}
-       $k=@(Has 'Ok' 'Button'); if($k.Count -ne 1){throw "$($k.Count) Ok buttons; nothing clicked"}; Hit $k[0]; 'answered: version description -> Ok'; Start-Sleep 1; continue }
-     if([W]::Wins($p.Id) -match ('\| '+[regex]::Escape($lib)+'.*Autodesk Fusion')){ $quiet++; if($quiet -ge 3){ "clear after $([int]((Get-Date)-$t).TotalSeconds) s: no save dialog, $lib is in front"; return } } else { $quiet=0 } }
+   $acknowledged=$false
+   while(((Get-Date)-$t).TotalSeconds -lt 90){
+     Start-Sleep -Milliseconds 700
+     $root=Get-ActiveRoot
+     $unsaved=@(Get-Matches $root 'Unsaved changes' 'Text')
+     $description=@(Get-Matches $root 'Description:' 'Text')
+     if($unsaved.Count+$description.Count -gt 1){throw 'Ambiguous save dialog'}
+     if($unsaved.Count -or $description.Count){
+       $quiet=0
+       if($script:targetWindow -eq $p.MainWindowHandle){throw 'Cannot isolate save dialog'}
+       if([W]::GetAncestor($script:targetWindow,3) -ne $p.MainWindowHandle){throw 'Unexpected dialog owner'}
+       if($unsaved.Count){
+         if($saved){throw 'Repeated Save prompt'}
+         $labels=@($root.FindAll('Descendants',[System.Windows.Automation.Condition]::TrueCondition) |
+           Where-Object { -not $_.Current.IsOffscreen -and $_.Current.Name.Contains("unsaved changes to $pkg will be discarded") })
+         if($labels.Count -ne 1){throw 'Package identity uncertain'}
+         $button='Save'
+       } else {
+         if(-not $saved -or $acknowledged){throw 'Unexpected version prompt'}
+         $button='Ok'
+       }
+       $buttons=@(Get-Matches $root $button 'Button')
+       if($buttons.Count -ne 1){throw "Ambiguous $button button"}
+       $r=$buttons[0].Current.BoundingRectangle
+       Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2)
+       if($button -eq 'Save'){$saved=$true}else{$acknowledged=$true}
+       continue
+     }
+     if($script:targetWindow -eq $p.MainWindowHandle -and $root.Current.IsEnabled -and
+        $root.Current.Name -cmatch ('^'+[regex]::Escape($lib)+'(?=\s|\*|$).*Autodesk Fusion') -and
+        (-not $saved -or $acknowledged)){
+       $quiet++
+       if($quiet -ge 3){"Library visible. Verify document ID and saved version through the API."; return}
+     }else{$quiet=0}
+   }
    throw 'timed out waiting for the library; look at a screenshot, send no API call' }
  'rclick'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) 'R' }
  'menu'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) 'R'; $script:Name=$Text; $script:Type='Button'; $t=Get-Date; $m=$null
-   while(-not $m -and ((Get-Date)-$t).TotalSeconds -lt 5){ Start-Sleep -m 200; $m=@(Find)[0] }
+   while(-not $m -and ((Get-Date)-$t).TotalSeconds -lt 5){ Start-Sleep -m 200; $matchesFound=@(Get-Matches (Get-ActiveRoot) $Name $Type)
+     if($matchesFound.Count -gt 1){throw 'Ambiguous menu item'}
+     $m=$matchesFound[0] }
    if(-not $m){throw "menu item '$Text' did not appear"}; $r=$m.Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) }
- 'wheel'{ Front; if([W]::PidAt($X,$Y) -ne $p.Id){throw 'not Fusion'}; [void][W]::SetCursorPos($X,$Y); Start-Sleep -m 150; 1..([math]::Abs($Max))|%{[W]::mouse_event(0x800,0,0,[math]::Sign($Max)*120,0);Start-Sleep -m 60}; 'scrolled' }
+ 'wheel'{ $script:targetWindow=Get-FusionWindow; if([W]::PidAt($X,$Y) -ne $p.Id){throw 'not Fusion'}; [void][W]::SetCursorPos($X,$Y); Start-Sleep -m 150; 1..([math]::Abs($Max))|%{Assert-TargetPoint $X $Y; [W]::mouse_event(0x800,0,0,[math]::Sign($Max)*120,0);Start-Sleep -m 60}; 'scrolled' }
  'fill'{ $v=Get-Content $Text -Raw | ConvertFrom-Json; $h=@{}
-   foreach($r in Roots){ foreach($e in $r.FindAll('Descendants',(New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)))){ $id=$e.Current.AutomationId; if($id -match 'QTLineEdit_([A-Za-z0-9]+)_[^.]*$'){ $h[$Matches[1]]=$e } } }
-   foreach($k in $v.PSObject.Properties){ if(-not $h[$k.Name]){ throw "no field $($k.Name); nothing filled" } }
+   foreach($r in (Get-ActiveRoot)){ foreach($e in $r.FindAll('Descendants',(New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)))){ $id=$e.Current.AutomationId; if($id -match 'QTLineEdit_([A-Za-z0-9]+)_[^.]*$'){ $key=$Matches[1]
+     if($e.Current.IsOffscreen -or -not $e.Current.IsEnabled){continue}
+     if($h.ContainsKey($key)){throw "Duplicate field $key"}
+     $h[$key]=$e } } }
+   foreach($k in $v.PSObject.Properties){ if([string]$k.Value -notmatch '^\d+(\.\d+)?( mm)?$'){throw "Invalid numeric value for $($k.Name)"}
+     if(-not $h[$k.Name]){ throw "no field $($k.Name); nothing filled" } }
    foreach($k in $v.PSObject.Properties){ $r=$h[$k.Name].Current.BoundingRectangle; [void](Click ($r.X+30) ($r.Y+$r.Height/2)); Start-Sleep -m 150
-     Front; [System.Windows.Forms.SendKeys]::SendWait('^a'); Start-Sleep -m 60; [System.Windows.Forms.SendKeys]::SendWait($k.Value); Start-Sleep -m 60; [System.Windows.Forms.SendKeys]::SendWait('{TAB}'); Start-Sleep -m 150; "$($k.Name) = $($k.Value)" } }
+     Send-FieldInput $h[$k.Name] '^a'
+     Send-FieldInput $h[$k.Name] ([string]$k.Value)
+     Send-FieldInput $h[$k.Name] '{TAB}'
+     "$($k.Name) = $($k.Value)"
+   }
+ }
  'clickxy'{ Click $X $Y }
- 'keys'{ Front; [System.Windows.Forms.SendKeys]::SendWait($Text); "sent keys" }
+ 'keys'{ throw 'Use a scoped field action instead of arbitrary keystrokes' }
  'wins'{ "pid $($p.Id) responding $($p.Responding) fg $([W]::GetForegroundWindow()) main $($p.MainWindowHandle) iconic $([W]::IsIconic($p.MainWindowHandle))"; [W]::Wins($p.Id); [System.Windows.Forms.Screen]::AllScreens|%{"screen $($_.Bounds)"} }
  'tree'{ $n=0; foreach($r in Roots){ foreach($e in $r.FindAll('Descendants',[System.Windows.Automation.Condition]::TrueCondition)){ if($n++ -ge $Max){break}; Show $e } } }
  'find'{ Find | select -First $Max | %{ Show $_ } }

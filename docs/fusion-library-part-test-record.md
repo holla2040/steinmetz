@@ -156,7 +156,7 @@ one keeps its old copy of the part, without the model):
 
 `Package3d.urn` read empty after the save; what that means is not known.
 
-### Stage 4: PY32F031K18U6TR, QFN-32 5x5 with exposed pad, 2026-12-15. Passed
+### Stage 4: PY32F031K18U6TR, QFN-32 5x5 with exposed pad, 2026-12-15. Conditional test pass, production HOLD
 
 Datasheet: Puya PY32F031 V1.0 (English; dimensions checked against the Chinese V1.0), from
 puyasemi.com. Ordering code: K1 = 32 pins pinout 1, 8 = 64 KB, U = QFN, 6 = -40 to +85 C, TR = reel.
@@ -198,12 +198,79 @@ Measured again after reopening the saved package:
 | Terminal length (L) | 0.40 mm | 0.35 to 0.45 |
 | Pitch (e) | 0.50 mm, all sides | 0.50 |
 | Exposed pad (D2, E2) | 3.50 x 3.50 mm | 3.40 to 3.60 |
-| Terminal centre to pad centre | 0 offset, all 32 | - |
+| Terminal centre to pad centre | 0 tangential, 0.0895 mm inward radially on all 32 (corrected from assembled model) | Lands extend outward for toe allowance |
+| Terminal thickness c | 0.150 mm | 0.200 mm REF |
+| Exposed-pad corner chamfer h | absent | 0.30 to 0.40 mm |
 
 The model uses the maximum terminal width, so it is 0.03 mm wider than the pad on each side. The
 generator has no standoff field; it always draws 0.05 mm.
 
 `savewait` answered both save dialogs for the first time, in 7 s, with no API timeout.
+
+### Stage 4 independent review and correction, 2026-12-15
+
+**Production HOLD.** Puya does not establish an electrical connection for the centre pad
+in the sources checked. Pad 33 is a CAD convention. The original VSS connection is
+provisional. Confirm with Puya before use. Neither ERC nor DRC establishes that net.
+
+Sources from [Puya's K18U6 page](https://www.puyasemi.com/en/py32f031/2696.html) included
+[English V1.0](https://www.puyasemi.com/download_path/%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C/MCU/PY32F031_Datasheet_V1.0.pdf),
+dated 2026-02-09, SHA-256
+`d623e7b60f75d6a8170a9b01dd0be6902fcee528c510fac51a058e6cc4963d7a`.
+See pp. 27, 29-47, 77 and 81. Searches of reference manual V0.6 and AN1038 V1.6
+also found no EP assignment.
+
+Library v3, r1 design v4, schematic v2, board v4 and assembled 3D PCB v1 were inspected.
+All 32 K1 assignments agree with Figure 3-6 and Table 3-2. In increasing pad order:
+
+| Pads | Library pin names |
+|---|---|
+| 1-8 | VCC, PF0-OSC_IN, PF1-OSC_OUT, PF2-NRST, PF3, PA0, PA1, PA2 |
+| 9-16 | PA3, PA4, PA5, PA6, PA7, PB0, PB1, VSS@1 |
+| 17-24 | PB2, PA8, PA9, PA10, PA11, PA12, PA13-SWDIO, PA14-SWCLK |
+| 25-32 | PA15, PB3, PB4, PB5, PB6, PB7, PF7-BOOT0, PB8 |
+| 33 | VSS@EP (unverified) |
+
+Pins 1, 16 and provisional 33 are Pwr. The other 30 are IO. PF2/reset selection depends
+on option bytes. PA13/14 default to SWD and PF7 to boot input. See pp. 45-47 for
+peripheral multiplexing, which the symbol does not encode. The placed device used v3,
+with 26 no-connect marks and PA1, PA6, PA11 and PB5 routed. Existing check collections
+were empty and the board had no airwires. No historical rule experiment was rerun.
+
+Independent IPC-7351B Table 3-15 calculation in mm used span 4.90-5.10,
+terminal length 0.35-0.45, width 0.18-0.30, toe/heel/side 0.30/0/-0.04,
+F = P = 0.05. RMS inner tolerance 0.244949, adjusted inner maximum 4.322474.
+Outer/inner spans 5.712132/4.067524 give 0.822304 x 0.239284 at radius 2.444914.
+After separate 0.01 mm rounding, actual spans are 5.70/4.06, row spacing 4.88.
+Copper gaps are 0.260 same row, 0.2263 corner and 0.280 to EP.
+
+**Actual r1 artwork.** Exported board and stock `example_2_layer.cam` in scratch
+on 2707.1.23. These measurements apply to that job and the original board only.
+
+- Board XML confirms `mdSmdVia=0mil`. The 6 mil baseline and unchanged reload counts
+  above are historical. Zero is a board-wide exception.
+- Top mask Gerber D12/D13 openings are 1.0232 x 0.4432 mm (rotated on two sides).
+  D14 is 3.7032 mm square. Expansion is 4 mil (0.1016 mm) per edge. Remaining webs
+  are 0.0568 mm along rows and 0.0768 mm to the EP. **All four corner pairs merge**
+  by 0.0432 mm on each axis (0.1600 minus twice 0.1016). The nearest silk stroke
+  has only 0.0684 mm to the opening. Confirm limits and regenerate the artwork.
+  For example 0.040 mm expansion would leave a 0.1131 mm diagonal corner web,
+  subject to registration capability. No rule change was made.
+- Top paste Gerber has 32 lead flashes at 0.82 x 0.24 mm and four 1.30 mm squares
+  at (±0.95, ±0.95), 55.18% EP coverage, 0.60 mm central web and 0.15 mm setback.
+- Drill T2 has six 0.350 mm holes. Five at centre and ±0.95 mm on each axis
+  are inside the EP opening. The closest drill-to-paste gap is 0.125 mm.
+  The sixth is a routing via. Bottom copper D12 is 0.7564 mm diameter
+  (0.2032 mm nominal radial ring). The bottom mask Gerber has no via apertures.
+  Verify actual tenting, fill/cap, finished holes and solder wicking with the supplier.
+  There is no connected heat-spreading plane.
+
+**Library v4 only.** Saved a HOLD warning in the device headline and separated the
+pin 1 silk dot from the corner. The dot moved from (-2.87, 2.35) to (-2.95, 2.35)
+and changed from 0.40 to 0.28 mm outside diameter. Nominal gap increased from
+0.01 to 0.15 mm. Verified cloud version completion, mapping, pad geometry and model link.
+The original r1 board still uses v3. No wiring, mask rules or 3D solids were changed.
+A fresh v4 placement, CAM and rule checks remain pending EP confirmation.
 
 ## Still to test
 

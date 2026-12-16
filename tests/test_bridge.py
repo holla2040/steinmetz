@@ -74,6 +74,27 @@ class Prelude(unittest.TestCase):
             self.ns["_expect"]("comet")
         self.assertIn("nothing was changed", str(cm.exception))
 
+    def test_snapshot_checks_every_identity_field_and_revision(self):
+        from types import SimpleNamespace as Obj
+        app = self.ns["_app"]
+        app.data = Obj(activeHub=Obj(id="hub"))
+        doc = app.activeDocument
+        doc.isSaved = False
+        doc.creationId = "new-tab"
+        snapshot = self.ns["_identity"]()
+        self.ns["_expect"](snapshot)
+        doc.isSaved = True
+        doc.dataFile = Obj(id="file", versionNumber=3, parentProject=Obj(id="project"))
+        with self.assertRaises(RuntimeError):
+            self.ns["_expect"](snapshot)
+        snapshot = self.ns["_identity"]()
+        self.ns["_expect"](snapshot)
+        for key in ("name", "type", "creation", "hub", "project", "file", "revision"):
+            with self.subTest(key=key), self.assertRaises(RuntimeError):
+                self.ns["_expect"]({**snapshot, key: str(snapshot[key]) + "0"})
+        with self.assertRaises(RuntimeError):
+            self.ns["_expect"]({})
+
     def test_board_guard_names_the_wrong_editor(self):
         self.ns["_E"].Board = type("Board", (), {"cast": staticmethod(lambda p: None)})
         with self.assertRaises(RuntimeError) as cm:
@@ -82,6 +103,30 @@ class Prelude(unittest.TestCase):
 
 
 class Commands(unittest.TestCase):
+    def test_scratch_setup_requires_new_board_and_checks_before_save(self):
+        from scripts.make_scratch_design import _board_setup
+        b = FakeBridge()
+        tab = dict(type="adsk::electron::BoardDocument", creation="new", file=None)
+        args = (b, dict(size=(30, 20), parts=[], fixed={}), "test", "tmp", "test")
+        for wrong in ("Untitled", dict(tab, file="saved"), dict(tab, type="other")):
+            with self.assertRaises(ValueError):
+                _board_setup(*args, expect_doc=wrong)
+        self.assertFalse(b.scripts)
+        _board_setup(*args, expect_doc=tab)
+        script = b.scripts[0]
+        self.assertLess(script.index("unexpected board contents"), script.index("wr.deleteMe()"))
+        self.assertLess(script.index("wr.deleteMe()"), script.rindex("_expect("))
+        self.assertLess(script.rindex("_expect("), script.index("doc.saveAs("))
+
+    def test_guard_is_in_same_script_before_commands(self):
+        b = FakeBridge(['__CMD_START__{}__CMD_END__'])
+        b.execute_commands(["GRID MM;"], expect_doc={"creation": "test"})
+        script = b.scripts[0]
+        self.assertLess(script.index("_expect({'creation': 'test'})"),
+                        script.index("def run(_context):"))
+        with self.assertRaises(ValueError):
+            b.execute_commands(["GRID MM;"], expect_doc={})
+
     def test_run_eagle_batch_terminates_every_command(self):
         res = {"success": True, "rolledBack": False, "drawing": "Board",
                "results": [{"command": "GRID MM;", "status": 0, "messages": []},

@@ -12,8 +12,8 @@ the circuit says so) and saves the design under ``--title``. The result is the
     python scripts/make_scratch_design.py --title steinmetz-scratch-b --circuit dual555
 
 Safety: the title must contain ``steinmetz``; the design is saved only into
-``--project`` (default ``tmp``); every write is guarded on the active
-document's name (``Untitled`` until the save). New documents come from command
+``--project`` (default ``tmp``). Writes to new tabs check the document's
+creation ID, type and hub before use. New documents come from command
 definitions, which return before they have run, so each step is polled.
 
 This is the one steinmetz script that **saves** a document - a new one that it
@@ -115,19 +115,32 @@ def _wait(bridge, what, test, timeout=60.0, every=0.4):
     raise SystemExit(f"timed out waiting for {what}: last state {last!r}")
 
 
-def _command(bridge, cid):
+def _command(bridge, cid, *, expect_doc=None):
     bridge.run_json("def run(_context):\n"
-                    f"    _emit(bool(_app.userInterface.commandDefinitions.itemById({cid!r}).execute()))\n")
+                    f"    _emit(bool(_app.userInterface.commandDefinitions.itemById({cid!r}).execute()))\n",
+                    expect_doc=expect_doc)
 
 
-def _board_setup(bridge, spec, title, project, description):
+def _board_setup(bridge, spec, title, project, description, *, expect_doc):
     """Outline, grid, naive row layout, then saveAs. One execute call."""
+    if (not isinstance(expect_doc, dict) or not expect_doc.get("creation")
+            or expect_doc.get("type") != "adsk::electron::BoardDocument"
+            or expect_doc.get("file") is not None):
+        raise ValueError("expected a new unsaved board identity")
     w, h = spec["size"]
     names = [p[0] for p in spec["parts"]]
     body = "\n".join([
         "def run(_context):",
         "    b = _board()",
+        "    doc = _app.activeDocument",
+        f"    projects = [p for p in _items(_app.data.dataProjects) if p.name == {project!r}]",
+        "    if len(projects) != 1 or doc.isSaved:",
+        "        raise RuntimeError('ambiguous destination or existing board')",
+        "    folder = projects[0].rootFolder",
         f"    w, h, fixed, names = {w!r}, {h!r}, {spec['fixed']!r}, {names!r}",
+        "    if sorted(e.name for e in _items(b.elements)) != sorted(names):",
+        "        raise RuntimeError('unexpected board contents')",
+        f"    _expect({expect_doc!r})",
         "    b.grid.unit = _E.GridUnits.MMGridUnit",
         "    b.grid.unitdist = _E.GridUnits.MMGridUnit",
         "    b.grid.distance = 0.5",
@@ -146,18 +159,12 @@ def _board_setup(bridge, spec, title, project, description):
         "            x, y, a = 4.0 + 4.0 * (k % per_row), 3.0 + 3.0 * (k // per_row), 0",
         "            k += 1",
         "        e.x = _iu(x); e.y = _iu(y); e.angle = a",
-        "        adsk.doEvents()",
-        "    folder = None",
-        "    for p in _items(_app.data.dataProjects):",
-        f"        if p.name == {project!r}:",
-        "            folder = p.rootFolder",
-        "    if folder is None:",
-        f"        raise RuntimeError('no hub project named %r' % {project!r})",
-        f"    ok = _app.activeDocument.saveAs({title!r}, folder, {description!r}, '')",
+        f"    _expect({expect_doc!r})",
+        f"    ok = doc.saveAs({title!r}, folder, {description!r}, '')",
         "    _emit({'saved': bool(ok), 'elements': b.elements.count, 'signals': b.signals.count,",
         "           'airwires': b.airWires.count})",
     ])
-    return bridge.run_json(body, "Untitled")
+    return bridge.run_json(body, expect_doc)
 
 
 def main() -> int:
@@ -178,39 +185,58 @@ def main() -> int:
     if missing:
         raise SystemExit(f"library components not found: {missing}")
 
-    is_doc = lambda kind, name: (lambda d: d["type"] == kind and name in d["name"])(
-        bridge.active_document())
+    existing = set(bridge.run_json(
+        "def run(_context):\n    _emit([d.creationId for d in _items(_app.documents)])"))
+
+    def new_tab(kind):
+        tab = bridge.document_identity()
+        if (tab["type"] == "adsk::electron::" + kind and tab["creation"]
+                and tab["creation"] not in existing and tab["file"] is None):
+            existing.add(tab["creation"])
+            return tab
+        return None
+
+    def wait_tab(label, kind):
+        def capture():
+            nonlocal tab
+            tab = new_tab(kind)
+            return tab
+        tab = None
+        elapsed = _wait(bridge, label, capture)
+        print(f"{label:16s}{elapsed:5.2f}s")
+        return tab
+
     _command(bridge, "NewElectronDesignDocumentCommand")
-    print(f"design tab      {_wait(bridge, 'the new design tab', lambda: is_doc('EcadDesignDocument', 'Untitled')):5.2f}s")
-    _command(bridge, "NewElectronSchDocumentCommand")
-    print(f"schematic tab   {_wait(bridge, 'the new schematic tab', lambda: is_doc('SchematicDocument', 'Untitled')):5.2f}s")
+    design = wait_tab("design tab", "EcadDesignDocument")
+    _command(bridge, "NewElectronSchDocumentCommand", expect_doc=design)
+    schematic_tab = wait_tab("schematic tab", "SchematicDocument")
 
     t = time.monotonic()
     parts = [{"name": n, "ref": refs[(lib, comp, dev)], "value": val,
               "x": x * IN, "y": y * IN, "angle": ang}
              for n, lib, comp, dev, val, x, y, ang in spec["parts"]]
-    r = schematic.add_parts(bridge, parts, expect_doc="Untitled")
+    r = schematic.add_parts(bridge, parts, expect_doc=schematic_tab)
     if r["failed"]:
         raise SystemExit(f"parts failed: {r['failed']}")
-    schematic.add_net_class(bridge, "default", 0.25, 0.4, 0.2, expect_doc="Untitled")
-    schematic.add_net_class(bridge, "PWR", 0.5, 0.4, 0.2, expect_doc="Untitled")
+    schematic.add_net_class(bridge, "default", 0.25, 0.4, 0.2, expect_doc=schematic_tab)
+    schematic.add_net_class(bridge, "PWR", 0.5, 0.4, 0.2, expect_doc=schematic_tab)
     c = schematic.connect(bridge, [{"name": n, "class": cls, "pins": pins}
-                                   for n, cls, pins in spec["nets"]], expect_doc="Untitled")
+                                   for n, cls, pins in spec["nets"]], expect_doc=schematic_tab)
     if c["failed"] or c["mismatch"] or c["open_pins"]:
         raise SystemExit(f"nets: failed {c['failed']} mismatch {c['mismatch']} "
                          f"open {c['open_pins']}")
     print(f"schematic       {time.monotonic() - t:5.2f}s  {len(r['added'])} parts, "
           f"{len(c['nets'])} nets, 0 open pins")
 
-    _command(bridge, "SwitchPcbDocCmd")
-    print(f"board tab       {_wait(bridge, 'the board tab', lambda: is_doc('BoardDocument', 'Untitled')):5.2f}s")
+    _command(bridge, "SwitchPcbDocCmd", expect_doc=schematic_tab)
+    board_tab = wait_tab("board tab", "BoardDocument")
     # the tab is active about a second before its elements exist
     count = "def run(_context):\n    _emit(_board().elements.count)\n"
-    print(f"board elements  {_wait(bridge, 'the board elements', lambda: bridge.run_json(count, 'Untitled') == len(parts)):5.2f}s")
+    print(f"board elements  {_wait(bridge, 'the board elements', lambda: bridge.run_json(count, board_tab) == len(parts)):5.2f}s")
 
     t = time.monotonic()
     s = _board_setup(bridge, spec, args.title, args.project,
-                     f"steinmetz scratch design ({args.circuit})")
+                     f"steinmetz scratch design ({args.circuit})", expect_doc=board_tab)
     print(f"outline+layout+save {time.monotonic() - t:5.2f}s  {s}")
     doc = bridge.active_document()
     print(f"active: {doc['name']} ({doc['type']}), modified {doc['modified']}")

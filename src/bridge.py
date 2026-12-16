@@ -127,7 +127,18 @@ def _doc():
     d = _app.activeDocument
     return {"name": d.name, "type": d.objectType.split("::")[-1],
             "modified": bool(d.isModified), "version": _app.version}
+def _identity():
+    d = _app.activeDocument
+    f = d.dataFile if d.isSaved else None
+    return dict(name=d.name, type=d.objectType, creation=d.creationId,
+                hub=_app.data.activeHub.id, project=f.parentProject.id if f else None,
+                file=f.id if f else None, revision=f.versionNumber if f else None)
 def _expect(part):
+    if isinstance(part, dict):
+        actual = _identity()
+        if actual != part or not actual['creation'] or not actual['hub']:
+            raise RuntimeError("document identity changed; nothing was changed")
+        return
     name = _app.activeDocument.name
     if part and part.lower() not in name.lower():
         raise RuntimeError("active document is %r, expected a name containing %r; "
@@ -390,25 +401,29 @@ class FusionBridge:
             raise FusionError(payload.get("error") or payload.get("message") or payload)
         return payload
 
-    def run_json(self, body: str, expect_doc: str | None = None) -> Any:
+    def run_json(self, body: str, expect_doc: str | dict | None = None) -> Any:
         """Run an object-API script inside Fusion and return what it ``_emit``s.
 
         ``body`` must define ``def run(_context):`` and call ``_emit(obj)``
         once; :data:`API_PRELUDE` is prepended (``_E``, ``_app``, ``_mm``,
         ``_iu``, ``_pt``, ``_items``, ``_doc``, ``_board``, ``_schematic``,
         ``_commands``). With ``expect_doc`` the script first checks that the
-        active document's name contains that text and raises before touching
-        anything otherwise - the guard against acting on the wrong open design.
+        active document. A document_identity() snapshot requires an exact match.
+        Legacy string arguments still match a substring for CLI compatibility.
 
         The result is taken from the *last* marker pair in the output: after a
         script-handler crash Fusion can deliver the crashed script's stdout at
         the start of the next response.
         """
-        guard = ("\n_expect(%r)\n" % expect_doc) if expect_doc else "\n"
+        guard = ("\n_expect(%r)\n" % expect_doc) if expect_doc is not None else "\n"
         msg = self.execute(API_PRELUDE + guard + body).get("message", "") or ""
         if _JSON_START not in msg or _JSON_END not in msg:
             raise FusionError(f"script produced no result: {msg[-500:]!r}")
         return json.loads(msg.rsplit(_JSON_START, 1)[1].split(_JSON_END, 1)[0])
+
+    def document_identity(self) -> dict:
+        """Capture the active tab once. Verify it before reusing it as expect_doc."""
+        return self.run_json("def run(_context):\n    _emit(_identity())\n")
 
     def active_document(self) -> dict:
         """``{"name", "type", "modified", "version"}`` of Fusion's active tab."""
@@ -495,7 +510,8 @@ class FusionBridge:
         return self._command_api
 
     def execute_commands(self, commands: list[str], stop_on_error: bool = True,
-                         rollback_on_error: bool = False) -> dict:
+                         rollback_on_error: bool = False, *,
+                         expect_doc: dict | None = None) -> dict:
         """Run EAGLE commands as one batch through ``EcadDrawing.executeCommands``.
 
         Targets the active Electronics editor. Returns ``{"success", "rolledBack",
@@ -515,6 +531,10 @@ class FusionBridge:
                   .replace("__STOP__", repr(bool(stop_on_error)))
                   .replace("__ROLLBACK__", repr(bool(rollback_on_error)))
                   .replace("__COMMANDS__", repr([c.strip() for c in commands])))
+        if expect_doc is not None:
+            if not isinstance(expect_doc, dict) or not expect_doc:
+                raise ValueError("expected a document_identity() snapshot")
+            script = API_PRELUDE + "\n_expect(%r)\n" % expect_doc + script
         msg = self.execute(script).get("message", "") or ""
         if "__CMD_START__" not in msg or "__CMD_END__" not in msg:
             raise FusionError(f"executeCommands produced no parseable result: {msg!r}")
