@@ -1,12 +1,15 @@
 ---
 name: fusion-library-part
-description: Build a Fusion Electronics library part end to end from a part number and a datasheet - symbol with pin names and numbers, IPC-7351B nominal footprint, device with pin-to-pad mapping and attributes, 3D package, then a test schematic and board with ERC and DRC. Use when the user gives a part number and a datasheet (URL or file) and wants a library part, symbol, footprint or package made in Fusion. The 3D package is made by driving Fusion's window on Windows, because the API can't create one.
+description: Build a Fusion Electronics library part end to end from a part number and a datasheet - symbol with pin names and numbers, IPC-7351B nominal footprint, device with pin-to-pad mapping and attributes, 3D package, then a test schematic and board with ERC and DRC. Use when the user gives a part number and a datasheet (URL or file) and wants a library part, symbol, footprint or package made in Fusion. Also use it to tidy parts already in a library: name and value text, footprint names, 3D models, or splitting a footprint that two devices share. The 3D package is made by driving Fusion's window on Windows, because the API can't create one.
 ---
 
 # fusion-library-part: datasheet to checked library part
 
 **Input:** a part number and where the datasheet is (URL or file). Optional: the
 target library, attributes to add, and any of the local settings below.
+
+**Changing parts that are already in the library** is a different job: go to
+[Changing existing parts](#changing-existing-parts). The steps before it are for new parts.
 
 **Local settings.** Read `~/.claude/fusion-library-part.local.md` (in the user's home folder, on Windows
 `%USERPROFILE%\.claude\`) if it is there. It holds this user's own values and lives outside the repo, so a
@@ -327,7 +330,7 @@ When the IPC result and a limit disagree:
 | Case | Do |
 |---|---|
 | Silkscreen lines | Use the board maker's minimum or larger. If it then comes too close to a pad, shorten or move it |
-| `>NAME` / `>VALUE` text | Keep the 0.75 mm size set below, even if the board maker's minimum height is larger. Report the difference; it is not a HOLD |
+| `>NAME` / `>VALUE` text | Keep the 0.6096 mm size set below, even if the board maker's minimum height is larger. Report the difference; it is not a HOLD |
 | Pad smaller than the minimum, and there is room | Enlarge to the minimum. Then recalculate the gaps, toe, heel and side allowances, and record the change from IPC |
 | Pad smaller than the minimum, and no room | Keep the IPC size and mark it HOLD |
 | Anything else outside a limit | HOLD, with the value and the limit |
@@ -403,7 +406,7 @@ Besides the pads, draw (sizes after the board maker check above):
 |---|---|
 | 21 tPlace | Silkscreen corners and a pin 1 mark, lines at least the board maker's minimum width (0.15 mm if none is set), at least 0.15 mm clear of copper. Check mask clearance and distinct marker separation against fab limits |
 | 51 tDocu | Body outline at nominal size, pin 1 mark |
-| 25 / 27 | `>NAME` / `>VALUE`: size 0.75 mm, ratio 14 %, proportional font. Send `CHANGE FONT PROPORTIONAL;`, `CHANGE RATIO 14;` and `CHANGE SIZE 0.75mm;` before `TEXT`, and read `size`, `ratio` and `font` (1 = proportional) back |
+| 25 / 27 | `>NAME` / `>VALUE`: size 0.6096 mm (24 mil), ratio 21 %, proportional font, name centred above the part and value centred below, as close as the rules allow. Add both with `TEXT` anywhere, then run `footprint_text.py` (see [Changing existing parts](#changing-existing-parts)), which sets all of it and reads it back |
 | 39 | Closed courtyard rectangle. Steinmetz's placer and Fusion's DRC use this layer (ComponentExcludeTop), so do not leave it out |
 | 31 tCream | Exposed pads, and any other pad (such as a SOT-223 tab) that the datasheet's stencil example splits: turn the pad's own paste off (`Smd.cream = False`) and draw separate openings with `Rectangles.addByCenterSize(centre, w, h, 31)` (documented; sizes must be even integers). Scale the datasheet's openings to our pad, keeping them inside it; with no stencil example, cover 50-80 % of an exposed pad. Every other pad keeps its default paste. Read the openings and `cream` back, and report the coverage |
 
@@ -496,19 +499,28 @@ top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI gu
   `ElectronicsPackageGenerator` add-in is off: stop and ask the user to start it (Shift+S). It
   had been turned off here. Don't change add-in settings yourself.
 - The library is the active tab and saved. Fusion must already have foreground focus.
-  The helper refuses ambiguous controls or dialogs it cannot isolate. Field values must
+  The terminal takes focus whenever the user types in it, so run `-Do wait` in the background, ask them to click
+  once on an empty part of the canvas, and carry on when it returns.
+- Find things by searching, never by scrolling: `-Do search` for the Content Manager. To learn which folder a
+  file is in, ask the user to type its name in the data panel's search box; its card says "Stored in".
+  Fusion's file pickers have no search.
+- `shot` refuses if another app covers Fusion, so that it can't photograph the user's other windows. If
+  something comes up in front, stop and say where things stand.
+- The helper refuses ambiguous controls or dialogs it cannot isolate. Field values must
   be unsigned decimals formatted as strings with a literal ` mm` suffix for lengths.
 
 **Sequence.** After each action run `wins`, and look at a screenshot before the next one.
 Coordinates differ every time: take them from that screenshot, never from this file.
-1. `menu -Name <PKG> -Type Text -Text 'Create New 3D Model'`.
+1. Open the Content Manager's Footprints tab, `search -Text <PKG>`, then `menu -Name <PKG> -Type DataItem -Text 'Create New 3D Model'`. On another tab the search finds no footprint.
 2. A Save dialog opens. **Save 3D packages in the 3D model
    folder from the local settings**, unless the user names another place. Never in a project's top
    level, and not in the folder the dialog defaults to. Open the list with
    the arrow, `click` the project (TreeItem), then open each folder in turn in the right-hand list.
    Confirm on a screenshot that Location shows the whole path, then `click` Save. If a folder is
    missing, Cancel and ask; don't create it. The 3D editor opens on our footprint.
+   It remembers the folder for the next model in the same session.
 3. Click the Package Generator icon, then the package type. Neither has a name in UI Automation.
+   Opening or closing the data panel moves everything, so take a new screenshot after either.
 4. The dialog must have no Footprint or Manufacturing tab. If it has one, Cancel and stop.
 5. `fill` with a JSON of field id to value, units typed out. The ids are the input ids in the
    generator's source: `bodyLengthMin`, `verticalPinPitch` and so on.
@@ -569,6 +581,10 @@ width, and the exposed pad or tab if there is one.
 - A gives only a max and A1 only a min, where the dialog has them.
 - The QFP model is drawn at the **maximum** body, span, height and lead width, and at the
   middle of the lead length. Check the calculator for other types, and tell the user.
+- Chip (measured for 0201 to 2512, 2707.1.23): the labels are easy to swap. `bodyWidth*` is the part's
+  **length** (D), `bodyLength*` its width (E), `bodyHeightMax` its height, `padWidth*` and `oddPadWidth*` the two
+  terminals. Component Family opens on Resistor: for anything else click the list, then the entry (`clickxy`, from a screenshot), as it sets the colour. The model
+  is drawn at the maximum of every value, as two terminals and a body.
 - A value the datasheet doesn't give: say so, and say what to enter and why. Don't present
   it as a datasheet value.
 - No generator for the package: say so, and give the Attach Existing 3D Model route with a
@@ -743,6 +759,62 @@ job stops early. Only the library item and its 3D package stay, unless the user 
 4. Read the folder back once and confirm nothing from this run is left. Report what was deleted, and
    anything that could not be.
 5. Delete this run's images, ULPs and result files from the Fusion scratch dir as well.
+
+## Changing existing parts
+
+For parts already in a library, when the user asks for it. Do only the change asked for, to the parts named. The [rules for
+every write](#rules-for-every-write) still apply. Everything here was measured on 2707.1.23.
+
+**Before the first change**
+1. The library is the active tab and has **no unsaved changes**. If it has some, stop and ask.
+2. List what will change, and every device that uses each footprint. A change to a shared footprint reaches
+   all of them: say which.
+3. Read every footprint's texts and every device's footprint, pins and 3D packages into a file outside the repo. After
+   each step, read them again and compare: only the planned items may differ.
+4. Change one part first and let the user look at it. Then do the rest.
+
+Leave the changes unsaved until the user says to save. Then `save('what changed')`, and check that the
+version went up and `isModified` is False. Making a 3D model needs a saved library, so ask before starting one.
+
+**Name and value text.** `footprint_text.py` in this skill's folder sets size (0.6096 mm), ratio (21), proportional font, centring
+and distance, reads the whole library back, and exports pictures. It needs no mouse:
+
+```
+python .claude/skills/fusion-library-part/footprint_text.py --lib <LIB> <footprint>... --dry-run
+python .claude/skills/fusion-library-part/footprint_text.py --lib <LIB> <footprint>... --images
+```
+
+The text goes as near as the largest of these allows: 0.20 mm from the pads (0.05 mask opening, 0.15 silkscreen to
+opening), just outside the courtyard, or 0.15 mm from printed lines above or below it. Both texts centre between the
+pads, so a through-hole part with its origin on pin 1 still comes out centred. **Look at every picture**: the script
+stops or prints `LOOK` for shapes it can't measure. Fusion's own `normalize-text` ULP is for boards: it also
+changes fixed labels and smashes every part. Don't use it for this.
+
+**Rename a footprint.** Set `Package.name`. Devices follow it. Check for a clash first, ignoring case. Tell the user that
+boards keep the old name until they are updated from the library, which has not been tested here.
+
+**Add a size to a device.** Make the footprint (step 3, or the maker's recommended pads if the family uses those), then
+`deviceSet.devices.add(pkg, '-0201')`, `connect` each pin, and copy the attributes its sister sizes have.
+
+**Give a device its own footprint**, when two devices share one. A device's footprint can't be changed, so:
+1. `packages.add` the new name and redraw the old one's contents with commands. `TEXT` ignores alignment: set `Text.align`
+   afterwards. Compare every object with the original.
+2. Rename the old variant to `<name>-OLD`, add a new variant with the old name on the new footprint, and copy its
+   pins and attributes.
+3. Compare the two, and only then `deleteMe()` the old one.
+
+**3D models.** A model belongs to a footprint. A device with no model takes the first one its footprint gets; a device that has
+one keeps it.
+- *New model:* step 6, one footprint at a time.
+- *Copy of a model in the hub:* `menu -Name <PKG> -Type DataItem -Text 'Attach Copy of Existing 3D Model'`, pick the file, and
+  in the Save dialog use `type` to give the copy a name the library doesn't have yet. No 3D editor opens.
+- *Switch a device to another model:* `EDIT '<DEV>.dev';`, then in the Variants panel the row's `...` button and
+  `invoke -Name 'Replace Package'`. Search the dialog for the footprint, check that its preview names the right footprint
+  **and** 3D model, and press OK. Pins and attributes stayed as they were; check them anyway.
+- *Remove an unused model:* `Package3d.deleteMe()`. It fails while a device uses it. The file in the hub stays.
+
+**Report** what changed, per footprint, with the old and new values; which other devices it reached; whether it is saved, and as
+which version; and that nothing was placed on a board, unless it was.
 
 ## When Fusion blocks
 

@@ -1,11 +1,15 @@
 # Drives Fusion's window with Windows UI Automation and user32. Nothing to install. Run with pwsh 7.
 # Every click checks that Fusion is in front and owns the point; otherwise it throws and sends nothing.
 #   -Do wins | tree | find -Name N [-Type Button]     look only
-#   -Do shot -Out F.png [-Text 'x,y,w,h']             screenshot (pixels are screen minus x,y)
+#   -Do shot -Out F.png [-Text 'x,y,w,h']             screenshot (pixels are screen minus x,y); refused if another app covers it
+#   -Do wait [-Max 600]                               wait until the user has brought Fusion to the front (seconds)
 #   -Do click|dclick|rclick -Name N -Type T                  refuses unless exactly one match
 #   -Do menu -Name N -Type T -Text 'Menu item'        right-click and choose, in one go
 #   -Do savewait -Name PKG -Text LIB                after Finish: answer both save dialogs, wait for the library
 #   -Do clickxy -X -Y ; -Do wheel -X -Y -Max -12      for controls with no name
+#   -Do search -Text NAME                             type NAME in the Content Manager's search box, to isolate one item
+#   -Do type -Name OLD -Text NEW                      replace OLD with NEW in the focused text box that holds OLD
+#   -Do invoke -Name N                                trigger a menu item by name; for popup menus, which click refuses
 #   -Do fill -Text values.json                        {"fieldId": "8.8 mm"} into an open command dialog
 param([string]$Do='tree',[string]$Name='',[string]$Type='',[int]$X=0,[int]$Y=0,[string]$Out='',[int]$Max=400,[string]$Text='')
 $ErrorActionPreference = 'Stop'
@@ -91,16 +95,43 @@ function Send-FieldInput($field,$value){
   [System.Windows.Forms.SendKeys]::SendWait($value)
   Start-Sleep -Milliseconds 60
 }
+function Get-Edits($root){ $root.FindAll('Descendants',(New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit))) }
+function Get-Value($e){ $o=$null; if($e.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$o)){$o.Current.Value} }
+# More than one box can claim focus, so the first letter is sent alone and must arrive in the right one.
+function Set-Box($e,[string]$new){
+  if($new -notmatch '^[A-Za-z0-9._-]+$'){throw 'Only letters, digits, dot, dash and underscore can be typed'}
+  Send-FieldInput $e '^a'; Send-FieldInput $e $new.Substring(0,1); Start-Sleep -m 250
+  if((Get-Value $e) -cne $new.Substring(0,1)){throw "The first letter did not arrive; the box holds '$(Get-Value $e)'"}
+  if($new.Length -gt 1){Send-FieldInput $e $new.Substring(1)}
+  Start-Sleep -m 600
+  if((Get-Value $e) -cne $new){throw "The box holds '$(Get-Value $e)'"}
+  "box: '$new'"
+}
 switch($Do){
+ 'wait'{ $t=Get-Date; $n=0; $limit=if($PSBoundParameters.ContainsKey('Max')){$Max}else{600}
+   while($n -lt 5){ if([W]::GetForegroundWindow() -eq $p.MainWindowHandle){$n++}else{$n=0}
+     if(((Get-Date)-$t).TotalSeconds -gt $limit){throw 'Fusion did not come to the front'}; Start-Sleep -m 700 }
+   'Fusion is in front' }
+ 'search'{ $boxes=@(Get-Edits (Get-ActiveRoot) | Where-Object {$_.Current.AutomationId -match 'ContentManager' -and -not $_.Current.IsOffscreen})
+   if($boxes.Count -ne 1){throw "Expected one Content Manager search box, found $($boxes.Count)"}
+   $r=$boxes[0].Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2); Start-Sleep -m 600; Set-Box $boxes[0] $Text }
+ 'type'{ $boxes=@(Get-Edits (Get-ActiveRoot) | Where-Object {$_.Current.HasKeyboardFocus -and (Get-Value $_) -ceq $Name})
+   if($boxes.Count -ne 1){throw "Expected one focused box holding '$Name', found $($boxes.Count)"}; Set-Box $boxes[0] $Text }
+ 'invoke'{ $c=New-Object System.Windows.Automation.PropertyCondition($A::NameProperty,$Name)
+   $hits=@(foreach($r in Roots){$r.FindAll('Descendants',$c)}) | Where-Object {-not $_.Current.IsOffscreen -and $_.Current.ControlType.ProgrammaticName -eq 'ControlType.MenuItem'}
+   $hits=@($hits); if($hits.Count -ne 1){throw "Expected one menu item '$Name', found $($hits.Count)"}
+   $hits[0].GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); "invoked $Name" }
  'click'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) }
  'dclick'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2); Start-Sleep -Milliseconds 90; Assert-TargetPoint ($r.X+$r.Width/2) ($r.Y+$r.Height/2); [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0) }
  'savewait'{ $pkg=$Name; $lib=$Text; if(-not $pkg -or -not $lib){throw 'savewait needs -Name package and -Text library'}; $t=Get-Date; $quiet=0; $saved=$false
    $acknowledged=$false
    while(((Get-Date)-$t).TotalSeconds -lt 90){
      Start-Sleep -Milliseconds 700
-     $root=Get-ActiveRoot
-     $unsaved=@(Get-Matches $root 'Unsaved changes' 'Text')
-     $description=@(Get-Matches $root 'Description:' 'Text')
+     try{
+       $root=Get-ActiveRoot
+       $unsaved=@(Get-Matches $root 'Unsaved changes' 'Text')
+       $description=@(Get-Matches $root 'Description:' 'Text')
+     }catch{ if("$_" -notmatch 'Unrecognized error'){throw}; $quiet=0; continue }   # the window was closing: look again
      if($unsaved.Count+$description.Count -gt 1){throw 'Ambiguous save dialog'}
      if($unsaved.Count -or $description.Count){
        $quiet=0
@@ -157,7 +188,10 @@ switch($Do){
  'wins'{ "pid $($p.Id) responding $($p.Responding) fg $([W]::GetForegroundWindow()) main $($p.MainWindowHandle) iconic $([W]::IsIconic($p.MainWindowHandle))"; [W]::Wins($p.Id); [System.Windows.Forms.Screen]::AllScreens|%{"screen $($_.Bounds)"} }
  'tree'{ $n=0; foreach($r in Roots){ foreach($e in $r.FindAll('Descendants',[System.Windows.Automation.Condition]::TrueCondition)){ if($n++ -ge $Max){break}; Show $e } } }
  'find'{ Find | select -First $Max | %{ Show $_ } }
- 'shot'{ $r=New-Object W+R; if($Text){$v=$Text -split ',';$r.L=$v[0];$r.T=$v[1];$r.Ri=[int]$v[0]+[int]$v[2];$r.B=[int]$v[1]+[int]$v[3]}else{[void][W]::GetWindowRect($p.MainWindowHandle,[ref]$r)}; $b=New-Object Drawing.Bitmap(($r.Ri-$r.L),($r.B-$r.T)); $g=[Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($r.L,$r.T,0,0,$b.Size); $b.Save($Out); "origin $($r.L),$($r.T) size $($b.Width)x$($b.Height)" }
+ 'shot'{ $r=New-Object W+R; if($Text){$v=$Text -split ',';$r.L=$v[0];$r.T=$v[1];$r.Ri=[int]$v[0]+[int]$v[2];$r.B=[int]$v[1]+[int]$v[3]}else{[void][W]::GetWindowRect($p.MainWindowHandle,[ref]$r)}
+   $covered=0; for($i=$r.L+12;$i -lt $r.Ri-12;$i+=40){for($j=$r.T+12;$j -lt $r.B-12;$j+=40){if([W]::PidAt($i,$j) -ne $p.Id){$covered++}}}
+   if($covered){throw "Another app covers Fusion at $covered points. No screenshot taken."}
+   $b=New-Object Drawing.Bitmap(($r.Ri-$r.L),($r.B-$r.T)); $g=[Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($r.L,$r.T,0,0,$b.Size); $b.Save($Out); "origin $($r.L),$($r.T) size $($b.Width)x$($b.Height)" }
 }
 
 
