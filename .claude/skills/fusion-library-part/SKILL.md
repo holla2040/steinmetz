@@ -142,6 +142,11 @@ extracted text, and compare them. Every pad number must appear exactly once and 
 count must match the package. Settle any disagreement from the datasheet. If the
 datasheet itself is ambiguous, stop; do not guess a pin.
 
+**Exposed pad net.** Use the net the datasheet names. If it draws the pad without naming one, look in
+the maker's application notes and reference manual. If they don't say either, don't stop: connect it
+to ground, name the pin for it (`VSS@EP`), and flag it as an **assumption** in the JSON, the record and
+the report.
+
 Name rules (documented): stored upper-case; no spaces or `;`; package, symbol and
 device-set names also no `( ) @`. Avoid dots in them too: `EDIT 'NAME.pac'` with a dotted
 name is untested. Pin names must be unique in a symbol: for repeats use
@@ -356,10 +361,19 @@ part, continue from its number.
 10. Compare the placed pads with the JSON too (`boardapi.read_pad_geometry`). This is the
    check that the saved part, not just the editor's copy, is right.
 
-**Thermal vias.** The default rules flag a via inside its own exposed pad as "Overlap":
-on the same net too (seen earlier). Leave thermal vias off the test board unless the user
-wants them. If so, report the error and ask the user how to treat it: no API sets a single rule,
-and `runDrc(file)` replaces all of them, which steinmetz tools never do.
+**Thermal vias.** Leave them off until the footprint has passed DRC under the default rules, and
+add them only if the user wants them. Put them in the gaps between the paste openings. Under the
+default rules each one gives an "Overlap" error. The cause is the SMD-to-via clearance
+(`mdSmdVia`, 6 mil), which applies even inside the via's own pad: with only that value set to 0 the
+errors went away, and reloading the same rules unchanged kept them (measured, 2707.1.23).
+
+- Set it to 0 **only on a test board this run created**, never on a user's board. For a real board,
+  tell the user to check with the board maker first.
+- No API sets one rule, and `runDrc(file)` replaces them all. So start from the board's own rules:
+  export it with `createEagleBrdExportOptions`, write its `<designrules>` params to a `.dru` file as
+  `name = value`, change `mdSmdVia` to `0mil`, and load that with `runDrc(file)`. Export again and
+  check that nothing else changed.
+- Report DRC both ways: default rules, and with the clearance at 0.
 
 ## 7. DRC, and fixing what it finds
 
@@ -369,7 +383,8 @@ and `runDrc(file)` replaces all of them, which steinmetz tools never do.
 - **Footprint's fault** (pad to pad, silkscreen, courtyard): activate the library's tab,
   fix the item, save, and repeat step 6 in a new numbered design.
 - **Test board's fault** (a bad route, placement, via size): fix the board.
-- Never approve an error, loosen a rule or delete a pad to reach zero.
+- Never approve an error, loosen a rule or delete a pad to reach zero. The one exception is the
+  SMD-to-via clearance for thermal vias on a test board (step 6).
 
 To fix a library item, delete and rebuild **only what you created in this run**, with
 `deleteMe()`, in the order device set, symbol, package. It is refused for an item that is
@@ -421,8 +436,7 @@ Coordinates differ every time: take them from that screenshot, never from this f
    package, and returns when the library is in front. Send no API call until it has exited 0.
    If it throws, or an API call times out around a save: don't resend. Run `wins`, take a
    screenshot, and answer the description dialog with Ok if it is ours; then read the state back.
-   (Its wait and exit are measured with no dialog up; its answers to the two dialogs are written
-   from the dialogs seen but have not run yet.)
+   (Measured, 2707.1.23: it answered both dialogs and returned in 7 s, with no API timeout.)
 10. Verify the **saved** package: `dclick` it in the Content Manager's 3D package tab, repeat the
     measurements of item 8, then Finish and `savewait` (no dialogs if nothing changed). Expect
     two differences from the datasheet with a QFP: the body thickness is A max minus A1 min, so it
@@ -505,7 +519,8 @@ Keep it short:
 - library, and the names of the package, symbol and device; what was saved and where;
 - pins and pads checked, with any renamed pins;
 - pad dimensions, the F and P used, and differences from the datasheet's land pattern;
-- ERC and DRC counts, with every remaining warning;
+- ERC and DRC counts, with every remaining warning, and any design rule changed on the test board;
+- the exposed pad's net, marked as an assumption if the datasheet doesn't name it;
 - the 3D package: the measured sizes against the datasheet. If it wasn't made, put the manual
   steps from step 8 last, with this part's values filled in, even if the user didn't ask;
 - any other manual steps left, every time a person had to step in, and the
