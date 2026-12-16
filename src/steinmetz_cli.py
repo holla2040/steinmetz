@@ -12,6 +12,7 @@
     steinmetz report [--json PATH]   # measured placement / routing / DRC quality
     steinmetz libsearch TEXT         # search the library index (read-only)
     steinmetz export status|pdf|cam  # PDF / CAM exports; never saves the design
+    steinmetz migrate [--apply]      # move a copy of a design to the library's new part names
 
 Everything after the task name is passed to the underlying tool unchanged, so
 ``steinmetz place --help`` shows the placer's own options. Installed as a console
@@ -44,6 +45,7 @@ TASKS = {
     "report": ("Measured placement / routing / DRC quality of the board", "report"),
     "libsearch": ("Search Fusion's library index for components (read-only)", "libsearch"),
     "export": ("PDF and CAM exports of the active board (never saves)", "export"),
+    "migrate": ("Move a copy of a design to the library's new part names (never saves)", "migrate"),
 }
 
 

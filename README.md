@@ -125,6 +125,7 @@ flowchart LR
 | `src/schematic.py` | Schematic edits through the object API: place parts (`Instances.add`), net classes, connect pins by reference (`Nets.addByPins`), open pins, ERC. |
 | `src/libsearch.py` | **Tool:** `steinmetz libsearch` — search Fusion's library index (`LibraryManager.search` / SQL views), read-only. |
 | `src/export.py` | **Tool:** `steinmetz export status|pdf|cam` — board/schematic PDFs and CAM jobs. Never saves; refuses a CAM export of a board with unsaved changes unless `--allow-stale`. |
+| `src/migrate.py` | **Tool:** `steinmetz migrate [--apply]` — move a copy of a design to the library's new part names and footprints, then check every pad and pin. Shows the plan unless `--apply`; never saves. See [`docs/library-migration.md`](docs/library-migration.md). |
 | `src/screenshot.py` | Snapshot the board to a PNG (`WINDOW FIT` + EAGLE `EXPORT IMAGE`) for visual verification; Fusion writes it to its scratch dir (`C:\tmp` on Windows, `/tmp` on macOS, `STEINMETZ_FUSION_TMP` overrides). |
 | `src/steinmetz_cli.py` | The `steinmetz` command (`steinmetz read`, `place`, `screenshot`, …) — the Makefile's tasks, cross-platform. |
 | `scripts/evaluate_place.py` | Read-only placement evaluator for live-board experiments; computes the candidate and overlap report without writing `MOVE`/`ROTATE` commands. |

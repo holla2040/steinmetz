@@ -5,7 +5,7 @@ then, and how to move one over. The same map is in [`library-migration.json`](li
 
 - **Old library:** version 762 or earlier. **Read up to:** version 797.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
-- **Tried on one copy of a real design so far,** and only the library update. See [what the update does](#what-fusions-library-update-does).
+- **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
 ## You may not need to migrate
 
@@ -117,27 +117,28 @@ make a new electronics design, and add them with *Reference a Schematic document
 
 ## Steps for one design
 
-1. **Make a copy** [the safe way](#copying-a-design) and work on that. Open its schematic and board.
-2. **Record the board:** every part's name, device, footprint, position, angle and side, the net and board position of every pad, and the DRC errors.
-3. **List what will change,** from the map. Stop on any part that is on neither list and no longer in the library.
-4. **Change the parts,** first with the library update, then `REPLACE` for renamed ones. One kind of part at a time, not all at once.
-5. **Turn the diodes and LEDs** by the angle in the table.
-6. **Check against the record.** For every part: same position and side, every pad on the same net, and pads `A` and `C` on the same side of the part as before.
-   Any difference that isn't a planned one means stop.
-7. **DRC and airwires.** Compare with step 2 and look at every new one. ERC on the schematic.
-8. **Look at it:** each `+` at the anode, names readable, 3D view.
-9. **Placement file:** run `hendley pcba`. Migrated diodes have new footprint names, so hendley no longer turns them. Check every polarized part in JLCPCB's preview.
+1. **Make a copy** [the safe way](#copying-a-design). Open its design project, schematic and board. Close the original.
+2. **See the plan:** `steinmetz migrate`, with the copy's schematic or board as the active tab. It changes nothing. Check the design name and folder it prints.
+3. **Do it:** `steinmetz migrate --apply`. Comet took 20 seconds. It never saves.
+4. **Look at it:** each `+` at the anode, names readable, 3D view. Names moved by hand keep their old place and size, so a new `+` may sit close to one.
+5. **ERC** on the schematic. Look at every new DRC item.
+6. **Save it yourself** if it's right. If not, close all three without saving and nothing has changed.
+7. **Placement file:** run `hendley pcba`. Migrated diodes have new footprint names, so hendley no longer turns them. Check every polarized part in
+   [JLCPCB's preview](jlc-placement-check.md).
 
-## What Steinmetz needs: `steinmetz migrate`
+## What `steinmetz migrate` does
 
-Not built yet. It would follow the usual loop: read, work out, write, read back.
+`src/migrate.py`. Tested on the comet copy on 2026-12-16 with library version 797: 5 diodes replaced, 28 other parts updated, every pad and pin on its old net, pads
+within 0.05 mm on the diodes, no airwires, same wires and vias.
 
-- `steinmetz migrate --dry-run` reads the open design, applies the map and prints steps 2 and 3. It changes nothing.
-- `steinmetz migrate` does steps 4 to 7 on an open copy, and stops at the first part whose pads don't end up on the right nets. It never saves.
-- It works out each diode's angle from the old and new pad positions, and uses the table only as a cross-check.
-- It ignores `planned` rows, and refuses to run if the library is older than a row it needs.
-
-`REPLACE` and `ROTATE` work from a script, so all of it can be built.
+- **Before:** refuses a design with unsaved changes, a part that is planned but not in the library yet, or a library older than the map needs.
+- **Change:** library update, `REPLACE` for each renamed part, then the symbol and the footprint turned. The turn is worked out from the positions of pins and pads, and
+  must agree with the table above. If not, it stops.
+- **Tidy up:** hand-moved names and values back in place, values that the update filled in removed, pours refilled.
+- **Check:** every part's device, value, attributes, position and side, every pin's and pad's net and position, wires, vias and airwires, against the start.
+- **More *Component Exclude Clearance* items are normal:** comet went from 0 to 20. The new footprints have keepouts and nothing moved, so they show parts that were already close.
+- **Not supported:** parts with more than one symbol. It says so and changes nothing.
+- It needs this source checkout, because the map is read from `docs/library-migration.json` (`--map` for another).
 
 ## Keeping this up to date
 

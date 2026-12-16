@@ -65,6 +65,7 @@ FID3  X  Y
 - [ ] **Board options:** layers, thickness, finish and colour match the readme.
 - [ ] **Panelization:** set it. Economic assembly needs no rails or fiducials. Standard needs both.
 - [ ] **BOM match:** each line shows the part you meant.
+- [ ] **Placement preview:** [`jlc-placement-check.md`](jlc-placement-check.md) shows how to read it.
 - [ ] **Diodes and LEDs in the preview:** the cathode band opposite the `+`, on every one.
 - [ ] **ICs in the preview:** pin 1 on the board's pin 1 mark.
 - [ ] **A part is turned?** Turn it in the preview, then record it in hendley's `data/cpl-rotations.json` so it's right next time. The file's
