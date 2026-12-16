@@ -14,12 +14,13 @@ zero ERC errors, zero default-rule DRC errors and zero airwires for an unconditi
 test pass. A relaxed-rule experiment is conditional. Mark unverified items HOLD.
 A test pass alone does not establish production readiness.
 
-**Start from scratch every time, except for datasheets.** Never search for, read or reuse scripts, specs,
-logs or transcripts from earlier sessions, in the temp folders, `~/.claude` or anywhere else, even for the
-same part. Use only this skill, the repo files it names, the live library, files made in this session and
-the manufacturer documents saved in `datasheets/` (step 2). `part-logs/` is only for finding and removing
-what an earlier run made, never a source for the new part. The datasheets are reused on every run: never search the
-web for, or download, one that is already there.
+**Start from scratch every time. The only thing reused from an earlier run is the datasheet** (the
+manufacturer documents in `datasheets/`, step 2). Never list, search, read or reuse anything else an earlier
+run left: run logs in `part-logs/`, test results in `docs/fusion-mcp-dialog-log.md`, scripts, specs or
+transcripts, in the temp folders, `~/.claude` or anywhere else, even for the same part. There are no
+exceptions during a part run. Use only this skill, the repo code and reference docs it names, the live
+library, files made in this session and the datasheets. Never search the web for, or download, a datasheet
+that is already there.
 
 Work through independent steps while any blocked work remains on hold. Observe the
 guards throughout this procedure and the cases in
@@ -33,8 +34,8 @@ Facts here carry one of these labels. Keep them honest when you edit this file.
 - **documented**: from the API docstrings of 2707.1.23, not run here.
 - **seen earlier**: seen once on 2707.1.23 before this skill existed, not repeated since.
 
-This is a preview API. On a build not listed in `docs/fusion-mcp-dialog-log.md`,
-treat all of it as documented at best.
+This is a preview API. On a build other than the one given with a fact, treat that fact
+as documented at best.
 
 Read `docs/fusion-bridge.md` ("The command API", the object API section for
 2707.1.23) before the first write. Do not re-derive what it records.
@@ -96,8 +97,7 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
    `Packages.add`, `Symbols.add`, `DeviceSets.add`, `Gates.add`, `Devices.add`,
    `Device.connect`, `Instances.add`, `Nets.addByPins`, `UnconnectMarks.addByPins`,
    `Board.runDrc`.
-3. **Test `SET CONFIRM YES` once per Fusion build.** Skip this if
-   `docs/fusion-mcp-dialog-log.md` has a library-editor result for this build. Tell the
+3. **Test `SET CONFIRM YES` on every run.** Don't look up an earlier result. Tell the
    user first that one click in Fusion may be needed. Then:
    - Make a throwaway library: run the command definition `NewElectronLbrDocumentCommand`
      (measured on 2707.0.73) and poll `active_document()` until the active tab is a new
@@ -114,7 +114,8 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
      rely on that form afterwards.
    - Only discard the isolated throwaway with `close(False)` after checking its creation ID and that all changes are from these tests.
    - Add a row with the build, the exact batch and the result to
-     `docs/fusion-mcp-dialog-log.md`: under "Incidents" if it blocked, otherwise under
+     `docs/fusion-mcp-dialog-log.md` (write only: find the table's end, don't use its
+     earlier rows): under "Incidents" if it blocked, otherwise under
      "Sessions with no incident". Leave it uncommitted and mention it in the report.
 
    If B or C blocks, the job can still go ahead: create items with the object API (A)
@@ -132,15 +133,15 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
      (measured, 2707.0.73).
    - If a named library already has unsaved changes, stop: saving would save those too.
 5. Record the library's package, symbol and device-set names. **If one of the names you
-   plan to use exists, stop.** Never overwrite or "fix" an existing item. Check `part-logs/` for it: if an
-   earlier run made it, say which log and offer to unwind that run.
+   plan to use exists, stop.** Never overwrite or "fix" an existing item, and don't look in `part-logs/`
+   for where it came from. Report the name and let the user decide.
 6. **Start the run log** (next section) before creating anything in the target library. If item 4 creates
    the library itself, start the log before that and log the library too.
 
 ### Run log
 
 Every run keeps a log, so everything it made can be taken out again. One file per run, in the repo root:
-`part-logs/<PART>_<YYYY-MM-DD_HHMM>.md`. Never overwrite or delete an earlier log.
+`part-logs/<PART>_<YYYY-MM-DD_HHMM>.md`. Never read, overwrite or delete an earlier log.
 
 - **Header:** part number, start time, Fusion build, library name, file ID and version before the run, and
   how many packages, symbols, device sets and 3D packages it held. Last line: the run's outcome (`complete`,
@@ -162,7 +163,8 @@ Every run keeps a log, so everything it made can be taken out again. One file pe
   exist. Change it to `deleted` when it is removed; never drop a row.
 - Record only what this run made. Read names and file IDs back from Fusion, don't copy them from the plan.
 
-**Unwinding a run.** Only when the user asks, and only for the logs they mean. Calls below are documented
+**Unwinding a run.** A separate job, never part of a part run. Only when the user asks for it, and only for
+the logs they mean; that request is the only time an earlier log is read. Calls below are documented
 (2707.1.23), not run here yet.
 
 1. Read the log. The library must be open, active and without unsaved changes. Read back which logged items
