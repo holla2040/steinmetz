@@ -143,7 +143,17 @@ Saved package reopened from the library (version 2) and measured again:
 
 A2 is off because the generator has no field for it: it fills the space from A1 min to A max.
 
-Not checked: the 3D package on a board. The test design still has the part without it.
+Checked on a board, 2026-12-15, in a new test design, `steinmetz-test-PY32F030K18T6-r2` (the first
+one keeps its old copy of the part, without the model):
+
+- The placed U1 reports the 3D package `LQFP32-7X7-P080`, and its 32 pads match the spec.
+- ERC: 0 errors, 0 warnings. DRC: 0 errors. 0 airwires.
+- `Switch3dPcbDocCmd`, run from the board tab, opened the 3D board. U1's model is there, 9.24 x 9.24 x
+  1.63 mm by its bounding box, and in the image it sits on its pads with pin 1 at the marked corner.
+- Fusion showed one "Components" warning, not opened. The four single-pin headers appear as flat
+  placeholders.
+- The 3D board is a new, unsaved document, and opening it marked the design and board as modified.
+
 `Package3d.urn` read empty after the save; what that means is not known.
 
 ### A QFN-32 with an exposed pad. Not started
