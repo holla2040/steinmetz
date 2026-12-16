@@ -16,3 +16,4 @@ output/
 datasheets/
 part-logs/
 docs/fusion-mcp-dialog-log.md
+.claude/skills/fusion-library-part/local.md

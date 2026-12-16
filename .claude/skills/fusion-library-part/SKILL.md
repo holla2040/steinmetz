@@ -6,7 +6,20 @@ description: Build a Fusion Electronics library part end to end from a part numb
 # fusion-library-part: datasheet to checked library part
 
 **Input:** a part number and where the datasheet is (URL or file). Optional: the
-target library, the test project (default `tmp`), attributes to add.
+target library, attributes to add, and any of the local settings below.
+
+**Local settings.** Read `local.md` in this skill's folder if it is there. It holds this user's own
+values and is git-ignored; `local.example.md` is the template. What the user says in the request wins.
+Without a value:
+
+| Setting | If not set |
+|---|---|
+| Test project | Use the hub project `tmp`. If there is none, ask which project to use |
+| 3D model folder (project and folders) | Ask before step 6 |
+| Test point (library, device set, device) | Ask which through-hole test point to use, before step 7 |
+
+When the user answers, offer to save the value in `local.md`. Never put a user's values in this file.
+Run logs, datasheets and the dialog log are local too: they are git-ignored and never committed.
 
 **Acceptance:** Report electrical, mechanical and manufacturing status separately.
 Require independent pin and geometry checks, a test of the final library revision,
@@ -19,7 +32,7 @@ manufacturer documents in `datasheets/`, step 2). Never list, search, read or re
 run left: run logs in `part-logs/`, test results in `docs/fusion-mcp-dialog-log.md`, scripts, specs or
 transcripts, in the temp folders, `~/.claude` or anywhere else, even for the same part. There are no
 exceptions during a part run. Use only this skill, the repo code and reference docs it names, the live
-library, files made in this session and the datasheets. Never search the web for, or download, a datasheet
+library, `local.md`, files made in this session and the datasheets. Never search the web for, or download, a datasheet
 that is already there.
 
 Work through independent steps while any blocked work remains on hold. Observe the
@@ -440,9 +453,9 @@ top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI gu
 **Sequence.** After each action run `wins`, and look at a screenshot before the next one.
 Coordinates differ every time: take them from that screenshot, never from this file.
 1. `menu -Name <PKG> -Type Text -Text 'Create New 3D Model'`.
-2. A Save dialog opens. **Save 3D packages in `solohm/parts/electronics/libraries/3d models`**
-   (project `solohm`, then those folders), unless the user names another place. Never in a
-   project's top level, and not in the folder the dialog defaults to (`home`). Open the list with
+2. A Save dialog opens. **Save 3D packages in the 3D model
+   folder from the local settings**, unless the user names another place. Never in a project's top
+   level, and not in the folder the dialog defaults to. Open the list with
    the arrow, `click` the project (TreeItem), then open each folder in turn in the right-hand list.
    Confirm on a screenshot that Location shows the whole path, then `click` Save. If a folder is
    missing, Cancel and ask; don't create it. The 3D editor opens on our footprint.
@@ -492,7 +505,7 @@ this part's values filled in. Never leave a placeholder or send the user back to
    the `mm` typed out, because the dialog uses the document's default unit.
 4. Click **Add**, then check the model against the pads: pin 1, lead count, leads on pads.
    If it is off, use **Align Package**.
-5. Click **Finish**, name the package and save it in `solohm/parts/electronics/libraries/3d models`.
+5. Click **Finish**, name the package and save it in the user's 3D model folder (give the path).
    Save the library.
 6. Open the device and check that it lists the new 3D package next to our footprint.
 
@@ -535,9 +548,9 @@ Use the verified schematic snapshot as DOC and a separate verified snapshot for 
    `_board_setup(..., expect_doc=board_tab)` for the new unsaved board. Identify
    each new tab by its creation ID. Leave unrelated Untitled documents alone.
 3. Place U1 and the test points on multiples of 2.54 mm with `schematic.add_parts`. **Use only
-   `THRU-1.0 (TESTPOINT)` from library `holla` for the connections, never a header or connector**: it
-   renders correctly in the 3D board view. Get it with
-   `schematic.find_refs(b, [("holla", "TESTPOINT", "THRU-1.0")])`; if it isn't found, stop and ask. Place one
+   the through-hole test point from the local settings for the connections, never a header or
+   connector**: a test point renders correctly in the 3D board view. Get it with
+   `schematic.find_refs(b, [(library, device_set, device)])`; if it isn't found, stop and ask. Place one
    per net: each supply, each ground, and each signal routed in item 7. Read its pin name from the placed part.
 4. **Check that the placed part is the new one:** for every pin of U1, compare the name and
    `InstancePin.padNumbers` with the JSON. A mismatch here after a fix means the index or
@@ -550,7 +563,7 @@ Use the verified schematic snapshot as DOC and a separate verified snapshot for 
    for a pin *name* before a pad number, so a number that is also a pin name picks the
    wrong pin. Name each net after its supply pin, or ERC warns "POWER pin ... connected
    to ..." (measured).
-7. Every other pin: either a net to its own `THRU-1.0` test point, or a no-connect mark with
+7. Every other pin: either a net to its own test point, or a no-connect mark with
    `sheet.unconnectMarks.addByPins([...])`. Route at least one signal from each side of
    the package so that pads on every side get copper.
 8. `schematic.erc(b, expect_doc=DOC)`: its `command` entry must have status 0. Target: no errors (type 2).

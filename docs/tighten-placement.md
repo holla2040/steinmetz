@@ -30,11 +30,12 @@ That state file is your only memory across firings: **absent ⇒ this is the fir
 firing**; present ⇒ a run is already in progress (continue it).
 
 **Context**
-- Project `/home/holla/steinmetz` drives a LIVE Autodesk Fusion Electronics PCB
-  over an HTTP bridge from WSL. Read `CLAUDE.md` for the full picture. It needs a
+- This repo drives a LIVE Autodesk Fusion Electronics PCB over an HTTP bridge.
+  Read `CLAUDE.md` for the full picture. It needs a
   live Fusion session with the board open; if the bridge can't connect, STOP and
   say so (that's the environment, not the code).
-- Setup each run: `cd /home/holla/steinmetz && source .venv/bin/activate`
+- Setup each run: from the repo root, activate the venv (`.venv\Scripts\activate`
+  on Windows, `source .venv/bin/activate` on macOS). Create `~/tmp` if it is missing.
 - The parts to place are GROUP-selected in Fusion (rubber-band Group tool, not a
   click). `python src/selection.py` prints them. Place **exactly** those parts —
   whatever the user grouped is the intended selection; do not second-guess or
@@ -53,8 +54,8 @@ firing**; present ⇒ a run is already in progress (continue it).
   current implementation does this inside `Placer` by generating and running
   `C:\tmp\steinmetz_grid_main.ulp` (`B.grid.distance` / `B.grid.unitdist`). Tune
   only if you see overlaps/edge issues.
-- `python src/screenshot.py C:\tmp\place_<n>.png` snapshots the board (readable
-  at `/mnt/c/tmp/place_<n>.png`; `~/tmp/place_<n>.png` also works on this host).
+- `python src/screenshot.py C:\tmp\place_<n>.png` snapshots the board (on macOS use
+  `/tmp/place_<n>.png`; under WSL read it at `/mnt/c/tmp/place_<n>.png`).
   Use the Read tool to VIEW it and sanity-check the layout.
 
 **First firing** (state file absent): before the first placement pass, capture a

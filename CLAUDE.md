@@ -32,11 +32,11 @@ tool (`steinmetz place --only U1 --rotate 45`). The scripts still run directly
 (`python src/place.py --only U1`, `python examples/read_design.py`). The
 `Makefile` keeps the same tasks as Unix-shell aliases.
 
-- **There is no automated test suite, linter, or CI.** "Verify" everywhere means
-  re-reading the live design and checking parts landed (see `place.py`'s verify
-  step). The `Makefile` only aliases the run commands — there's no `make test`
-  or `pytest`; don't look for them.
-- **Nothing runs without a live Fusion session.** Every example and tool requires
+- **Offline unit tests:** `python -m unittest discover -s tests -t .` (standard
+  library only, no Fusion needed). There is no linter or CI. They don't replace
+  "verify", which everywhere means re-reading the live design and checking parts
+  landed (see `place.py`'s verify step).
+- **The tools need a live Fusion session.** Every example and tool requires
   Fusion with an Electronics document open and the "Fusion MCP Server"
   preference enabled; Fusion listens on `127.0.0.1:27182`.
 - Host/port can be overridden with `STEINMETZ_FUSION_HOST` / `STEINMETZ_FUSION_PORT`;

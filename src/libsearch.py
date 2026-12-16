@@ -25,8 +25,7 @@ Things the measurements showed:
   (``MPN``, ...); attributes set on placed parts (``LCSC``) are not in it.
 
 Nothing here writes to a design or a library. Checking a design's parts
-against the library (inventory checks, swap candidates) is not built: where
-that belongs is an open decision (see NOV2026-REPORT.md).
+against the library (inventory checks, swap candidates) is not built.
 """
 from __future__ import annotations
 

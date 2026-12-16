@@ -17,7 +17,7 @@ only as a record of the dead-end; use ``src/selection.py`` instead.
 
 Writes ``C:\\tmp\\steinmetz_selection.txt``, one ref per line. The path is shared
 with ``SELECTION_PATH`` in ``src/selection.py`` — keep them in sync. (``C:\\tmp``
-is the WSL ``~/tmp`` symlink on this host, so the file is visible from WSL too.)
+is ``/mnt/c/tmp`` from WSL.)
 """
 import os
 import traceback

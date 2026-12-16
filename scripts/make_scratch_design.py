@@ -10,6 +10,12 @@ the circuit says so) and saves the design under ``--title``. The result is the
 
     python scripts/make_scratch_design.py --title steinmetz-scratch-a
     python scripts/make_scratch_design.py --title steinmetz-scratch-b --circuit dual555
+    python scripts/make_scratch_design.py --title steinmetz-scratch-c --library MYLIB
+
+Parts: the NE555DR comes from the library ``IC``. The rest come from ``--library``
+(or ``STEINMETZ_LIBRARY``), which must have these device sets and devices:
+``R``, ``C`` and ``LED`` (``-0603``), ``CONN-02`` (``-0.1``), ``CONN-03`` (``-.100``)
+and ``VREG`` (``-SOT-223``). Anything missing is listed and nothing is built.
 
 Safety: the title must contain ``steinmetz``; the design is saved only into
 ``--project`` (default ``tmp``). Writes to new tabs check the document's
@@ -22,6 +28,7 @@ created itself. It never saves an existing design.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -60,13 +67,14 @@ def _stage(sfx: str, y0: float, out_conn: str) -> tuple[list, list, list, list]:
     return parts, nets, gnd, v33
 
 
-def circuit(name: str) -> dict:
+def circuit(name: str, library: str = "holla") -> dict:
     """``{"parts": [(name, lib, component, device, value, x_in, y_in, angle)],
     "nets": [(name, class, [pins])], "size": (w, h) mm, "fixed": {ref: (x, y, angle)}}``.
 
     ``ldo555`` is the probe pass's circuit (2-pin header -> AMS1117-3.3 ->
     NE555 astable -> LED -> 3-pin header; 13 parts, 8 nets). ``dual555`` adds
-    a second 555 stage on the same supply (21 parts, 13 nets).
+    a second 555 stage on the same supply (21 parts, 13 nets). ``library``
+    replaces the library of every part except the NE555.
     """
     parts = [
         ("J1", "holla", "CONN-02", "-0.1", "VIN", 1.0, 4.0, 0),
@@ -97,6 +105,7 @@ def circuit(name: str) -> dict:
         gnd += g
         v33 += v
     nets += [("GND", "PWR", gnd), ("3V3", "PWR", v33)]
+    parts = [(p[0], library if p[1] == "holla" else p[1], *p[2:]) for p in parts]
     return {"parts": parts, "nets": nets, "size": size, "fixed": fixed}
 
 
@@ -172,11 +181,14 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--title", required=True, help="document title; must contain 'steinmetz'")
     ap.add_argument("--project", default="tmp", help="hub project to save into (default: tmp)")
+    ap.add_argument("--library", default=os.environ.get("STEINMETZ_LIBRARY", "holla"),
+                    help="library with the passives, connectors and regulator "
+                         "(default: $STEINMETZ_LIBRARY, else holla)")
     ap.add_argument("--circuit", default="ldo555", help="ldo555 (default) or dual555")
     args = ap.parse_args()
     if "steinmetz" not in args.title.lower():
         ap.error("--title must contain 'steinmetz' (scratch designs only)")
-    spec = circuit(args.circuit)
+    spec = circuit(args.circuit, args.library)
     bridge = FusionBridge(timeout=180).connect()
     t0 = time.monotonic()
 

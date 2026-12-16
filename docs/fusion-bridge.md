@@ -243,8 +243,7 @@ def run(_context):
 
 2707.1.23 adds object-API calls for the things steinmetz used to do through
 command strings or could not do at all: airwires, DRC, routing, pours, part
-and net creation, exports, library search. The full measured results are in
-`C:\Users\holla\fusion\api-probe-2707.1.23.md`; this section is what the
+and net creation, exports, library search. This section is what the
 steinmetz code relies on. Everything is a **preview API** ("may change in
 future releases"); `FusionBridge.api_features([...])` probes for a member
 before a tool depends on it.
@@ -378,7 +377,7 @@ unsaved changes unless told `--allow-stale`, and never saves.
 `documents.open` on a document that has recovery data raises a modal "Open
 recovery document instead?" dialog. The `execute` call that opened it never
 returns, and every later call (reads included) times out until someone answers
-the dialog in Fusion (seen 2026-12-01, logged in `fusion-mcp-dialog-log.md`).
+the dialog in Fusion (seen 2026-12-01).
 The bridge cannot answer it, and the answer decides whether the recovery file
 is deleted, so it is a person's call. After a crash, have a person restart
 Fusion; do not reopen documents from a script.
@@ -420,6 +419,10 @@ NETROUTE P 3 X1 2 X2 2 X3 2;                        # pin 2 of X1–X3
   `N$nn`) must merge into another net. Don't "verify" confirm behavior with
   2-pin virgin→named routes — they can't prompt, and the silence proves
   nothing.
+- **A merge can report failure although it worked** (2707.1.13, through
+  `executeCommands`). Merging `N$1` into GND returned status 2 with "Can't
+  place junction on junction!", yet both pins read back on GND. Check the
+  nets, not the status.
 - ⚠️ Even with the same-string workaround, NETROUTE (like MOVE/WIRE/ADD/
   DELETE) leaves the execute channel gated afterward — `Cannot perform
   'script' while a command dialog is open` — until someone clears it in
