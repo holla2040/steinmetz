@@ -531,8 +531,11 @@ Use the verified schematic snapshot as DOC and a separate verified snapshot for 
    `_command(..., expect_doc=source_tab)` for transitions and
    `_board_setup(..., expect_doc=board_tab)` for the new unsaved board. Identify
    each new tab by its creation ID. Leave unrelated Untitled documents alone.
-3. Place U1 and a header for supply and ground on multiples of 2.54 mm with
-   `schematic.add_parts` (find the header with `steinmetz libsearch`).
+3. Place U1 and the test points on multiples of 2.54 mm with `schematic.add_parts`. **Use only
+   `THRU-1.0 (TESTPOINT)` from library `holla` for the connections, never a header or connector**: it
+   renders correctly in the 3D board view. Get it with
+   `schematic.find_refs(b, [("holla", "TESTPOINT", "THRU-1.0")])`; if it isn't found, stop and ask. Place one
+   per net: each supply, each ground, and each signal routed in item 7. Read its pin name from the placed part.
 4. **Check that the placed part is the new one:** for every pin of U1, compare the name and
    `InstancePin.padNumbers` with the JSON. A mismatch here after a fix means the index or
    the design gave you the old version.
@@ -544,7 +547,7 @@ Use the verified schematic snapshot as DOC and a separate verified snapshot for 
    for a pin *name* before a pad number, so a number that is also a pin name picks the
    wrong pin. Name each net after its supply pin, or ERC warns "POWER pin ... connected
    to ..." (measured).
-7. Every other pin: either a net to a second header, or a no-connect mark with
+7. Every other pin: either a net to its own `THRU-1.0` test point, or a no-connect mark with
    `sheet.unconnectMarks.addByPins([...])`. Route at least one signal from each side of
    the package so that pads on every side get copper.
 8. `schematic.erc(b, expect_doc=DOC)`: its `command` entry must have status 0. Target: no errors (type 2).
