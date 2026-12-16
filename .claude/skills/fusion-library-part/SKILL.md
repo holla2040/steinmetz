@@ -235,6 +235,11 @@ checked against it, so each value needs its datasheet page:
 - **Package drawing:** min/nom/max of body, span, terminal length and width, pitch,
   exposed pad, height. Note the units and whether the view is **top or bottom**.
 - **Recommended land pattern**, if there is one.
+- **Thermal vias:** search the package drawing, land pattern, layout and thermal sections, and any package application note they name, for
+  vias in or under the exposed pad. Record the exact wording, page, count, hole size, pad size, spacing and net, and class it:
+  - *required*: the text says they must be there, or a land pattern the datasheet calls mandatory includes them. Step 3 adds them.
+  - *recommended*: anything weaker, such as "should", "recommended" or an example layout. Don't add them; give the details in the report.
+  - *not mentioned*: say so in the report.
 
 Read the pin table and the pinout figure separately, from the page images as well as the
 extracted text, and compare them. Every pad number must appear exactly once and the
@@ -329,6 +334,17 @@ When the IPC result and a limit disagree:
 
 There is room only if every gap still meets both the 0.20 mm rule above and the board maker's limits. Never make a pad smaller
 than its IPC size to meet a limit. Record each value, its limit and the result in the JSON and the report.
+
+**Thermal vias in the footprint: only when the datasheet requires them** (step 2) or the user asks. A library footprint can't hold vias, so
+draw them as through-hole pads inside the exposed pad. (Not run yet on any build: read everything back.)
+
+- Use the datasheet's count, hole size, pad size and positions. Where it leaves one out, use the limits document, or else 0.30 mm holes
+  1.0 to 1.2 mm apart, and record which values are ours.
+- Name them `<EP pad number>_1`, `_2` and so on, and map them to the same pin as the exposed pad in step 5. They add no pins.
+- Keep the holes in the gaps between the paste openings. Move the openings if needed, staying at 50 to 80 % coverage. If a hole still lands in paste, HOLD.
+- Turn the solder mask opening of each one off (`stop`), so the bottom is tented. The exposed pad's own opening uncovers the top.
+- Check hole size, ring and hole spacing against the board maker's limits for both vias and through-hole pads. Outside one of them: HOLD.
+- Say in the report and the device description that the footprint has thermal vias, and which via finish the board maker needs for them.
 
 **Draw it as seen from the top**, origin at the body centre, pad 1 at the top left,
 numbers counter-clockwise (check against the top-view figure). Mirror a bottom view first.
@@ -445,7 +461,7 @@ If this fails on the current build, the command route built a working part befor
 That syntax was not recorded here, so check the read-back.
 
 **Read back** every pin's pads (the script returns them) and compare with the JSON both
-ways: no pin without a pad, no pad without a pin, none used twice. A pad the datasheet
+ways: no pin without a pad, no pad without a pin, none used twice. The exposed pad's pin also lists its thermal via pads, if there are any. A pad the datasheet
 calls NC still gets an NC pin. Then compare with the **pinout figure** once more, not
 just the JSON, so a misread in step 2 is caught here.
 
@@ -637,7 +653,8 @@ Compare each measurement with the limits document, if there is one, including th
 Flag merged openings, values outside a limit and missing limits as HOLD. Never silently change global rules.
 
 **Thermal vias.** Leave them off until the footprint has passed DRC under the rules in use (board maker's or default), and
-add them only if the user wants them. Put them in the gaps between the paste openings. Under the
+add them to the test board only if the user wants them. Vias the datasheet requires are already in the footprint (step 3): they are pads, so the
+rule that flags them is expected to be `mdSmdPad`, not `mdSmdVia` (not measured). Confirm it on the baseline, then treat it the same way as below. Put vias in the gaps between the paste openings. Under the
 default rules each one gives an "Overlap" error. The cause is the SMD-to-via clearance
 (`mdSmdVia`, 6 mil), which applies even inside the via's own pad: with only that value set to 0 the
 errors went away, and reloading the same rules unchanged kept them (measured, 2707.1.23).
@@ -683,7 +700,7 @@ Attribute each error before acting:
   fix the item, save, and repeat step 7 in a new numbered design.
 - **Test board's fault** (a bad route, placement, via size): fix the board.
 - Never approve an error or a warning, go looser than the rules in use or delete a pad to reach zero. The one exception is the
-  SMD-to-via clearance for thermal vias on a test board (step 7).
+  same-net clearance for thermal vias on a test board (step 7): `mdSmdVia`, or `mdSmdPad` when they are in the footprint.
 
 Change **only what you created in this run**. Fix the footprint in place where you can, because the 3D
 model is already attached to it: then re-check from step 3, and repeat the model-to-pad checks of step 6 if
@@ -763,6 +780,7 @@ Keep it short:
   test board;
 - the exposed pad's net and its source, or that it is unconnected and waiting for the manufacturer
   or the end user;
+- thermal vias: required, recommended or not mentioned by the datasheet, with the page, and whether the footprint has them;
 - the 3D package: the measured sizes against the datasheet. If it wasn't made, put the manual
   steps from step 6 last, with this part's values filled in, even if the user didn't ask;
 - any other manual steps left, every time a person had to step in;
