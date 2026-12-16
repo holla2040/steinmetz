@@ -8,8 +8,9 @@ description: Build a Fusion Electronics library part end to end from a part numb
 **Input:** a part number and where the datasheet is (URL or file). Optional: the
 target library, attributes to add, and any of the local settings below.
 
-**Local settings.** Read `local.md` in this skill's folder if it is there. It holds this user's own
-values and is git-ignored; `local.example.md` is the template. What the user says in the request wins.
+**Local settings.** Read `~/.claude/fusion-library-part.local.md` (in the user's home folder, on Windows
+`%USERPROFILE%\.claude\`) if it is there. It holds this user's own values and lives outside the repo, so a
+fresh clone still finds it; `local.example.md` in this skill's folder is the template. What the user says in the request wins.
 Without a value:
 
 | Setting | If not set |
@@ -18,7 +19,7 @@ Without a value:
 | 3D model folder (project and folders) | Ask before step 6 |
 | Test point (library, device set, device) | Ask which through-hole test point to use, before step 7 |
 
-When the user answers, offer to save the value in `local.md`. Never put a user's values in this file.
+When the user answers, offer to save the value in `~/.claude/fusion-library-part.local.md`. Never put a user's values in this file.
 Run logs, datasheets and the dialog log are local too: they are git-ignored and never committed.
 
 **Acceptance:** Report electrical, mechanical and manufacturing status separately.
@@ -32,7 +33,7 @@ manufacturer documents in `datasheets/`, step 2). Never list, search, read or re
 run left: run logs in `part-logs/`, test results in `docs/fusion-mcp-dialog-log.md`, scripts, specs or
 transcripts, in the temp folders, `~/.claude` or anywhere else, even for the same part. There are no
 exceptions during a part run. Use only this skill, the repo code and reference docs it names, the live
-library, `local.md`, files made in this session and the datasheets. Never search the web for, or download, a datasheet
+library, the local settings file, files made in this session and the datasheets. Never search the web for, or download, a datasheet
 that is already there.
 
 Work through independent steps while any blocked work remains on hold. Observe the

@@ -1,6 +1,6 @@
 # Local settings for fusion-library-part
 
-Copy this file to `local.md` in the same folder and fill in your own values. `local.md` is git-ignored.
+Copy this file to `~/.claude/fusion-library-part.local.md` in your home folder and fill in your own values. It stays outside the repo.
 
 | Setting | Value |
 |---|---|
