@@ -150,12 +150,19 @@ extracted text, and compare them. Every pad number must appear exactly once and 
 count must match the package. Settle any disagreement from the datasheet. If the
 datasheet itself is ambiguous, stop; do not guess a pin.
 
-**Exposed pad net.** Require a manufacturer statement for the exact package. Check the
-application notes and reference manual if the datasheet is silent. A drawing alone does
-not establish a number or net. If undocumented, record EP as electrically unresolved,
-distinguish any CAD-only pad number, and hold device connection and production release
-pending confirmation. Never infer ground or NC. For an authorized provisional existing
-part, preserve its wiring and put the uncertainty in the device headline and report.
+**Exposed pad net.** Use the net only if the manufacturer states it for the exact package. If the
+datasheet is silent, check the application notes and reference manual. If they are silent too:
+
+- **Flag it and leave it unconnected.** Never infer ground or NC, from the drawing or from similar
+  parts. It stays that way until the manufacturer's answer is in hand, or the end user decides.
+- Still finish the part. Give the pad its own pin named `EP`, direction Pas, mapped to the pad. Not
+  `VSS@EP`: the name must not suggest a net. The end user can then wire it in their own schematic.
+- In the test design, put a no-connect mark on `EP`. Leave thermal vias off it.
+- Say "EP net not specified by the manufacturer, left unconnected" in the device headline, the JSON,
+  the record and the report, and mark the part HOLD for production.
+- Once it is verified, record the source. If the end user decides, record that it was their choice.
+- For an existing part with a guessed connection, report it. Don't rewire it unasked.
+
 Record reset/boot behavior, IO structure, restrictions and alternate functions or their
 table references separately from the symbol's displayed names and ERC directions.
 
@@ -563,7 +570,8 @@ Keep it short:
 - pins and pads checked, with any renamed pins;
 - pad dimensions, the F and P used, and differences from the datasheet's land pattern;
 - ERC and DRC counts, with every remaining warning, and any design rule changed on the test board;
-- the exposed pad's documented net and source, or an explicit electrical HOLD;
+- the exposed pad's net and its source, or that it is unconnected and waiting for the manufacturer
+  or the end user;
 - the 3D package: the measured sizes against the datasheet. If it wasn't made, put the manual
   steps from step 8 last, with this part's values filled in, even if the user didn't ask;
 - any other manual steps left, every time a person had to step in, and the

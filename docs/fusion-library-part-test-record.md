@@ -272,6 +272,28 @@ and changed from 0.40 to 0.28 mm outside diameter. Nominal gap increased from
 The original r1 board still uses v3. No wiring, mask rules or 3D solids were changed.
 A fresh v4 placement, CAM and rule checks remain pending EP confirmation.
 
+### Stage 4 final revision, 2026-12-15. Tested, HOLD for production
+
+The exposed pad is no longer wired to ground. Library v6 gives pad 33 its own pin, `EP` (Pas), on no
+net, and the device headline says the manufacturer does not specify it. A read before and after
+showed that only that pin and the description changed.
+
+New test design `steinmetz-test-PY32F031K18U6TR-r2`, made from library v6:
+
+- The placed U1 has the `EP` pin and the v4 silk dot. All 33 pins and pads match the spec.
+- ERC: 0 errors, 0 warnings. DRC under the default rules: 0 errors. 0 airwires. `EP` has a no-connect
+  mark, is on no board signal, and has no vias.
+- 3D board: all 32 terminals are over their pads, pin 1 at the marked corner.
+- Gerbers from the stock `example_2_layer.cam`: 33 mask openings. The four corner pairs merge by
+  0.0432 mm on each axis, and the webs between pads are 0.0568 mm, the same as on r1. DRC does not
+  flag either. Paste has 32 lead openings and four 1.30 mm squares on the exposed pad.
+
+Still needed before production, neither of which can be settled here:
+
+1. The exposed pad's net, from Puya, or the end user's decision.
+2. The board maker's minimum mask web and registration. A smaller mask expansion than the default
+   4 mil is needed to keep mask at the corners.
+
 ## Still to test
 
 - A net rename onto a supply net with `SET CONFIRM YES;`.
