@@ -285,6 +285,35 @@
    ],
    "libraryVersion": 778,
    "what": "Silkscreen dot removed"
+  },
+  {
+   "footprints": [
+    "R-0201",
+    "C-0201",
+    "R-0402",
+    "C-0402",
+    "R-0603",
+    "C-0603",
+    "R-0805",
+    "C-0805",
+    "R-1206",
+    "C-1206",
+    "R-1210",
+    "C-1210",
+    "R-2512",
+    "D-0603",
+    "LED-0603-CHIP",
+    "LED-0805-CHIP",
+    "D-SOD-323",
+    "D-SOD-523",
+    "D-SOD-123",
+    "D-SMA-DO214AC",
+    "D-SMB-DO214AA",
+    "D-SMC-DO214AB",
+    "D-SMP-DO220AA"
+   ],
+   "libraryVersion": 798,
+   "what": "Keepout reduced to 0.10 mm outside pads or body, 0.18 mm from 1206 up; names and values moved in"
   }
  ]
 }

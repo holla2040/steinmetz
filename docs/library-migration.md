@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 797.
+- **Old library:** version 762 or earlier. **Read up to:** version 798.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -72,6 +72,8 @@ pads `A` and `C` are on the board before and after.** `D-0603` keeps its name, s
 - **R and C pads, 0402 to 2512 (version 777).** Smaller, with wider gaps. Every old pad centre is inside the new pad, the closest by 0.09 mm (`C-0402`), so a track that
   ended on a centre should stay connected. One that ended near a pad's edge may not.
 - **They are shared.** The 0805 inductor uses `R-0805`, `TESTPOINT` 0603 uses `R-0603`, and `C-POLARIZED` uses the `C` footprints.
+- **Keepouts (layer 39, version 798):** 0.10 mm outside the pads or body on 0201 to 0805 chips, `D-0603`, `D-SOD-323` and `D-SOD-523`; 0.18 mm on 1206 and larger chips, `D-SOD-123`,
+  SMA, SMB, SMC and SMP. Two neighbours need 0.2 mm or more. That suits JLCPCB for small parts but not next to chips, which need 0.4 to 1.0 mm: check those by eye.
 - **Courtyards and text** changed too. Names already moved by hand on a board (smashed) probably keep their old size and place.
 - **`C-1210` lost its dot (778).** If a polarized part sits there, it now has no mark.
 
@@ -136,7 +138,7 @@ within 0.05 mm on the diodes, no airwires, same wires and vias.
   must agree with the table above. If not, it stops.
 - **Tidy up:** hand-moved names and values back in place, values that the update filled in removed, pours refilled.
 - **Check:** every part's device, value, attributes, position and side, every pin's and pad's net and position, wires, vias and airwires, against the start.
-- **More *Component Exclude Clearance* items are normal:** comet went from 0 to 20. The new footprints have keepouts and nothing moved, so they show parts that were already close.
+- **More *Component Exclude Clearance* items are normal:** comet went from 0 to 4 with library version 798, and to 20 with the larger keepouts of 797. The new footprints have keepouts and nothing moved, so they show parts that were already close.
 - **Not supported:** parts with more than one symbol. It says so and changes nothing.
 - It needs this source checkout, because the map is read from `docs/library-migration.json` (`--map` for another).
 
