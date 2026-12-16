@@ -294,6 +294,8 @@ Create it with `lib.symbols.add(name, description)`, then one batch:
 - Supplies at the top, grounds and exposed pad at the bottom, the rest grouped by
   function. One symbol and one gate, however many pins: `schematic.add_parts` places only
   a part's first gate, so a split part could not be tested here.
+- **Use short pins** (2.54 mm) on every pin: `SHORT` in the `PIN` command, or `Pin.length` =
+  `ShortPinLength` (1). Put the body edge 2.54 mm in from the pin ends.
 - `PIN 'A' (-12.7mm 0mm);` and `PIN 'B' R180 (12.7mm 0mm);` are measured (2707.0.73).
   Pin direction and length can go in the same command (EAGLE syntax) or be set
   afterwards with `Pin.direction` / `Pin.length`. Setting the length moves the pin's
