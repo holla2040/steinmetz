@@ -253,7 +253,7 @@ datasheet is silent, check the application notes and reference manual (`datashee
   parts. It stays that way until the manufacturer's answer is in hand, or the end user decides.
 - Still finish the part. Give the pad its own pin named `EP`, direction Pas, mapped to the pad. Not
   `VSS@EP`: the name must not suggest a net. The end user can then wire it in their own schematic.
-- In the test design, put a no-connect mark on `EP`. Leave thermal vias off it.
+- In the test design, put a no-connect mark on `EP`, unless its footprint has thermal vias (step 7). Leave thermal vias off it.
 - Say "EP net not specified by the manufacturer, left unconnected" in the device headline, the JSON,
   the record and the report, and mark the part HOLD for production.
 - Once it is verified, record the source. If the end user decides, record that it was their choice.
@@ -336,13 +336,18 @@ There is room only if every gap still meets both the 0.20 mm rule above and the 
 than its IPC size to meet a limit. Record each value, its limit and the result in the JSON and the report.
 
 **Thermal vias in the footprint: only when the datasheet requires them** (step 2) or the user asks. A library footprint can't hold vias, so
-draw them as through-hole pads inside the exposed pad. (Not run yet on any build: read everything back.)
+draw them as through-hole pads inside the exposed pad. One was tested this way on a QFN-32 (measured, 2707.1.23): no ERC errors, and every DRC error had
+a cause given below.
 
 - Use the datasheet's count, hole size, pad size and positions. Where it leaves one out, use the limits document, or else 0.30 mm holes
   1.0 to 1.2 mm apart, and record which values are ours.
-- Name them `<EP pad number>_1`, `_2` and so on, and map them to the same pin as the exposed pad in step 5. They add no pins.
+- Create each with `pads.createInput(name, centre, drill)`, set `diameter` and `solderMask`, then `pads.add`. Name them `<EP pad number>_1`, `_2` and so on.
+- Map them to the exposed pad's pin in step 5: `dev.connect(gate, 'EP', ['33', '33_1'])`. They add no pins, and left no airwire to the exposed pad.
+- **Not exactly on the exposed pad's centre:** Fusion refuses ("center is already taken by SMD"). Offset it, along a paste gap.
+- **Copper diameter at least the hole plus twice `rlMinPad`** of the rules in use, for example 0.80 for a 0.30 hole with a 0.25 ring. Fusion applies the
+  through-hole pad ring, not the via ring. Too small gives "PTH Pads Annular Ring" errors, top and bottom. (0.60 failed; 0.80 is worked out, not run.)
 - Keep the holes in the gaps between the paste openings. Move the openings if needed, staying at 50 to 80 % coverage. If a hole still lands in paste, HOLD.
-- Turn the solder mask opening of each one off (`stop`), so the bottom is tented. The exposed pad's own opening uncovers the top.
+- Turn the solder mask opening of each one off (`solderMask = ContactSolderMasks.OffContactSolderMask`), so the bottom is tented. The exposed pad's own opening uncovers the top.
 - Check hole size, ring and hole spacing against the board maker's limits for both vias and through-hole pads. Outside one of them: HOLD.
 - Say in the report and the device description that the footprint has thermal vias, and which via finish the board maker needs for them.
 
@@ -653,8 +658,14 @@ Compare each measurement with the limits document, if there is one, including th
 Flag merged openings, values outside a limit and missing limits as HOLD. Never silently change global rules.
 
 **Thermal vias.** Leave them off until the footprint has passed DRC under the rules in use (board maker's or default), and
-add them to the test board only if the user wants them. Vias the datasheet requires are already in the footprint (step 3): they are pads, so the
-rule that flags them is expected to be `mdSmdPad`, not `mdSmdVia` (not measured). Confirm it on the baseline, then treat it the same way as below. Put vias in the gaps between the paste openings. Under the
+add them to the test board only if the user wants them.
+
+*In the footprint (step 3).* The exposed pad must have a net on the test board, or DRC reports "Overlap", because Fusion treats the pad and the via as
+unrelated copper. If the manufacturer gives no net, use a net of its own named `EP` with its own test point, not a no-connect mark and not ground. Set
+the net class drill, and check `msDrill`, at or below the hole size, or DRC reports "Drill Size". Route the net from the via on the bottom layer. With that,
+no rule has to be relaxed: `mdSmdPad` at 0.15 mm raised nothing (measured, 2707.1.23).
+
+*True vias placed on the board.* The rest of this section is about these. Put vias in the gaps between the paste openings. Under the
 default rules each one gives an "Overlap" error. The cause is the SMD-to-via clearance
 (`mdSmdVia`, 6 mil), which applies even inside the via's own pad: with only that value set to 0 the
 errors went away, and reloading the same rules unchanged kept them (measured, 2707.1.23).
@@ -700,7 +711,7 @@ Attribute each error before acting:
   fix the item, save, and repeat step 7 in a new numbered design.
 - **Test board's fault** (a bad route, placement, via size): fix the board.
 - Never approve an error or a warning, go looser than the rules in use or delete a pad to reach zero. The one exception is the
-  same-net clearance for thermal vias on a test board (step 7): `mdSmdVia`, or `mdSmdPad` when they are in the footprint.
+  SMD-to-via clearance (`mdSmdVia`) for true vias placed in the exposed pad of a test board (step 7).
 
 Change **only what you created in this run**. Fix the footprint in place where you can, because the 3D
 model is already attached to it: then re-check from step 3, and repeat the model-to-pad checks of step 6 if
