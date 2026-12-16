@@ -351,7 +351,7 @@ device-set lists differ from step 1 by exactly your new items.
 
 Always a new design. A design keeps its own copy of a library part, so after any library
 fix, start another one; don't reuse the old. Number them: `steinmetz-test-<PART>-r1`, `-r2`,
-... Keep previous rounds intact. Leave prior tabs open and use exact identity guards.
+... Keep previous rounds intact until the cleanup in step 9. Leave prior tabs open and use exact identity guards.
 Continue from the next available number. Never close an old test with unsaved changes.
 Use the verified schematic snapshot as DOC and a separate verified snapshot for the board.
 
@@ -436,7 +436,7 @@ in use or open in the editor (documented), so `EDIT` another item first. Re-chec
 
 After three rounds without reaching zero, stop and report the remaining errors as they are.
 
-When clean, save the test design. Leave it and the library open.
+When clean, save the test design. Step 9 deletes it at the end. Leave the library open.
 
 ## 8. 3D package: through Fusion's UI
 
@@ -534,8 +534,22 @@ width, and the exposed pad or tab if there is one.
 **Final verification is required.** A package name can go stale. After saving, verify cloud
 completion and the exact library version. Repeat steps 6 and 7 on a fresh test design whenever
 the library changed. Confirm placed library revision, model association, transformed pin 1,
-all assigned nets, unchanged pad geometry and CAM evidence. Keep the baseline test intact.
+all assigned nets, unchanged pad geometry and CAM evidence. Keep the baseline test until step 9.
 Record file versions, the calculation inputs and results, readbacks and unresolved differences.
+
+## 9. Clean up the user's Fusion files
+
+**Never leave temporary files in the user's Fusion projects.** Do this before the report, also when the
+job stops early. Only the library item and its 3D package stay, unless the user asks to keep more.
+
+1. Record the project, name and file ID of every document at the moment this run saves it.
+2. Close the test tabs with `close(False)`, after checking each creation ID is one this run made.
+3. Delete every other file this run saved: test designs with their schematics and boards, scratch
+   libraries, trial 3D models. Match on the recorded file ID **and** name, never on name alone.
+   If anything doesn't match, leave it and report it.
+4. Read the folder back once and confirm nothing from this run is left. Report what was deleted, and
+   anything that could not be.
+5. Delete this run's images, ULPs and result files from the Fusion scratch dir as well.
 
 ## When Fusion blocks
 
@@ -584,4 +598,5 @@ Keep it short:
   steps from step 8 last, with this part's values filled in, even if the user didn't ask;
 - any other manual steps left, every time a person had to step in, and the
   `SET CONFIRM YES` result if it was tested;
+- the temporary files deleted from Fusion, and any left behind;
 - anything not verified.
