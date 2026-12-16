@@ -121,7 +121,7 @@ Where it stopped or went wrong:
   version description. A plain read (`active_document`) sent while it was open timed out after
   30 s. Clicking Ok in the window cleared it, and reads worked again. The skill's script now
   answers both save dialogs and waits before any API call (`savewait`). Only its no-dialog path
-  has been run.
+  had been run at this stage; see stage 4.
 - The Save dialog defaulted to a different project from the library's.
 - The generator tiles and toolbar icons have no names in UI Automation, so they were clicked by
   position from a screenshot.
@@ -156,13 +156,59 @@ one keeps its old copy of the part, without the model):
 
 `Package3d.urn` read empty after the save; what that means is not known.
 
-### A QFN-32 with an exposed pad. Not started
+### Stage 4: PY32F031K18U6TR, QFN-32 5x5 with exposed pad, 2026-12-15. Passed
+
+Datasheet: Puya PY32F031 V1.0 (English; dimensions checked against the Chinese V1.0), from
+puyasemi.com. Ordering code: K1 = 32 pins pinout 1, 8 = 64 KB, U = QFN, 6 = -40 to +85 C, TR = reel.
+Library `steinmetz-lib-PY32F031K18U6TR`, test design `steinmetz-test-PY32F031K18U6TR-r1`, 3D package
+`QFN32-5X5-P050`, all in the `tmp` project.
+
+- 33 pins and 33 pads: read back from the library, and again from the test schematic and board.
+- **Assumption:** pad 33 is on VSS (`VSS@EP`). The datasheet draws the exposed pad without a number
+  or a net, and the application note and reference manual don't mention it either.
+- Lead pads 0.82 x 0.24 mm, centred 2.44 mm out, IPC-7351B nominal, F = P = 0.05 mm. Exposed pad 3.5 x
+  3.5 mm. Smallest pad gap 0.226 mm, at the corners. Puya gives no land pattern.
+- Solder paste rule, first use: the pad's own paste is off and there are four 1.3 x 1.3 mm openings, 55 %
+  coverage, read back. Puya gives no stencil example, so this is the skill's 50 to 80 % default.
+- ERC: 0 errors, 0 warnings. DRC without thermal vias: 0 errors. 0 airwires.
+- Two routes were refused and redrawn: one clipped a neighbouring pad, one gave a "Wire Stub" error
+  until the ground link ended at the exposed pad's centre. Neither was the footprint's fault.
+
+**Thermal vias.** Five, 0.35 mm drill, in the gaps between the paste openings:
+
+| Design rules on the test board | DRC |
+|---|---|
+| Default | 5 errors, one "Overlap" at each thermal via |
+| The same rules reloaded from a file (control) | the same 5 errors |
+| Only `mdSmdVia` changed, 6 mil to 0 | 0 errors |
+
+The rules were exported from the board, one value was changed, and the file was loaded with
+`runDrc(file)`. An export afterwards showed only that value changed. Check with the board maker before
+using 0 on a real board. The test board has no ground plane under the vias.
+
+**3D package** by UI automation: QFN generator, 14 values checked before Add, nothing blocked.
+Measured again after reopening the saved package:
+
+| | Saved model | Datasheet |
+|---|---|---|
+| Body (D, E) | 5.10 x 5.10 mm | 4.90 to 5.10 |
+| Overall height (A) | 0.80 mm | 0.70 to 0.80 |
+| Standoff (A1) | 0.05 mm | 0 to 0.05 |
+| Terminal width (b) | 0.30 mm, all 32 | 0.18 to 0.30 |
+| Terminal length (L) | 0.40 mm | 0.35 to 0.45 |
+| Pitch (e) | 0.50 mm, all sides | 0.50 |
+| Exposed pad (D2, E2) | 3.50 x 3.50 mm | 3.40 to 3.60 |
+| Terminal centre to pad centre | 0 offset, all 32 | - |
+
+The model uses the maximum terminal width, so it is 0.03 mm wider than the pad on each side. The
+generator has no standoff field; it always draws 0.05 mm.
+
+`savewait` answered both save dialogs for the first time, in 7 s, with no API timeout.
 
 ## Still to test
 
-- A QFN-32: exposed pad, 33 pads, split paste, thermal vias.
 - A net rename onto a supply net with `SET CONFIRM YES;`.
-- `savewait` answering the two save dialogs.
+- The rule for a missing terminal length limit.
 
 ## To do in the skill
 
