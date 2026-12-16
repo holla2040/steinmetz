@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 798.
+- **Old library:** version 762 or earlier. **Read up to:** version 802.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -32,6 +32,14 @@ the angle is left alone, **anode and cathode trade places on the copper.** So ea
 | `LED-0603` | `LED-0603-CHIP` | top | 270° | Done, 794 |
 | `LED0805` | `LED-0805-CHIP` | top | 270° | Done, 795 |
 | `DO-41` | `D-DO-41` | right | 180° | Done, 793 |
+| `D1005` | `D-1005` | right | 180° | Done, 799 |
+| `LL-34` | `D-LL-34` | right | 180° | Done, 799 |
+| `SMINI2-F5-B` | `D-SMINI2` | right | 180° | Done, 799 |
+| `VMN2` | `D-VMN2` | right | 180° | Done, 799 |
+| `DO-35` | `D-DO-35` | right | 180° | Done, 799 |
+| `DO-15` | `D-DO-15` | right | 180° | Done, 799 |
+| `LED3MM` | `LED-3MM-THRU` | right | 180° | Done, 799 |
+| `DO-214ABOLD` | `D-SMC-DO214AB` | left | 0° | Done, 799 |
 
 Angles are counterclockwise. They were worked out from the old footprints' pad positions. A tool must not trust this table alone: **compare where
 pads `A` and `C` are on the board before and after.** `D-0603` keeps its name, so only the pad sizes tell old from new.
@@ -58,7 +66,7 @@ pads `A` and `C` are on the board before and after.** `D-0603` keeps its name, s
 | `ZENER` | `D-ZENER` | `-DO-214AC(SMB)` → **`-SMA-DO214AC`**, `-DO-214AA(SMB)` → `-SMB-DO214AA`, `-SOD123` → `-SOD-123`, `-SOD323` → `-SOD-323` |
 | `PROTECTION-TVS` | `D-TVS` | `SOD323-W` → `-SOD-323-W`, `0603` → `-0603` |
 | `DIODE-BRIDGE-RECTIFIER` | `D-BRIDGE` | none |
-| `LED` | `LED` | `-0603` → `-0603-CHIP`, `-0805` → `-0805-CHIP` (795) |
+| `LED` | `LED` | `-0603` → `-0603-CHIP`, `-0805` → `-0805-CHIP`, `-3MM-0.1` → `-3MM-THRU` (799) |
 
 - **The two bold ones had the wrong label.** `DIODE-SMB` always had the smaller SMP footprint, and `ZENER-DO-214AC(SMB)` the SMA one. Check which part was
   really bought before migrating either.

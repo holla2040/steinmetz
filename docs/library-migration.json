@@ -135,6 +135,70 @@
    "libraryVersion": 793,
    "addAngle": 180,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "D1005",
+   "new": "D-1005",
+   "libraryVersion": 799,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "LL-34",
+   "new": "D-LL-34",
+   "libraryVersion": 799,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SMINI2-F5-B",
+   "new": "D-SMINI2",
+   "libraryVersion": 799,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "VMN2",
+   "new": "D-VMN2",
+   "libraryVersion": 799,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-35",
+   "new": "D-DO-35",
+   "libraryVersion": 799,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-15",
+   "new": "D-DO-15",
+   "libraryVersion": 799,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "LED3MM",
+   "new": "LED-3MM-THRU",
+   "libraryVersion": 799,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-214ABOLD",
+   "new": "D-SMC-DO214AB",
+   "libraryVersion": 799,
+   "addAngle": 0,
+   "status": "done"
   }
  ],
  "devices": [
@@ -239,7 +303,7 @@
   {
    "old": "LED",
    "new": "LED",
-   "libraryVersion": 795,
+   "libraryVersion": 799,
    "status": "done",
    "symbol": [
     "LED",
@@ -247,7 +311,8 @@
    ],
    "versions": {
     "-0603": "-0603-CHIP",
-    "-0805": "-0805-CHIP"
+    "-0805": "-0805-CHIP",
+    "-3MM-0.1": "-3MM-THRU"
    }
   }
  ],
