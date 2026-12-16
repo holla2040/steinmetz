@@ -50,7 +50,10 @@ draws. The cost is the sum over **signal nets only**: power/plane nets (`GND`,
 `VCC*`, anything with ≥ 8 pins) are excluded, because they are poured/planed
 rather than routed point-to-point — counting them would just drag every
 decoupling cap toward the fixed parts. Classification is `is_power()` (name
-pattern or high fan-out); extra nets can be excluded with `--ignore-nets`.
+pattern or high fan-out); extra nets can be excluded with `--ignore-nets`,
+and power nets counted with `--include-nets`, for a board where they are routed
+rather than poured. A selected part that is only on excluded nets is not
+optimized; the run lists it under "Not optimized".
 
 ### 3. The fixed frame — why something must stay put
 
@@ -202,6 +205,7 @@ python src/place.py --refine-only   # quench the current layout in place, no re-
 python src/place.py --grid          # snap part origins to Fusion's current main grid
 python src/place.py --nogrid        # disable part-origin grid snapping
 python src/place.py --ignore-nets "VCC*" "3V3"
+python src/place.py --include-nets VCC VSS  # count power nets that are routed, not poured
 python scripts/evaluate_place.py    # read-only: compute/report candidate, write nothing
 ```
 
@@ -211,7 +215,8 @@ python scripts/evaluate_place.py    # read-only: compute/report candidate, write
 | `--cross-weight MM` | 2.0 | airwire-crossing penalty (length stays primary) |
 | `--only REF…` | – | place these refs instead of the live selection |
 | `--ignore-nets PAT…` | – | extra net-name patterns to exclude from airwire scoring |
-| `--clearance MM` | 0.1 | ComponentExcludeTop/Bottom gap between parts |
+| `--include-nets PAT…` | – | power/plane net-name patterns to count anyway (`--ignore-nets` wins) |
+| `--clearance MM` | board | ComponentExcludeTop/Bottom gap between parts. Default: the larger of the board's net class clearance and its pad-to-pad design rule (0.1 if neither can be read) |
 | `--margin MM` | 1.0 | keep parts this far inside the board edge |
 | `--refine-only` | off | quench the current layout only (no re-seed); bounded displacement |
 | `--pos-step MM` | 0.5 | position granularity of the search and nudge |

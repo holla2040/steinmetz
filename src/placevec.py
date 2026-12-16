@@ -8,7 +8,8 @@ exact objective and pipeline (seed -> spread -> settle -> legalize -> quench)
 and evaluates candidates in numpy batches instead:
 
 - **Batched Prim** (:func:`mst_len_batch` / :func:`mst_edges_batch`): the MST of
-  one net is over <= 7 pads (>= 8 pins is classified power and ignored), so a
+  one net is usually over <= 7 pads (>= 8 pins is classified power and ignored
+  unless ``--include-nets`` names it; that works, only slower), so a
   whole block of candidate centres is solved together — K-1 numpy passes over
   an (M, K) distance matrix instead of M Python Prims.
 - **Vectorized SAT legality** (:meth:`VecEngine._fits_batch`): placement

@@ -41,6 +41,7 @@ transform matched Fusion. Changes are unsaved until you save in Fusion.
     python src/place.py --grid          # snap origins to Fusion's main grid
     python src/place.py --nogrid        # disable origin snapping
     python src/place.py --ignore-nets GND "VCC*"
+    python src/place.py --include-nets VCC VSS  # count these power nets too
 
 Run with a board open in Fusion.
 """
@@ -65,11 +66,17 @@ _POWER = re.compile(r"^(GND|AGND|DGND|VSS|VDD|VCC|VEE|VBAT|VREF|VTT|[+]?\d+V\d*|
                     r"3V3|1V1|2V5|5V|1V2|1V8)\d*$", re.I)
 
 
+# Gap between parts when the board's own clearance can't be read.
+_FALLBACK_CLEARANCE = 0.1
+
+
 def is_power(name: str, pin_count: int, extra: list[str],
-             poured: set[str] | None = None) -> bool:
+             poured: set[str] | None = None,
+             include: list[str] | None = None) -> bool:
     """True when a net is left out of the airwire objective (plane-routed).
 
-    ``extra`` (``--ignore-nets`` patterns) always wins. ``poured`` is the set
+    ``extra`` (``--ignore-nets`` patterns) always wins; after that ``include``
+    (``--include-nets`` patterns) makes a net count. ``poured`` is the set
     of net names that have a copper pour on the board (``Signal.polyPours``,
     read by ``boardapi.read_live``):
 
@@ -83,6 +90,8 @@ def is_power(name: str, pin_count: int, extra: list[str],
     """
     if any(fnmatch.fnmatch(name, p) for p in extra):
         return True
+    if any(fnmatch.fnmatch(name, p) for p in include or ()):
+        return False
     if poured:
         return name in poured or bool(_POWER.match(name))
     if _POWER.match(name):
@@ -342,7 +351,8 @@ class Placer:
                  bridge: FusionBridge | None = None,
                  poured: set[str] | None = None,
                  hidden: set[str] | None = None,
-                 locked: set[str] | None = None):
+                 locked: set[str] | None = None,
+                 include_nets: list[str] | None = None):
         self.b = board
         self.clearance = clearance
         self.margin = margin
@@ -362,12 +372,15 @@ class Placer:
         self.grid_step = grid_step if grid_step and grid_step > 0 else None
         self.net_pads = board.net_pads()
         # Plane nets: pours first (when the board has any), names as fallback,
-        # plus nets whose airwires the user has hidden in Fusion.
+        # plus nets whose airwires the user has hidden in Fusion. Nets named in
+        # include_nets count either way.
         self.poured = set(poured) if poured is not None else None
-        hidden = set(hidden or ())
+        include = list(include_nets or ())
+        hidden = {n for n in hidden or ()
+                  if not any(fnmatch.fnmatch(n, p) for p in include)}
         self.ignore = {sid for sid, pads in self.net_pads.items()
                        if is_power(board.signals.get(sid, ""), len(pads), ignore_nets,
-                                   self.poured)
+                                   self.poured, include)
                        or board.signals.get(sid, "") in hidden}
         # original centers; pads move rigidly relative to these
         self.orig = {eid: (e.x, e.y) for eid, e in board.elements.items()}
@@ -387,6 +400,15 @@ class Placer:
         picked = {e for e in picked if board.elements[e].name not in locked}
         self.anchors = set(board.elements) - picked
         self.movable = [e for e in board.elements if e not in self.anchors]
+        # Selected parts with no net in the objective: nothing pulls them, so
+        # they are not optimized. [(part name, [its ignored nets])]
+        self.unscored = []
+        for eid in self.movable:
+            sids = {p.signal_id for p in board.pads_of(eid)} & set(self.net_pads)
+            if sids <= self.ignore:
+                self.unscored.append((board.elements[eid].name,
+                                      sorted(board.signals.get(s, "?") for s in sids)))
+        self.unscored.sort()
         # Mirrored (bottom-side) parts rotate the opposite way; the angle field
         # may not capture mirror state, so leave their orientation alone.
         self.mirrored = {eid for eid, e in board.elements.items() if e.mirror}
@@ -814,6 +836,25 @@ class Placer:
         return eng.to_dicts(ca, da)
 
 
+def resolve_clearance(bridge: FusionBridge, given: float | None,
+                      expect_doc: str | None = None) -> tuple[float, str]:
+    """``(gap in mm, where it came from)``: ``--clearance``, else the board's own
+    clearance (the larger of its net classes and design rules), else a fallback."""
+    if given is not None:
+        return given, "--clearance"
+    try:
+        r = boardapi.read_clearance(bridge, expect_doc)
+    except FusionError as exc:
+        if "expected a name containing" in str(exc):
+            raise
+        r = {"net_class": None, "pad_pad": None, "clearance": None}
+    if r["clearance"] is None:
+        return _FALLBACK_CLEARANCE, "default; the board's own clearance could not be read"
+    show = lambda v: "not read" if v is None else f"{v:g}"
+    return r["clearance"], (f"board: net class {show(r['net_class'])}, "
+                            f"design rules {show(r['pad_pad'])}")
+
+
 def main():
     started = time.monotonic()
     ap = argparse.ArgumentParser(description=__doc__,
@@ -830,9 +871,13 @@ def main():
                          "list (globs ok); handy for scripted/repeat runs")
     ap.add_argument("--ignore-nets", nargs="+", default=[], metavar="PAT",
                     help="extra net-name patterns to exclude from airwire scoring")
-    ap.add_argument("--clearance", type=float, default=0.1,
+    ap.add_argument("--include-nets", nargs="+", default=[], metavar="PAT",
+                    help="net-name patterns to count in airwire scoring even though "
+                         "they look like power or plane nets, e.g. VCC VSS")
+    ap.add_argument("--clearance", type=float, default=None, metavar="MM",
                     help="ComponentExcludeTop/Bottom gap between parts in mm "
-                         "(default: 0.1)")
+                         "(default: the board's own clearance, the larger of its net "
+                         "classes and design rules)")
     ap.add_argument("--margin", type=float, default=1.0,
                     help="keep parts this far inside the board edge in mm (default: 1.0)")
     ap.add_argument("--refine-only", action="store_true",
@@ -903,7 +948,9 @@ def main():
     if live is not None:
         setting("Document", live["doc"]["name"])
     board = read_board(bridge)
-    placer = Placer(board, args.ignore_nets, args.clearance, args.margin,
+    clearance, source = resolve_clearance(bridge, args.clearance, args.doc)
+    setting("Clearance", f"{clearance:g} mm ({source})")
+    placer = Placer(board, args.ignore_nets, clearance, args.margin,
                     args.cross_weight, only=only,
                     halo_weight=args.halo_weight, halo_gap=args.halo_gap,
                     edge_weight=args.edge_weight, edge_margin=args.edge_margin,
@@ -911,7 +958,7 @@ def main():
                     poured=boardapi.poured_nets(live) if live else None,
                     hidden=boardapi.hidden_nets(live) if live else None,
                     locked={n for n, e in live["elements"].items() if e["locked"]}
-                    if live else None)
+                    if live else None, include_nets=args.include_nets)
     if placer.locked_skipped:
         setting("Locked", f"{', '.join(placer.locked_skipped)} (left in place)")
     if placer.fusion_grid_step is None:
@@ -935,8 +982,16 @@ def main():
     how = ("pours, then names" if placer.poured else
            "names and pin count" + ("" if live is None else "; no pours on the board"))
     setting("Plane nets", f"{', '.join(plane) or 'none'} (by {how})")
-    placing = sorted(board.elements[e].name for e in placer.movable)
-    setting("Placing", f"{', '.join(placing)} ({len(placer.anchors)} parts frozen)")
+    skipped = {name for name, _ in placer.unscored}
+    placing = sorted(board.elements[e].name for e in placer.movable
+                     if board.elements[e].name not in skipped)
+    setting("Placing", f"{', '.join(placing) or 'none'} ({len(placer.anchors)} parts frozen)")
+    if skipped:
+        setting("Not optimized", ", ".join(
+            f"{n} ({', '.join(nets) or 'no nets'})" for n, nets in placer.unscored))
+        if any(nets for _, nets in placer.unscored):
+            print("  These parts are only on power/plane nets, which don't count. "
+                  "Use --include-nets to place them.")
     drc_before = None
     if live is not None and not args.no_drc:
         try:

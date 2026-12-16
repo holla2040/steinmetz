@@ -47,7 +47,7 @@ firing**; present ⇒ a run is already in progress (continue it).
   line like: `Signal-airwire: <BEFORE> mm  ->  <AFTER> mm  (<pct>%)`. It is
   near-optimal in a **single pass** and idempotent, so the loop typically
   converges in 1–2 firings. Component-exclude clearance (`--clearance`, default
-  0.1 mm) and board margin (`--margin`, default 1.0 mm) keep parts legal. Part
+  the board's own clearance) and board margin (`--margin`, default 1.0 mm) keep parts legal. Part
   origins snap to one tenth of Fusion's current main grid by default; `--grid`
   uses the full main grid and `--nogrid` disables snapping. `place.py` must query
   the main grid inside every run because that value is live Fusion state; the

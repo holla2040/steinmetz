@@ -33,7 +33,9 @@ Facts measured on 2707.1.23 that the code relies on:
 """
 from __future__ import annotations
 
-from bridge import FusionBridge
+import re
+
+from bridge import FusionBridge, fusion_scratch_path
 
 ERR_WARNING, ERR_ERROR, ERR_AIRWIRE = 1, 2, 4     # Error.errorType as returned
 STATE_APPROVED = 2                                 # ErrorStates.ApprovedErrorState
@@ -112,6 +114,54 @@ def read_live(bridge: FusionBridge, expect_doc: str | None = None) -> dict:
         "           'elements': els, 'signals': sigs, 'airwires': aws})",
     ])
     return bridge.run_json(body, expect_doc)
+
+
+_UNIT_MM = {"mm": 1.0, "mil": 0.0254, "mic": 0.001, "inch": 25.4}
+
+
+def rule_mm(text: str | None) -> float | None:
+    """A design rule length (``"6mil"``, ``"0.15mm"``) in mm, or None."""
+    m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(mm|mil|mic|inch)\s*", text or "")
+    return float(m[1]) * _UNIT_MM[m[2]] if m else None
+
+
+def read_clearance(bridge: FusionBridge, expect_doc: str | None = None) -> dict:
+    """The copper clearance two parts' pads need on this board, in mm.
+
+    Returns ``{"net_class", "pad_pad", "clearance"}``: the largest clearance of
+    the net classes in use, the design rules' different-net pad to pad clearance
+    (``mdPadPad``), and the larger of the two. A value that cannot be read is
+    None. The API has no design rules object, so the board is exported to the
+    Fusion scratch dir, its ``<designrules>`` are read, and the file is deleted.
+    The board itself is not changed.
+    """
+    path = fusion_scratch_path("steinmetz_rules.brd")
+    body = "\n".join([
+        "import os",
+        "import xml.etree.ElementTree as _ET",
+        "def run(_context):",
+        "    b = _board()",
+        "    ncs = [s.netClass for s in _items(b.signals)]",
+        "    cls = max([_mm(n.clearance) for n in ncs if n] or [0.0])",
+        f"    path, rule = {path!r}, None",
+        "    try:",
+        "        os.makedirs(os.path.dirname(path), exist_ok=True)",
+        "        em = b.exportManager",
+        "        if em.execute(em.createEagleBrdExportOptions(path)):",
+        "            for p in _ET.parse(path).getroot().iter('param'):",
+        "                if p.get('name') == 'mdPadPad':",
+        "                    rule = p.get('value')",
+        "    except Exception:",
+        "        rule = None",
+        "    finally:",
+        "        if os.path.exists(path):",
+        "            os.remove(path)",
+        "    _emit({'net_class': cls, 'pad_pad': rule})",
+    ])
+    r = bridge.run_json(body, expect_doc)
+    cls, rule = r["net_class"] or None, rule_mm(r["pad_pad"])
+    return {"net_class": cls, "pad_pad": rule,
+            "clearance": max([v for v in (cls, rule) if v is not None], default=None)}
 
 
 def run_drc(bridge: FusionBridge, expect_doc: str | None = None,
