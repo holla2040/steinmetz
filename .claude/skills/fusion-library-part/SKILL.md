@@ -603,6 +603,10 @@ Use the verified schematic snapshot as DOC and a separate verified snapshot for 
    handles short same-layer airwires. For the rest, plan the geometry and pass it as
    `steinmetz route --paths FILE --doc NAME` (format: `plan_paths` in `src/route.py`); it
    checks each path with DRC and rolls back failures. Nothing avoids obstacles for you.
+   **Use a generic, fixed placement. Never use the Steinmetz placer (`steinmetz place`, `src/place.py`) here.** Put U1 at the
+   centre of the board, unrotated, and the test points in a ring around it, each on the side of the pin it connects to, well clear of the part
+   (about 10 mm from its pads on a 40 x 40 mm board). Space them so that no two tracks cross. Give the positions to `_board_setup` as `fixed`. The
+   board only has to test the part, and the same layout every time keeps runs comparable.
 10. Compare the placed pads with the JSON too (`boardapi.read_pad_geometry`). This is the
    check that the saved part, not just the editor's copy, is right.
 
