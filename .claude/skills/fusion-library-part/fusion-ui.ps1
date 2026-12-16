@@ -131,7 +131,7 @@ switch($Do){
        $root=Get-ActiveRoot
        $unsaved=@(Get-Matches $root 'Unsaved changes' 'Text')
        $description=@(Get-Matches $root 'Description:' 'Text')
-     }catch{ if("$_" -notmatch 'Unrecognized error'){throw}; $quiet=0; continue }   # the window was closing: look again
+     }catch{ if("$_" -notmatch 'Unrecognized error|FindAll'){throw}; $quiet=0; continue }   # the window was closing: look again
      if($unsaved.Count+$description.Count -gt 1){throw 'Ambiguous save dialog'}
      if($unsaved.Count -or $description.Count){
        $quiet=0
@@ -164,7 +164,7 @@ switch($Do){
    throw 'timed out waiting for the library; look at a screenshot, send no API call' }
  'rclick'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) 'R' }
  'menu'{ $r=(One).Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) 'R'; $script:Name=$Text; $script:Type='Button'; $t=Get-Date; $m=$null
-   while(-not $m -and ((Get-Date)-$t).TotalSeconds -lt 5){ Start-Sleep -m 200; $matchesFound=@(Get-Matches (Get-ActiveRoot) $Name $Type)
+   while(-not $m -and ((Get-Date)-$t).TotalSeconds -lt 12){ Start-Sleep -m 200; $matchesFound=@(Get-Matches (Get-ActiveRoot) $Name $Type)
      if($matchesFound.Count -gt 1){throw 'Ambiguous menu item'}
      $m=$matchesFound[0] }
    if(-not $m){throw "menu item '$Text' did not appear"}; $r=$m.Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2) }

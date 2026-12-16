@@ -94,7 +94,7 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
 | A script walking `dataProjects` / `dataFolders` / `dataFiles` hung Fusion (seen earlier) | Never walk hub folders or files. Looking up one project by name, as `scripts/make_scratch_design.py` does, and one listing of the `tmp` root folder worked (measured, 2707.1.23); nothing wider |
 | `documents.open` can raise a recovery prompt that blocks the whole server (measured, 2707.1.23) | Never open documents from a script. Ask the user to open the library |
 | MCP `undo` does nothing for Electronics (measured); `UNDO;` is untested in the library editor | In a library, correct by deleting and rebuilding your own item. On a board or schematic, send `UNDO;` as its own batch |
-| `deleteEntities()` is not implemented (seen earlier) | `deleteMe()` on single objects |
+| `deleteEntities()` is not implemented (seen earlier) | `deleteMe()` on wires, pads and texts. For devices, versions and footprints use `library_edit.py`: see [Changing existing parts](#changing-existing-parts) |
 
 ## Rules for every write
 
@@ -195,7 +195,7 @@ the logs they mean; that request is the only time an earlier log is read. Calls 
 2. List what will be deleted. Leave out, and report, any item that something outside the log uses (another
    device set using the symbol or footprint) or that changed since the run. Deleting a saved model file
    can't be undone, so get the user's yes to this list.
-3. In the library, `EDIT` an item that stays, then `deleteMe()` in this order: device set, 3D package,
+3. In the library, `EDIT` an item that stays, then delete with commands and `library_edit.py` (never `deleteMe()`, see [Changing existing parts](#changing-existing-parts)) in this order: device set, 3D package,
    symbol, footprint. Read the lists back: only logged items may be gone. Save the library.
 4. Then the cloud files: close their tabs, `app.data.findFileById(<file ID>)`, check that the name matches
    the log, `deleteMe()`. It fails while the file is open or referenced; report that, don't force it.
@@ -731,7 +731,7 @@ Attribute each error before acting:
 
 Change **only what you created in this run**. Fix the footprint in place where you can, because the 3D
 model is already attached to it: then re-check from step 3, and repeat the model-to-pad checks of step 6 if
-a pad moved or changed size. If it has to be rebuilt, delete with `deleteMe()` in the order device set,
+a pad moved or changed size. If it has to be rebuilt, delete with `library_edit.py` (never `deleteMe()`; a footprint with a 3D model can't be deleted, so give the rebuilt one a new name) in the order device set,
 3D package, symbol, package, delete the old model's file as in step 9, and redo steps 3 to 6. `deleteMe()`
 is refused for an item that is in use or open in the editor (documented), so `EDIT` another item first.
 Log every deletion and new item.
@@ -776,6 +776,38 @@ every write](#rules-for-every-write) still apply. Everything here was measured o
 Leave the changes unsaved until the user says to save. Then `save('what changed')`, and check that the
 version went up and `isModified` is False. Making a 3D model needs a saved library, so ask before starting one.
 
+**Tools, in this skill's folder.** Each has its own `--help` or header. Run them from the repo root. They need no mouse, except `model_ui.sh`.
+
+| Tool | Does |
+|---|---|
+| `library_edit.py` | check, move device versions to another footprint, rename, delete, save; compares the whole library after every step |
+| `footprint_text.py` | name and value text |
+| `two_pad_footprint.py` | diode and LED footprints in one layout |
+| `package_model.py` | 3D bodies from datasheet sizes: two-pin parts, gull-wing ICs, or any boxes, cylinders and spheres |
+| `model_ui.sh` | the dialogs around a new 3D model |
+
+Use `library_edit.py` for every delete and every footprint change. **Never call `deleteMe()` on a device, a version or a 3D model**: it can return True and
+delete a footprint that is in use (4 times on 2707.1.23, 2026-12-16). **Never `REMOVE '<name>.p3d'`**: it crashed Fusion. So an old 3D model can't be
+removed, nor the footprint it hangs on; rename that footprint to `OLD-DO-NOT-USE-<name>` and say in its description what replaced it. New names can't
+contain parentheses.
+
+**Never read every pin of a whole library in one call.** It hung Fusion. Read names for all, pins only for the devices you change.
+
+**Which way round, for JLCPCB.** Two-pin diodes and LEDs: cathode on the left at 0 degrees. Confirmed in JLC's preview for two of them; they need no correction.
+**ICs are different.** Draw them with pin 1 at the top left (IPC-7351 level A) and expect a correction: four such parts (TSSOP-20, SOT-23-6, DFN-8, a 10-pin array) each needed
+270 degrees in hendley, so JLC holds them with pin 1 at the bottom left. Don't redraw ICs to avoid the correction unless the user decides that. Check any new
+footprint at 0 and 90 degrees in the placement preview: `docs/jlc-placement-check.md`.
+
+**A footprint that turns gets a new name, and so does its device version.** Fusion's library update and hendley's rotation corrections both go by name. With the old name, an old board
+would take the new footprint in unturned, or lose or gain a correction. Add a row to `docs/library-migration.json` and `.md` in the same sitting.
+
+**Pads.** Reflow only unless the user says they solder by hand. Nominal fillets (toe, heel, side): chips from 1608 metric .35, -.05, 0; smaller chips .20; moulded
+two-lead (SMA to SMC) .50, .15, -.05; gull-wing .35, .35, .03. Compare with the maker's pads, and check that the old pad centres lie inside the new pads, or
+tracks on existing boards come loose.
+
+**Keepout (layer 39)** outside the pads or body: 0.10 mm for parts up to 0805, SOD-323 and SOD-523, 0.18 mm above. Don't stretch it around silkscreen marks: it pushes the name and
+value away from the part.
+
 **Name and value text.** `footprint_text.py` in this skill's folder sets size (0.6096 mm), ratio (21), proportional font, centring
 and distance, reads the whole library back, and exports pictures. It needs no mouse:
 
@@ -796,25 +828,32 @@ boards keep the old name until they are updated from the library, which has not 
 **Add a size to a device.** Make the footprint (step 3, or the maker's recommended pads if the family uses those), then
 `deviceSet.devices.add(pkg, '-0201')`, `connect` each pin, and copy the attributes its sister sizes have.
 
-**Give a device its own footprint**, when two devices share one. A device's footprint can't be changed, so:
-1. `packages.add` the new name and redraw the old one's contents with commands. `TEXT` ignores alignment: set `Text.align`
-   afterwards. Compare every object with the original.
-2. Rename the old variant to `<name>-OLD`, add a new variant with the old name on the new footprint, and copy its
-   pins and attributes.
-3. Compare the two, and only then `deleteMe()` the old one.
+**Give a device its own footprint**, when two devices share one, or move it to a redrawn one. A device's footprint can't be changed in place:
+1. `packages.add` the new name and draw it with commands. `TEXT` ignores alignment: `footprint_text.py` sets it. For a copy, compare every object with the original.
+2. `library_edit.py move NEW "DEVICE|-VERSION"`. It adds a version on the new footprint, copies pins and attributes, compares, and only then deletes the old one.
+3. The new version has no 3D model until its footprint gets one. If the footprint already has one, use Replace Package, below.
 
 **3D models.** A model belongs to a footprint. A device with no model takes the first one its footprint gets; a device that has
 one keeps it.
-- *New model:* step 6, one footprint at a time.
+- *New model:* step 6, one footprint at a time. Where the Package Generator has no type, or for a family of similar parts, draw it instead:
+  `model_ui.sh start NAME`, look at the Save dialog, `model_ui.sh save NAME`, `package_model.py NAME '{...}'`, look at the picture, `model_ui.sh finish NAME`.
+  After the first one, `ref` and `same` check the folder of the next ones by themselves, so several can run in a row. Opening a footprint with `EDIT` scrolls the
+  list to it and marks it with ` *`: no search needed. Ask the user to leave Fusion in front and keep off the mouse.
 - *Copy of a model in the hub:* `menu -Name <PKG> -Type DataItem -Text 'Attach Copy of Existing 3D Model'`, pick the file, and
   in the Save dialog use `type` to give the copy a name the library doesn't have yet. No 3D editor opens.
 - *Switch a device to another model:* `EDIT '<DEV>.dev';`, then in the Variants panel the row's `...` button and
   `invoke -Name 'Replace Package'`. Search the dialog for the footprint, check that its preview names the right footprint
   **and** 3D model, and press OK. Pins and attributes stayed as they were; check them anyway.
-- *Remove an unused model:* `Package3d.deleteMe()`. It fails while a device uses it. The file in the hub stays.
+- *Remove an unused model:* can't be done safely. See the tools above.
 
 **Report** what changed, per footprint, with the old and new values; which other devices it reached; whether it is saved, and as
 which version; and that nothing was placed on a board, unless it was.
+
+**Find a design's files in the hub.** Don't walk the folders through the API: it took minutes and hung Fusion, and a stopped background task left its Python running and still
+asking. Ask for the data panel's search, or search there yourself: `fusion-ui.ps1 -Do find -Name '<file>'` shows the card's ID (`urn:...lineage:...`), and `findFileById` opens
+it. Copying only the project file (`.fprj`) gives a copy that still edits the original schematic and board: see `docs/library-migration.md`.
+
+**Going back.** `Document.close(False)` and reopening returns to the saved version. It is surer than `UNDO` once more than one step has run. Only when every unsaved change is yours.
 
 ## When Fusion blocks
 
