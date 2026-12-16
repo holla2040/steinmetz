@@ -11,3 +11,7 @@ dist/
 output/
 *.scr
 !examples/*.scr
+
+# Local run records and manufacturer documents
+datasheets/
+part-logs/
