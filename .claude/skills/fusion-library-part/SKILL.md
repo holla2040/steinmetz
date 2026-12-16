@@ -14,6 +14,10 @@ zero ERC errors, zero default-rule DRC errors and zero airwires for an unconditi
 test pass. A relaxed-rule experiment is conditional. Mark unverified items HOLD.
 A test pass alone does not establish production readiness.
 
+**Start from scratch every time.** Never search for, read or reuse scripts, specs, datasheets, logs or
+transcripts from earlier sessions, in the temp folders, `~/.claude` or anywhere else, even for the same
+part. Use only this skill, the repo files it names, the live library and files made in this session.
+
 Work through independent steps while any blocked work remains on hold. Observe the
 guards throughout this procedure and the cases in
 [When to stop](#when-to-stop).
@@ -456,9 +460,12 @@ top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI gu
 **Sequence.** After each action run `wins`, and look at a screenshot before the next one.
 Coordinates differ every time: take them from that screenshot, never from this file.
 1. `menu -Name <PKG> -Type Text -Text 'Create New 3D Model'`.
-2. A Save dialog opens. Its location defaulted to another project: open the list with the arrow,
-   `wheel` to the library's project, `click` it (TreeItem), confirm on a screenshot that
-   Location shows it, then `click` Save. The 3D editor opens on our footprint.
+2. A Save dialog opens. **Save 3D packages in `solohm/parts/electronics/libraries/3d models`**
+   (project `solohm`, then those folders), unless the user names another place. Never in a
+   project's top level, and not in the folder the dialog defaults to (`home`). Open the list with
+   the arrow, `click` the project (TreeItem), then open each folder in turn in the right-hand list.
+   Confirm on a screenshot that Location shows the whole path, then `click` Save. If a folder is
+   missing, Cancel and ask; don't create it. The 3D editor opens on our footprint.
 3. Click the Package Generator icon, then the package type. Neither has a name in UI Automation.
 4. The dialog must have no Footprint or Manufacturing tab. If it has one, Cancel and stop.
 5. `fill` with a JSON of field id to value, units typed out. The ids are the input ids in the
@@ -504,7 +511,8 @@ this part's values filled in. Never leave a placeholder or send the user back to
    the `mm` typed out, because the dialog uses the document's default unit.
 4. Click **Add**, then check the model against the pads: pin 1, lead count, leads on pads.
    If it is off, use **Align Package**.
-5. Click **Finish**, name the package and save. Save the library.
+5. Click **Finish**, name the package and save it in `solohm/parts/electronics/libraries/3d models`.
+   Save the library.
 6. Open the device and check that it lists the new 3D package next to our footprint.
 
 **Where the fields come from.** Read them for this package type from the installed generator,

@@ -31,7 +31,7 @@ public static class W{
  public static bool OnTarget(int x,int y,IntPtr h){
    PT point;
    return GetCursorPos(out point) && point.X==x && point.Y==y &&
-     GetAncestor(WindowFromPoint(point),2)==h && GetForegroundWindow()==h;
+     (GetAncestor(WindowFromPoint(point),2)==h || GetAncestor(WindowFromPoint(point),3)==h) && GetForegroundWindow()==h;
  }
  public struct PT{public int X,Y;}
  public static uint PidAt(int x,int y){PT p;p.X=x;p.Y=y;uint o;GetWindowThreadProcessId(WindowFromPoint(p),out o);return o;}
