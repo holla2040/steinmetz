@@ -93,7 +93,7 @@ def wire_points(x1, y1, x2, y2, curve):
     return [(cx + r * math.cos(a0 + 2 * half * i / 72), cy + r * math.sin(a0 + 2 * half * i / 72)) for i in range(73)]
 
 
-def placement(g, size):
+def placement(g, size, name_chars=6):
     """(centre x, centre y, distance, what set it) in mm, from a footprint's geometry."""
     if not g["smds"] and not g["pads"]:
         raise ValueError("no pads")
@@ -108,10 +108,12 @@ def placement(g, size):
     reach = {"pads": max(max(cy - b[2], b[3] - cy) for b in boxes) + PAD_GAP}
 
     span = 2.55 * size + SILK_GAP  # half the width of ">VALUE" (measured on images), plus the gap
+    name_span = 2.55 * size * name_chars / 6 + SILK_GAP
 
     def add(layer, y, half, x0, x1):
         key, gap = {39: ("courtyard", COURTYARD_GAP), 21: ("silkscreen", SILK_GAP)}.get(layer, (None, 0))
-        if key == "silkscreen" and (max(x0, x1) + half < cx - span or min(x0, x1) - half > cx + span):
+        s = name_span if y > cy else span
+        if key == "silkscreen" and (max(x0, x1) + half < cx - s or min(x0, x1) - half > cx + s):
             return  # beside the text
         if key:
             reach[key] = max(reach.get(key, 0), abs(y - cy) + half + gap)
@@ -139,6 +141,8 @@ def main():
     ap.add_argument("--lib", required=True, help="the library's document name")
     ap.add_argument("--size", type=float, default=0.6096)
     ap.add_argument("--ratio", type=int, default=21)
+    ap.add_argument("--name-chars", type=int, default=6,
+                    help="longest name to keep clear of silkscreen beside it, e.g. 3 for D12 next to a diode's +")
     ap.add_argument("--dry-run", action="store_true", help="show the plan, change nothing")
     ap.add_argument("--images", action="store_true", help="export a picture of each footprint to the Fusion scratch dir")
     a = ap.parse_args()
@@ -153,7 +157,7 @@ def main():
         if sorted(t[0].upper() for t in mine) != [">NAME", ">VALUE"]:
             sys.exit(f"{n}: needs exactly one >NAME and one >VALUE; nothing changed")
         try:
-            cx, cy, d, why = placement(geo[n], a.size)
+            cx, cy, d, why = placement(geo[n], a.size, a.name_chars)
         except ValueError as e:
             sys.exit(f"{n}: {e}; place it by hand. Nothing changed")
         iu = lambda v: round(v * IU)

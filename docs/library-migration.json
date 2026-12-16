@@ -1,0 +1,290 @@
+{
+ "schemaVersion": 1,
+ "library": "holla",
+ "baselineLibraryVersion": 762,
+ "description": "Old to new names in the holla library, for migrating existing designs. Explained in docs/library-migration.md. addAngle is degrees counterclockwise to add to the placed part so its pads stay where they were. status 'planned' means the library has not been changed yet: do not use those entries until it is.",
+ "footprints": [
+  {
+   "kind": "footprint",
+   "old": "R0402",
+   "new": "R-0402",
+   "libraryVersion": 763,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "1206",
+   "new": "R-1206",
+   "libraryVersion": 763,
+   "addAngle": 0,
+   "status": "done",
+   "unlessDevice": "FUSE-PTC-1206"
+  },
+  {
+   "kind": "footprint",
+   "old": "R1210",
+   "new": "R-1210",
+   "libraryVersion": 763,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "R2512",
+   "new": "R-2512",
+   "libraryVersion": 763,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "1206",
+   "new": "FUSE-1206",
+   "libraryVersion": 768,
+   "addAngle": 0,
+   "status": "done",
+   "onlyDevice": "FUSE-PTC-1206"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-214AC(SMA)",
+   "new": "D-SMA-DO214AC",
+   "libraryVersion": 783,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-214AA(SMB)",
+   "new": "D-SMB-DO214AA",
+   "libraryVersion": 793,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-214AB",
+   "new": "D-SMC-DO214AB",
+   "libraryVersion": 793,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-220AA",
+   "new": "D-SMP-DO220AA",
+   "libraryVersion": 793,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "D-SOD123",
+   "new": "D-SOD-123",
+   "libraryVersion": 792,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "D-SOD323",
+   "new": "D-SOD-323",
+   "libraryVersion": 793,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "D-SOD523",
+   "new": "D-SOD-523",
+   "libraryVersion": 793,
+   "addAngle": 180,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "D-0603",
+   "new": "D-0603",
+   "libraryVersion": 793,
+   "addAngle": 0,
+   "status": "done",
+   "note": "Same name, redrawn in place"
+  },
+  {
+   "kind": "footprint",
+   "old": "LED-0603",
+   "new": "LED-0603-CHIP",
+   "libraryVersion": 794,
+   "addAngle": 270,
+   "status": "done",
+   "note": "Same name, turned: tell old from new by pad positions, not by name"
+  },
+  {
+   "kind": "footprint",
+   "old": "LED0805",
+   "new": "LED-0805-CHIP",
+   "libraryVersion": 795,
+   "addAngle": 270,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DO-41",
+   "new": "D-DO-41",
+   "libraryVersion": 793,
+   "addAngle": 180,
+   "status": "done"
+  }
+ ],
+ "devices": [
+  {
+   "old": "DIODE",
+   "new": "D",
+   "libraryVersion": 790,
+   "status": "done",
+   "symbol": [
+    "DIODE",
+    "D"
+   ],
+   "versions": {
+    "-0603-SOD523": "-SOD-523",
+    "-0805-SOD323": "-SOD-323",
+    "-1206-SOD123": "-SOD-123",
+    "-SMB": "-SMP-DO220AA",
+    "-1N4148": "-DO-35",
+    "-1N4148-SMD": "-LL-34",
+    "-304010008": "-DO-41",
+    "-RL201": "-DO-15",
+    "-DZ2J150": "-SMINI2",
+    "-SMA": "-SMA-DO214AC",
+    "-SMC": "-SMC-DO214AB"
+   }
+  },
+  {
+   "old": "DIODE-SCHOTTKY",
+   "new": "D-SCHOTTKY",
+   "libraryVersion": 790,
+   "status": "done",
+   "symbol": [
+    "DIODE-SCHOTTKY",
+    "D-SCHOTTKY"
+   ],
+   "versions": {
+    "-DO214AC": "-SMA-DO214AC",
+    "-DO220AA": "-SMP-DO220AA",
+    "-SOD323": "-SOD-323",
+    "-SOD523": "-SOD-523"
+   }
+  },
+  {
+   "old": "DIODE-ZENER",
+   "new": "D-ZENER",
+   "libraryVersion": 787,
+   "status": "done",
+   "symbol": [
+    "D-ZENER",
+    "D-ZENER"
+   ],
+   "versions": {
+    "-SOD123": "-SOD-123",
+    "-SOD323": "-SOD-323",
+    "-SOD523": "-SOD-523"
+   }
+  },
+  {
+   "old": "ZENER",
+   "new": "D-ZENER",
+   "libraryVersion": 790,
+   "status": "done",
+   "symbol": [
+    "ZENER",
+    "D-ZENER"
+   ],
+   "addSymbolAngle": 90,
+   "versions": {
+    "-DO-214AC(SMB)": "-SMA-DO214AC",
+    "-SMA": "-SMA-DO214AC",
+    "-DO-214AA(SMB)": "-SMB-DO214AA",
+    "-SOD123": "-SOD-123",
+    "-SOD323": "-SOD-323",
+    "-VMN2": "-VMN2"
+   }
+  },
+  {
+   "old": "PROTECTION-TVS",
+   "new": "D-TVS",
+   "libraryVersion": 787,
+   "status": "done",
+   "symbol": [
+    "TVS",
+    "D-TVS"
+   ],
+   "versions": {
+    "SOD323-W": "-SOD-323-W",
+    "0603": "-0603"
+   }
+  },
+  {
+   "old": "DIODE-BRIDGE-RECTIFIER",
+   "new": "D-BRIDGE",
+   "libraryVersion": 787,
+   "status": "done",
+   "symbol": [
+    "DIODE-BRIDGE-RECTIFIER",
+    "D-BRIDGE"
+   ],
+   "versions": {}
+  },
+  {
+   "old": "LED",
+   "new": "LED",
+   "libraryVersion": 795,
+   "status": "done",
+   "symbol": [
+    "LED",
+    "LED"
+   ],
+   "versions": {
+    "-0603": "-0603-CHIP",
+    "-0805": "-0805-CHIP"
+   }
+  }
+ ],
+ "symbols": [
+  {
+   "old": "D",
+   "new": "D-SS36",
+   "libraryVersion": 787,
+   "status": "done",
+   "usedBy": "DIODE-SS36",
+   "note": "The name D now belongs to the plain diode symbol, formerly DIODE."
+  }
+ ],
+ "changedInPlace": [
+  {
+   "footprints": [
+    "R-0402",
+    "R-0603",
+    "R-0805",
+    "R-1206",
+    "R-1210",
+    "R-2512",
+    "C-0402",
+    "C-0603",
+    "C-0805",
+    "C-1206",
+    "C-1210"
+   ],
+   "libraryVersion": 777,
+   "what": "Pads resized to IPC-7351B nominal (R-2512: UNI-ROYAL). Every old pad centre is inside the new pad."
+  },
+  {
+   "footprints": [
+    "C-1210"
+   ],
+   "libraryVersion": 778,
+   "what": "Silkscreen dot removed"
+  }
+ ]
+}

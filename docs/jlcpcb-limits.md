@@ -230,7 +230,9 @@ neighbours by hand.
 | `SOT95P280X145-6N` | C84817 | 270° |
 | `8-POWERVDFN` | C315567 | 270° |
 
-  hendley's file is the master copy; this table is from 2026-12-16. Check every new footprint in JLC's order preview.
+  hendley's file is the master copy; this table is from 2026-12-16. A correction applies only to the footprint it names. The redrawn diode and LED
+  footprints in `holla` (`D-SMA-DO214AC`, `D-SOD-123`, `LED-0603-CHIP` and so on, cathode on the left at 0°) need none: confirmed in the order preview on
+  2026-12-16 for `D-SMA-DO214AC` and `LED-0603-CHIP`. Check every new footprint in JLC's order preview.
 - **Parts not fitted:** set the `DNP` attribute, or turn off the element's populate flag. hendley then leaves them out of both files.
 - **0.4 mm boards:** ENIG only (API error 2099).
 - **Confirm production file** is an order option. Use it when the mask, via filling or V-cuts matter.
