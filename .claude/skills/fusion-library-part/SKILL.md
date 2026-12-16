@@ -36,6 +36,10 @@ exceptions during a part run. Use only this skill, the repo code and reference d
 library, the local settings file, files made in this session and the datasheets. Never search the web for, or download, a datasheet
 that is already there.
 
+**Build straight into the target library. No rehearsals.** Never make a throwaway library, never do a trial run
+of a step, and never test a call before using it. The steps here work: run each one once, in the real
+library, and read it back. The test schematic and board in step 7 are the only test.
+
 Work through independent steps while any blocked work remains on hold. Observe the
 guards throughout this procedure and the cases in
 [When to stop](#when-to-stop).
@@ -80,7 +84,7 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
    Check ownership, modified state and item inventory again before deleting or saving. Never
    discard changes outside this run. Never reset a stale guard just to get past a failure.
 3. **Keep confirmations enabled.** Prefer object creation and editing existing run-owned items.
-   Limit `SET CONFIRM YES;` to the isolated preflight tests below. Never auto-confirm an overwrite,
+   Never send `SET CONFIRM YES;`. Never auto-confirm an overwrite,
    net merge or removal in a working library or design. For an unexpected prompt, stop.
 
 4. **In the library editor `GRID MM;` goes after `EDIT`**, so the units belong to
@@ -111,46 +115,20 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
    `Packages.add`, `Symbols.add`, `DeviceSets.add`, `Gates.add`, `Devices.add`,
    `Device.connect`, `Instances.add`, `Nets.addByPins`, `UnconnectMarks.addByPins`,
    `Board.runDrc`.
-3. **Test `SET CONFIRM YES` on every run.** Don't look up an earlier result. Tell the
-   user first that one click in Fusion may be needed. Then:
-   - Make a throwaway library: run the command definition `NewElectronLbrDocumentCommand`
-     (measured on 2707.0.73) and poll `active_document()` until the active tab is a new
-     `LibraryDocument`. Do the test there and nowhere else.
-   - Test A, the object API: `lib.packages.add('SZA', '')`, then the batch
-     `SET CONFIRM YES;` `EDIT 'SZA.pac';` `GRID MM;` and one `SMD`; read the pad's size
-     back. The item exists, so nothing should prompt.
-   - Test B, the create prompt: `SET CONFIRM YES;` `EDIT 'SZB.pac';`
-   - Test C, the delete prompt: `SET CONFIRM YES;` `EDIT 'SZA.pac';` `REMOVE 'SZB.pac';`
-   - Time each one. Back in a couple of seconds with the right result: no prompt blocked
-     it. A message such as "Create new footprint 'SZB'?" with status 1 is normal either
-     way, so judge by the time and the read-back, not the message. A timeout means a
-     modal dialog is open: go to [When Fusion blocks](#when-fusion-blocks), and do not
-     rely on that form afterwards.
-   - Only discard the isolated throwaway with `close(False)` after checking its creation ID and that all changes are from these tests.
-   - Add a row with the build, the exact batch and the result to
-     `docs/fusion-mcp-dialog-log.md` (write only: find the table's end, don't use its
-     earlier rows): under "Incidents" if it blocked, otherwise under
-     "Sessions with no incident". The log is a local, git-ignored file: create it with those two
-     tables if it is missing, and never commit it.
-
-   If B or C blocks, the job can still go ahead: create items with the object API (A)
-   and avoid `REMOVE`. If A's `EDIT` fails, fill the items through the object API
-   instead, which needs no `EDIT` and has no grid (documented): `Smds.addByCenterSize`,
-   `Pins.createInput` / `add`, `Wires.addByPath`, `Circles.addByCenterRadius`,
-   `Rectangles.addByCenterSize`, `Texts.addByPosition`. Stop only if that fails too.
-4. **Find the target library.**
+3. **Find the target library.**
    - The user named one: its tab must be open and active. Match the exact name.
-   - None named: create a library as in the test above and `saveAs` it **once**, now, into
+   - None named: create one with the command definition `NewElectronLbrDocumentCommand`, poll
+     `active_document()` until the new `LibraryDocument` is the active tab, and `saveAs` it **once**, now, into
      the test project as `steinmetz-lib-<PART>`. Check first that the name is free, with
      the `fusion_mcp_read` tool's document search limited to that project (documented); if
      it is taken, add `-2`, `-3`. Never write to a library just because it is open.
    - Ignore `Library.editable`: it read False on a library that accepted edits
      (measured, 2707.0.73).
    - If a named library already has unsaved changes, stop: saving would save those too.
-5. Record the library's package, symbol and device-set names. **If one of the names you
+4. Record the library's package, symbol and device-set names. **If one of the names you
    plan to use exists, stop.** Never overwrite or "fix" an existing item, and don't look in `part-logs/`
    for where it came from. Report the name and let the user decide.
-6. **Start the run log** (next section) before creating anything in the target library. If item 4 creates
+5. **Start the run log** (next section) before creating anything in the target library. If item 3 creates
    the library itself, start the log before that and log the library too.
 
 ### Run log
@@ -171,7 +149,7 @@ Every run keeps a log, so everything it made can be taken out again. One file pe
 | 3D package in the library | name, as listed in the device's `packages3d` |
 | 3D model file in the cloud | file name, project, folder path, file ID, version |
 | Library saves | version and save description |
-| Temporary files: test designs, schematics, boards, scratch libraries | name, project, file ID |
+| Temporary files: test designs, schematics, boards | name, project, file ID |
 
 - **Write the row as `planned` just before creating the item**, on disk, then change it to `created` (and
   `saved`, with its version) after the read-back. A run that crashes halfway then still shows what may
@@ -307,8 +285,7 @@ Then check, and fix before drawing:
 **Draw it as seen from the top**, origin at the body centre, pad 1 at the top left,
 numbers counter-clockwise (check against the top-view figure). Mirror a bottom view first.
 
-Create the package through the object API, which has no prompt to answer (documented,
-tested by step 1 test A), then fill it with one command batch:
+Create the package through the object API, which has no prompt to answer (measured, 2707.1.23), then fill it with one command batch:
 
 ```python
 import sys
@@ -417,7 +394,7 @@ def run(_context):
 
 If this fails on the current build, the command route built a working part before
 (seen earlier): `EDIT '<DEV>.dev';` then `ADD`, `PACKAGE`, `CONNECT`, `PREFIX`, `ATTRIBUTE`.
-That syntax was not recorded here, so prove it on one pin first.
+That syntax was not recorded here, so check the read-back.
 
 **Read back** every pin's pads (the script returns them) and compare with the JSON both
 ways: no pin without a pad, no pad without a pin, none used twice. A pad the datasheet
@@ -438,10 +415,10 @@ Do this **before any test schematic or board**, so the tests run on the finished
 
 Check whether that has changed: `api_features(["Packages3d.add", "Packages3d.createInput"])`.
 Both missing means the gap is still there (2707.1.23 has neither). If they exist, read
-their docstrings and try them on a scratch library first.
+their docstrings and use them.
 
 Otherwise drive Fusion's own window with `fusion-ui.ps1` in this skill's folder (usage at the
-top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI guard changes. Retest the updated helper on scratch data first.
+top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI guard changes.
 
 **Before starting**
 - Ask the user to keep off the mouse and keyboard until you say it's done. A window resized
@@ -639,8 +616,7 @@ job stops early. Only the library item and its 3D package stay, unless the user 
 1. Use the run log: it has the project, name and file ID of every document this run saved. Mark each one
    `deleted` as it goes.
 2. Close the test tabs with `close(False)`, after checking each creation ID is one this run made.
-3. Delete every other file this run saved: test designs with their schematics and boards, scratch
-   libraries, trial 3D models. Match on the recorded file ID **and** name, never on name alone.
+3. Delete every other file this run saved: test designs with their schematics and boards. Match on the recorded file ID **and** name, never on name alone.
    If anything doesn't match, leave it and report it.
 4. Read the folder back once and confirm nothing from this run is left. Report what was deleted, and
    anything that could not be.
@@ -691,8 +667,7 @@ Keep it short:
   or the end user;
 - the 3D package: the measured sizes against the datasheet. If it wasn't made, put the manual
   steps from step 6 last, with this part's values filled in, even if the user didn't ask;
-- any other manual steps left, every time a person had to step in, and the
-  `SET CONFIRM YES` result if it was tested;
+- any other manual steps left, every time a person had to step in;
 - the temporary files deleted from Fusion, and any left behind;
 - the run log's path;
 - anything not verified.
