@@ -3,6 +3,7 @@
 What a board needs to pass a meaningful ERC/DRC for JLCPCB fabrication (PCB) and assembly (PCBA).
 Rigid FR-4 only. All lengths in mm.
 
+- **Created:** 2026-12-16. Revised the same day after an independent check by Codex; every change was confirmed at its source page.
 - **Checked:** 2026-12-16, on the live jlcpcb.com pages in Chrome ([sources](#sources)). JLCPCB changes these; recheck
   if this is more than six months old, or before an order close to a limit.
 - **Fusion parameter names and defaults:** from `default.dru` in Fusion 2707.1.23.
@@ -23,38 +24,42 @@ The limits depend on these, so settle them before running DRC:
 
 ## 2. DRC: values to set in Fusion
 
-For **1 oz** copper. "Set" is never looser than JLC's limit.
+For **1 oz** copper. Clearances are between different nets, except `mdSmdSmd`, `mdSmdPad` and `mdSmdVia`, which Fusion applies within
+one net.
 
 | Parameter | Checks | Fusion default | JLC limit | Set, 2-layer | Set, 4+ layers | Basis |
 |---|---|---|---|---|---|---|
 | `msWidth` | Track width | 0.152 | 0.10 (2-layer), 0.09 (multilayer) | 0.10 | 0.09 | JLC |
 | `mdWireWire` | Track to track | 0.152 | 0.10 / 0.09 | 0.10 | 0.09 | JLC |
-| `mdWirePad` | Track to pad | 0.152 | 0.10 (0.09 only locally at BGA pads) | 0.10 | 0.10 | JLC |
+| `mdWirePad` | Track to pad | 0.152 | 0.10 copper, and 0.09 from the mask opening to the track | **0.15** | 0.10 | Derived: 0.05 expansion + 0.09 = 0.14 on 2 layers. See note 4 |
 | `mdWireVia` | Track to via copper | 0.152 | Via *hole* to track 0.20 | 0.10 | 0.10 | Derived: needs a via ring of 0.10 or more |
-| `mdSmdSmd` | SMD pad to SMD pad | 0.152 | 0.15, different nets | 0.15 | 0.15 | JLC |
-| `mdSmdPad`, `mdPadPad` | Pad to pad | 0.152 | None stated | 0.15 | 0.15 | Ours, same as SMD |
-| `mdSmdVia`, `mdPadVia`, `mdViaVia` | Vias to pads and vias | 0.152 | None stated for copper | 0.15 | 0.15 | Ours. See [vias in pads](#vias-in-pads) |
+| `mdPadPad` | Pad to pad, SMD pads included | 0.152 | 0.15, different nets | 0.15 | 0.15 | JLC |
+| `mdPadVia`, `mdViaVia` | Vias to pads and vias | 0.152 | 0.10 via copper to a BGA pad; nothing else stated | 0.15 | 0.15 | Ours. BGA: see section 3 |
+| `mdSmdSmd`, `mdSmdPad` | SMD pad to pad, same net | 0.152 | None stated | 0.15 | 0.15 | Ours |
+| `mdSmdVia` | SMD pad to via, same net | 0.152 | None stated | 0.15 | 0.15 | Ours. See [vias in pads](#vias-in-pads) |
 | `mdDrill` | Hole to hole | **0.152** | Via holes 0.20, pad holes 0.45 | 0.45 | 0.45 | JLC. See note 1 |
-| `mdCopperDimension` | Copper to board edge | 1.016 | 0.20 routed, 0.40 V-cut | 0.20 or 0.40 | 0.20 or 0.40 | JLC |
+| `mdCopperDimension` | Copper to board edge, and to non-plated holes | 1.016 | 0.20 routed, 0.40 V-cut (1.0 recommended) | 0.20 or 0.40 | 0.20 or 0.40 | JLC. Economic assembly: more than 0.30 suggested |
 | `msDrill` | Smallest hole | 0.35 | 0.15; 0.20 preferred | 0.20 | 0.20 | JLC. See note 2 |
 | `rlMinPadTop/Inner/Bottom` | Through-hole pad ring | 0.254 | 2-layer 0.18, recommended 0.25; multilayer 0.15, recommended 0.20 | 0.25 | 0.20 | JLC recommended |
 | `rlMinViaOuter/Inner` | Via ring | 0.203 | Via diameter at least hole + 0.10, + 0.15 preferred (ring 0.05 / 0.075) | 0.125 | 0.125 | Derived, see note 2 |
 | `mlMinStopFrame`, `mlMaxStopFrame` | Mask expansion per side | **0.102** | 0.05 (2-layer), 1:1 (multilayer) | 0.05 | 0 | JLC. See note 3 |
 | `mlMinCreamFrame`, `mlMaxCreamFrame` | Paste shrink per side | 0 | None stated | 0 | 0 | Ours |
 
-**Fusion's defaults fail JLC in two places:** `mdDrill` is below the hole spacing limit, and the mask expansion is twice
-what JLC uses, which removes the mask between fine-pitch pads in the Gerbers. A clean DRC on the default rules is
-therefore not a JLC pass.
+**A clean DRC on Fusion's default rules is not a JLC pass.** At least two defaults miss JLC's limits: `mdDrill` is below the hole spacing
+limit, and the mask expansion is twice what JLC uses on 2 layers (it uses none on multilayer), which can remove the mask between
+fine-pitch pads in the Gerbers.
 
 1. `mdDrill` is one value for every hole. 0.45 covers both cases. If it flags only via-to-via pairs, 0.20 is JLC's limit for
    those; check every pair that includes a pad hole by hand before lowering it.
-2. Extra cost: any 0.10 or 0.15 hole, and a 0.20 or 0.25 hole with a via diameter under 0.45. A 0.20 hole with a 0.45 via
-   (ring 0.125) is the smallest without it. 0.10 holes also need a board of 1 mm or less and ENIG or OSP.
+2. Extra cost: any 0.10 or 0.15 hole, and a 0.20 or 0.25 hole with a via diameter under 0.45. A 0.20 hole with a 0.45 via (ring 0.125)
+   has no extra cost on multilayer; JLC's quote page does not confirm that for 2 layers. A 0.30 hole with a 0.40 via is free on both. 0.10 holes also need a board of 1 mm or less and ENIG or OSP.
    **2-layer boards ordered through JLC's API** cannot select a minimum hole size (API error 2707, "2-layer PCB does not support
    personalized min hole size/diameter"), although the capabilities page lists 0.15 for 2 layers. Below 0.30 on 2 layers, check the quote on
    the website first.
 3. JLC's two pages differ. The capabilities page says the opening can be 1:1 since June 2025 and names no layer count. The solder mask
    article (updated 2026-11-18) gives 0.05 per side for 1-2 layers and 1:1 for multilayer. 0.05 suits both on 2 layers.
+4. A pad's mask opening must stay 0.09 from a neighbouring track. If you change the expansion, set `mdWirePad` to at least the expansion plus
+   0.09. The same applies to any via left untented.
 
 ### Other copper weights
 
@@ -70,12 +75,13 @@ Raise `msWidth`, every copper clearance and the rings to match.
 
 ### As `.dru` lines
 
-For 2-layer, 1 oz, routed edges. For 4+ layers change the lines marked `[4+]` as shown. Not yet run on a board.
+For 2-layer, 1 oz, routed edges. For 4+ layers change the lines marked `[4+]` as shown. The first version loaded and read back correctly
+on a 2-layer test board on 2026-12-16. Changed since and not run yet: `mdWirePad` and the two cream lines.
 
 ```
 msWidth = 0.1mm              [4+] 0.09mm
 mdWireWire = 0.1mm           [4+] 0.09mm
-mdWirePad = 0.1mm
+mdWirePad = 0.15mm           [4+] 0.1mm
 mdWireVia = 0.1mm
 mdPadPad = 0.15mm
 mdPadVia = 0.15mm
@@ -93,29 +99,34 @@ rlMinViaOuter = 0.125mm
 rlMinViaInner = 0.125mm
 mlMinStopFrame = 0.05mm      [4+] 0mm
 mlMaxStopFrame = 0.05mm      [4+] 0mm
+mlMinCreamFrame = 0mm
+mlMaxCreamFrame = 0mm
 ```
 
 The notes to the right are not part of the file. `Board.runDrc(file)` **replaces all** of a board's rules, so never load only
 these lines: export the board's own rules, change these values, load the result, then export again and compare.
 
-## 3. Checks Fusion's DRC does not make
+## 3. Checks the rules above do not make
 
-Nothing in the rule file covers these. Check them on the footprint, the board or the exported Gerbers.
+Check these on the footprint, the board or the exported Gerbers. Fusion's newer rule categories can test some of them, such as silkscreen to mask
+opening and acute angles; that has not been tried here.
 
 | Check | Limit | Basis |
 |---|---|---|
-| Mask bridge: pad to pad gap, 1 oz | 0.10; 0.13 for black and white. Below it JLC removes the bridge | JLC |
+| Mask bridge: pad to pad gap, 1 oz | **2-layer: 0.20.** Multilayer: 0.10, or 0.13 for black and white. Below it JLC may remove the bridge | JLC. See note 5 |
 | Mask opening to neighbouring track | 0.09 | JLC |
 | Smallest SMD pad | 0.25 x 0.25 | JLC |
-| BGA pad | 0.20; 0.20 to 0.25 needs ENIG | JLC |
+| BGA pad | 0.25 by the BGA guide. The capabilities page allows 0.20 with ENIG | JLC |
+| BGA: track, or via copper, to pad | 0.10 | JLC |
+| BGA: via hole to pad | 0.35 on 2 layers, 0 on 4 | JLC |
 | Through-hole (pad) hole edge to track | 0.28, recommended 0.35 | JLC |
 | Non-plated hole edge to track | 0.20 | JLC |
 | Inner layers: via hole / pad hole to copper | 0.20 / 0.30 | JLC |
 | Non-plated hole, smallest | 0.50 | JLC |
-| Plated slot width | 0.50 (2-layer), 0.35 (multilayer); length at least twice the width | JLC |
+| Plated slot width | 0.50; length at least twice the width. The capabilities table also lists 0.35 for multilayer: ask first | JLC |
 | Non-plated slot width | 1.0 | JLC |
 | Silkscreen line width | 0.15 | JLC |
-| Silkscreen text height | 1.0, width to height 1:6 | JLC |
+| Silkscreen text height; gap between letters | 1.0, width to height 1:6 preferred; 0.15 | JLC |
 | Silkscreen to pad | 0.15 | JLC |
 | Hatched pour width and gap; same-net track gap | 0.25 | JLC |
 | Silkscreen to mask opening | 0.15 | Practice |
@@ -124,7 +135,14 @@ Nothing in the rule file covers these. Check them on the footprint, the board or
 | Acid traps | No track or pad angles under 90° | Practice |
 | Copper balance | Similar copper area on opposite layers, to limit warping | Practice |
 
-Tolerances: track width ±20 %, plated hole +0.13 / -0.08, hole position ±0.075, routed edge ±0.2, V-cut ±0.4.
+5. JLC's pages differ. The ordering instructions (updated 2026-11-10) ask for 0.20 on 1 and 2 layers and 0.10 on multilayer; the capabilities page
+   gives 0.10 with no layer count. Use 0.20 on 2 layers, and say in the order that the bridges are needed. What is left in the Gerber is the gap minus twice the
+   expansion.
+
+Tolerances: track width ±20 %, plated component hole +0.13 / -0.08 (vias have no stated tolerance), hole position ±0.075, routed edge ±0.2, V-cut ±0.4, thickness ±10 % from 1.0 up and ±0.1 below.
+
+Other order facts: inner copper is 0.5 oz unless you choose 1 oz. Thicknesses are 0.4, 0.6, 0.8, 1.0, 1.2, 1.6 and 2.0. No rectangular slots or holes with
+sharp corners.
 
 ### Vias in pads
 
@@ -155,8 +173,12 @@ Tolerances: track width ±20 %, plated hole +0.13 / -0.08, hole position ±0.075
 | BGA pitch | 0.50 | 0.30 |
 | Edge rails and fiducials | Not needed | Needed |
 | Castellated holes, gold fingers, edge plating | No | Yes |
+| V-cut panels, special stack-ups | No | Yes |
 | Reflow | 255 ±5 °C | 240 ±5 °C |
 | Paste inspection (SPI) | No | Yes |
+
+**Footprints and part spacing** must meet IPC-7351B medium or low density (levels B or A). JLC does not support high density (level C).
+QFN, BGA and LGA parts get a paid X-ray check automatically.
 
 Economic also limits colour, thickness and finish combinations; see the table on JLC's page.
 
@@ -178,19 +200,23 @@ Economic also limits colour, thickness and finish combinations; see the table on
 Courtyards do not enforce this: a 0.25 courtyard on each part still lets a QFN sit too close to a resistor. Check QFN, QFP and BGA
 neighbours by hand.
 
-- **Parts to board edge:** 0.5 at least, 1.0 to 3.0 better (JLC). Practice: 2.5 from a plain edge, 3 for connectors, 5 from a V-cut or tab
-  edge.
+- **Part body to board edge: 2.5 or more**, from JLC's assembly terms (updated 2026-12-08). Its board outline article says 0.5, or 1.0 to 3.0 preferred; the
+  terms win. Practice: 3 for connectors, 5 from a V-cut or tab edge.
 - **Ceramic capacitors (MLCC):** 6 from mouse bites, because breaking the panel can crack them (Practice). Place parts near an edge parallel to it.
 - **Edge rails:** 5 wide or more. JLC ships the boards with rails on unless you order removal.
-- **Fiducials:** three or four, not symmetrical (Practice), 1.0 copper, 2.0 mask opening. JLC gives 3.85 from the panel edge to the centre, and 3.35 clear of the
-  board edge.
-- **Panels:** 2 between routed boards; tooling holes 2.
+- **Fiducials:** three or four, not symmetrical (Practice), 1.0 copper, 2.0 mask opening. The centre at least 3.85 from the panel
+  edge, which leaves 3.35 to the copper.
+- **Panels:** 2 between routed boards; tooling holes 2. Mouse bites: sets of 5 to 8 holes of 0.60, edges 0.35 to 0.40 apart. V-cut: panel 70 x 70 to
+  475 x 475, not on 0.4 boards, joining edge 3 wide (5 at 0.8 thick or less).
 - **Stencil:** aperture over 0.08. Standard foils 0.10, 0.12, 0.15, 0.18, 0.20. JLC picks the thickness unless told otherwise, and does not
   state which one it uses for assembly. Paste under a QFN exposed pad: several openings 0.20 to 0.30 apart, 50 to 75 % of the pad. Aperture area ratio at
   least 0.66 (usual IPC-7525 guide, not a JLC figure).
 
 ### Order files
 
+- **BOM and CPL:** the same designators in both, capitals included. No duplicates, at most 200 designators in a BOM row, and no two parts closer than 0.2
+  in the CPL.
+- **Polarity:** mark it on the silkscreen. JLC reads it from there.
 - **Rotation:** some library footprints sit at a different zero angle from JLC's. hendley keeps the corrections in
   `data/cpl-rotations.json` and applies them in `hendley pcba`. Corrections found so far:
 
@@ -240,7 +266,7 @@ appendix G, and `ontology/ontology.json`) and hendley (`docs/api-reference.md`, 
 | Item | ThomsonLint | JLCPCB | Result |
 |---|---|---|---|
 | Silkscreen text height; silkscreen to pad | 1.0; 0.15 | 1.0; 0.15 | Agree |
-| Mask bridge | 0.10 green, 0.13 other colours | 0.10, 0.13 only for black and white | Agree, ThomsonLint stricter |
+| Mask bridge | 0.10 green, 0.13 other colours | 0.20 on 2 layers; multilayer 0.10, 0.13 for black and white | **ThomsonLint too small on 2 layers** |
 | Panel rails | 5 to 10 | 5 or more | Agree |
 | Smallest mechanical via hole | 0.15 | 0.15 | Agree |
 | Track / space, 1 oz | 0.15 standard | 0.10 / 0.09 | ThomsonLint stricter, good where there is room |
@@ -252,7 +278,7 @@ appendix G, and `ontology/ontology.json`) and hendley (`docs/api-reference.md`, 
 | Silkscreen line | **0.10** (strokes 0.15) | 0.15 | **ThomsonLint too thin** |
 | Mask expansion per side | 2 to 4 mil larger than the pad, unclear if per side | 0.05 or 1:1 | Use JLC |
 | Fiducials | **2** (`DFT_FID_001`) or 3; 3 from the edge | 3 or 4; 3.35 from the edge | **Use JLC** |
-| Vias costing extra | Under 0.25 or 0.30, depending on the rule | Under 0.20, or 0.20 / 0.25 with a via under 0.45 | Use JLC |
+| Vias costing extra | Under 0.25 or 0.30, depending on the rule | See section 2, note 2 | Use JLC |
 | Thermal vias, unfilled | Normally acceptable | Tent the bottom, or fill and cap | **Use JLC** |
 | Thermal via spacing | 0.8 to 1.2 | 1.0 to 1.2 | Use JLC |
 
@@ -268,4 +294,14 @@ Opened 2026-12-16:
 - [Edge rails and fiducials](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order), updated September 2026
 - [Stencil capabilities](https://jlcpcb.com/capabilities/pcb-stencil-manufacturing)
 - [Board outline guide](https://jlcpcb.com/blog/pcb-board-outline), updated 2026-11-25: parts to board edge
-- [QFN package guide](https://jlcpcb.com/blog/the-ultimate-guide-to-qfn-package): exposed pad paste (read outside Chrome)
+- [Assembly terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service), updated 2026-12-08: edge distance, density
+- [Ordering instructions](https://jlcpcb.com/help/article/instructions-for-ordering), updated 2026-11-10: mask bridge, slots, silkscreen
+- [BGA guidelines](https://jlcpcb.com/help/article/bga-design-guidelines---pcb-layout-recommendations-for-bga-packages), updated September 2026
+- [Quote page](https://cart.jlcpcb.com/quote): via cost
+- [Assembly FAQ, part 2](https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2): Economic edge distance, polarity
+- [BOM and CPL files](https://jlcpcb.com/help/article/advice-for-bom-and-cpl-files-preparation)
+- [V-cut](https://jlcpcb.com/blog/v-cut-panelization-standards) and [mouse bite](https://jlcpcb.com/blog/mouse-bite-panelization-guide) panels; [board thickness](https://jlcpcb.com/resources/pcb-thickness)
+- [Fusion copper clearance](https://help.autodesk.com/cloudhelp/ENU/Fusion-ECAD/files/ECD-GENERAL-RULES-COPPER-CLEARANCE.htm): which rules work within one net
+- [QFN package guide](https://jlcpcb.com/blog/the-ultimate-guide-to-qfn-package): exposed pad paste
+
+The entries from the assembly terms on, down to this one, were read outside Chrome.
