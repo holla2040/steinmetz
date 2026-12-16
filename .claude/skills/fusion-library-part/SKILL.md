@@ -151,7 +151,10 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
 4. Record the library's package, symbol and device-set names. **If one of the names you
    plan to use exists, stop.** Never overwrite or "fix" an existing item, and don't look in `part-logs/`
    for where it came from. Report the name and let the user decide.
-5. **Start the run log** (next section) before creating anything in the target library. If item 3 creates
+5. **Read the board maker limits** named in the local settings, before anything is created. Pick the profile: 2-layer,
+   1 oz, routed edges, unless the user says otherwise. If the document is older than it says it may be, say so. Note the profile and the
+   limits that apply to this package in the part's JSON. None set: give the warning now.
+6. **Start the run log** (next section) before creating anything in the target library. If item 3 creates
    the library itself, start the log before that and log the library too.
 
 ### Run log
@@ -305,6 +308,27 @@ Then check, and fix before drawing:
   result stands unless the datasheet says its pattern is required;
 - the exposed pad is the nominal D2 x E2. It counts as a pad: a QFN-32 has 33.
 
+**Check against the board maker's limits, before drawing.** DRC can't catch most of these, and a pad fixed later means redoing the
+footprint, 3D model and board checks. Without a limits document, skip this and keep the warning. Check:
+
+- pad width and length against the smallest pad;
+- every gap (neighbours, corners, exposed pad) against the pad clearance and the mask bridge;
+- silkscreen line width, text height, and distance to pads and mask openings;
+- for through-hole parts, hole size and ring, hole to hole, and slot width;
+- pin pitch, and body size if listed, against the assembly service.
+
+When the IPC result and a limit disagree:
+
+| Case | Do |
+|---|---|
+| Silkscreen | Use the board maker's minimum or larger. If it then comes too close to a pad, shorten or move it |
+| Pad smaller than the minimum, and there is room | Enlarge to the minimum. Then recalculate the gaps, toe, heel and side allowances, and record the change from IPC |
+| Pad smaller than the minimum, and no room | Keep the IPC size and mark it HOLD |
+| Anything else outside a limit | HOLD, with the value and the limit |
+
+There is room only if every gap still meets both the 0.20 mm rule above and the board maker's limits. Never make a pad smaller
+than its IPC size to meet a limit. Record each value, its limit and the result in the JSON and the report.
+
 **Draw it as seen from the top**, origin at the body centre, pad 1 at the top left,
 numbers counter-clockwise (check against the top-view figure). Mirror a bottom view first.
 
@@ -351,11 +375,11 @@ if bad:
 The `SMD`, `LAYER`, `WIRE`, `CIRCLE` and `TEXT` forms with `mm` suffixes were measured on
 2707.0.73. `-0` is the roundness.
 
-Besides the pads, draw:
+Besides the pads, draw (sizes after the board maker check above):
 
 | Layer | Content |
 |---|---|
-| 21 tPlace | Silkscreen corners and a pin 1 mark, at least 0.15 mm clear of copper. Check mask clearance and distinct marker separation against fab limits |
+| 21 tPlace | Silkscreen corners and a pin 1 mark, lines at least the board maker's minimum width (0.15 mm if none is set), at least 0.15 mm clear of copper. Check mask clearance and distinct marker separation against fab limits |
 | 51 tDocu | Body outline at nominal size, pin 1 mark |
 | 25 / 27 | `>NAME` / `>VALUE` |
 | 39 | Closed courtyard rectangle. Steinmetz's placer and Fusion's DRC use this layer (ComponentExcludeTop), so do not leave it out |
@@ -584,8 +608,7 @@ Use the verified schematic snapshot as DOC and a separate verified snapshot for 
 **Board maker limits.** When the local settings name a limits document, read it and use it for this board. If they don't, skip this
 part: the board keeps Fusion's default rules, and the manufacturing status is HOLD.
 
-1. Pick its profile: 2-layer, 1 oz, routed edges, unless the user says otherwise. Name the profile in the report. If the
-   document is older than it says it may be, say so.
+1. Use the profile picked in step 1, and name it in the report.
 2. Net class (item 5): width, drill and clearance at or above its limits.
 3. Run `drc.check` once on the placed, unrouted board under the default rules and keep the result as the baseline.
    Ignore the airwires.
@@ -728,6 +751,7 @@ Keep it short:
 - library, and the names of the package, symbol and device; what was saved and where;
 - pins and pads checked, with any renamed pins;
 - pad dimensions, the F and P used, and differences from the datasheet's land pattern;
+- the footprint against the board maker's limits, with every change from the IPC size and every HOLD;
 - ERC and DRC counts, and which rules the DRC used: the limits document and profile, or Fusion's defaults
   with the warning about missing board maker limits;
 - every remaining ERC and DRC warning, with its cause and why it is acceptable, and any other design rule changed on the
