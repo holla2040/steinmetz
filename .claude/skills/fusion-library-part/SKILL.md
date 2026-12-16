@@ -18,14 +18,37 @@ Without a value:
 | Test project | Use the hub project `tmp`. If there is none, ask which project to use |
 | 3D model folder (project and folders) | Ask before step 6 |
 | Test point (library, device set, device) | Ask which through-hole test point to use, before step 7 |
+| Board maker limits (path to a limits document) | Warn the user, then carry on with Fusion's default rules. See below |
 
 When the user answers, offer to save the value in `~/.claude/fusion-library-part.local.md`. Never put a user's values in this file.
 Run logs, datasheets and the dialog log are local too: they are git-ignored and never committed.
 
+**No board maker limits set.** If the setting is missing, or its file doesn't exist, don't stop and don't ask. Give this warning at
+the start of the run, and again in the report:
+
+> Warning: no board maker limits are set, so this run uses Fusion's default design rules. Passing them does not mean your board
+> maker can build the board. To check against real limits, have your agent create a limits file from your board
+> manufacturer's published specifications, and put its path in `~/.claude/fusion-library-part.local.md` as `Board maker limits`.
+
+Never pick a limits file yourself: one in `docs/`, such as `docs/jlcpcb-limits.md`, is only for that manufacturer. Never look
+limits up during a part run.
+
+**Creating a limits file.** A separate job, only when the user asks for it. Ask which manufacturer, if they didn't say. Use
+`docs/jlcpcb-limits.md` as the example of the layout, never as a source of values:
+
+1. Take every value from the manufacturer's own current specification pages. Record each page's address and the date read.
+2. Cover, by layer count and copper weight: the Fusion DRC parameters with the value to set for each, the limits DRC doesn't check
+   (mask bridge, smallest pad, silkscreen, slots), assembly limits if they assemble too, and what an ERC needs.
+3. Mark each value as the manufacturer's, worked out from theirs, or a choice. Where they give none, say so; don't fill it in from
+   another manufacturer.
+4. Save it as `docs/<manufacturer>-limits.md` and put its path in the user's local settings.
+
 **Acceptance:** Report electrical, mechanical and manufacturing status separately.
 Require independent pin and geometry checks, a test of the final library revision,
-zero ERC errors, zero default-rule DRC errors and zero airwires for an unconditional
-test pass. A relaxed-rule experiment is conditional. Mark unverified items HOLD.
+zero ERC errors, zero DRC errors and zero airwires for an unconditional test pass. Run the DRC under the
+board maker's limits (step 7, item 9), or under Fusion's default rules, with the warning above, if none are set. Every ERC and DRC warning
+must be looked at and explained (step 8); one that isn't is HOLD. Going looser than those limits is a
+conditional experiment. Mark unverified items HOLD.
 A test pass alone does not establish production readiness.
 
 **Start from scratch every time. The only thing reused from an earlier run is the datasheet** (the
@@ -547,14 +570,34 @@ Use the verified schematic snapshot as DOC and a separate verified snapshot for 
    `sheet.unconnectMarks.addByPins([...])`. Route at least one signal from each side of
    the package so that pads on every side get copper.
 8. `schematic.erc(b, expect_doc=DOC)`: its `command` entry must have status 0. Target: no errors (type 2).
-   Report each warning (type 1) with the reason it is acceptable.
+   Read every warning (type 1) as described in step 8. The limits document's ERC section, if it has one,
+   lists what else must be true: check each point.
 9. On the board, wait for the elements to exist, set the outline and positions with
-   `_board_setup` (it saves into the test project), then route. Use the guarded Python equivalents of the following CLI examples. `steinmetz route --doc NAME`
+   `_board_setup` (it saves into the test project). **Load the board maker's limits
+   next (below), before routing**, because routing checks each path with DRC. Then route. Use the guarded Python equivalents of the following CLI examples. `steinmetz route --doc NAME`
    handles short same-layer airwires. For the rest, plan the geometry and pass it as
    `steinmetz route --paths FILE --doc NAME` (format: `plan_paths` in `src/route.py`); it
    checks each path with DRC and rolls back failures. Nothing avoids obstacles for you.
 10. Compare the placed pads with the JSON too (`boardapi.read_pad_geometry`). This is the
    check that the saved part, not just the editor's copy, is right.
+
+**Board maker limits.** When the local settings name a limits document, read it and use it for this board. If they don't, skip this
+part: the board keeps Fusion's default rules, and the manufacturing status is HOLD.
+
+1. Pick its profile: 2-layer, 1 oz, routed edges, unless the user says otherwise. Name the profile in the report. If the
+   document is older than it says it may be, say so.
+2. Net class (item 5): width, drill and clearance at or above its limits.
+3. Run `drc.check` once on the placed, unrouted board under the default rules and keep the result as the baseline.
+   Ignore the airwires.
+4. No API sets one rule, and `runDrc(file)` replaces them all. So start from the board's own rules: export it with
+   `createEagleBrdExportOptions`, write its `<designrules>` params to a `.dru` file in the scratch directory as
+   `name = value`, change only the parameters the document gives, and load that with `runDrc(file)`. Export again: the
+   changed values must be there and nothing else different. (This route is measured for `mdSmdVia` only, 2707.1.23.)
+5. From here on plain `runDrc()` and `drc.check` should use these rules. The export in 4 shows what is loaded, so repeat it before the
+   final DRC. Save the board after the final DRC and before the CAM export: the mask openings come from these rules too.
+6. Only on a test board this run created. Never load a rules file on a user's board.
+
+If loading fails or the second export differs, don't count the DRC as a check against the board maker's limits. Report it as HOLD.
 
 **Manufacturing evidence.** On the final saved, unmodified board export the actual CAM job
 to a unique scratch directory. Identify the job and revision. Inspect copper, mask, silk,
@@ -562,9 +605,10 @@ paste and drill files. Measure same-row, corner and EP mask webs from actual ope
 silk clearances, pin 1 visibility, paste count/area/setback, annular rings, hole-to-paste
 spacing, plane connectivity and tenting on both sides. Check mask registration, minimum
 web, stencil thickness, finished holes, fill/cap and wicking with the fabricator/assembler.
-Flag merged openings or missing limits as HOLD. Never silently change global rules.
+Compare each measurement with the limits document, if there is one, including the checks it lists that DRC does not make.
+Flag merged openings, values outside a limit and missing limits as HOLD. Never silently change global rules.
 
-**Thermal vias.** Leave them off until the footprint has passed DRC under the default rules, and
+**Thermal vias.** Leave them off until the footprint has passed DRC under the rules in use (board maker's or default), and
 add them only if the user wants them. Put them in the gaps between the paste openings. Under the
 default rules each one gives an "Overlap" error. The cause is the SMD-to-via clearance
 (`mdSmdVia`, 6 mil), which applies even inside the via's own pad: with only that value set to 0 the
@@ -572,23 +616,45 @@ errors went away, and reloading the same rules unchanged kept them (measured, 27
 
 - Set it to 0 **only on a test board this run created**, never on a user's board. For a real board,
   tell the user to check with the board maker first.
-- No API sets one rule, and `runDrc(file)` replaces them all. So start from the board's own rules:
-  export it with `createEagleBrdExportOptions`, write its `<designrules>` params to a `.dru` file as
-  `name = value`, change `mdSmdVia` to `0mil`, and load that with `runDrc(file)`. Export again and
-  check that nothing else changed.
+- Change `mdSmdVia` to `0mil` by the route under Board maker limits above, starting from the rules in use, and
+  check the same way that nothing else changed. Follow the limits document on which via finish this needs.
 - Record baseline, with-via default, unchanged reload and modified-rule results separately.
   Label the exception board-wide. Check all other vias independently. Preserve the default
   baseline in a separate test revision. A zero after relaxation cannot clear a default failure.
 
 ## 8. DRC, and fixing what it finds
 
-Use `drc.check` with the verified board snapshot. Also require
-`0 airwires`. Attribute each error before acting:
+Use `drc.check` with the verified board snapshot, under the rules loaded in step 7, and pass it `read_board(b)` so each
+entry gets its nearest part. Also require `0 airwires`.
+
+**Look at every entry, warnings included, in both ERC and DRC.** A count is not a check.
+
+1. List them all: type, state, code, description, and part, pin and net (ERC) or layer, position and nearest part (DRC).
+   Use `errors`, not only `active`: `active` leaves out approved entries. An approved entry in a design this run made is
+   a fault, because nothing here approves any. The rules file has `maxErrors = 50`, so if a DRC list reaches 50, treat it as cut off:
+   fix those and run it again.
+2. Group only entries with the same code, description and cause. Look up any code or wording you don't know; don't guess.
+3. Find the cause of each one. DRC gives no pad name: compare its position with the pads, silkscreen and tracks there,
+   and look at an image of that spot.
+4. Decide, and write it in the run log and the report:
+
+| Cause | Do |
+|---|---|
+| The new part: pin direction, pin or pad name, missing mapping, supply pin, pad, mask or silkscreen | Fix the library item, even if it is only a warning |
+| The test design: route, placement, net name, missing mark | Fix the test design |
+| The test method, such as a test point with no value | Accept it, with the reason |
+| Not known | HOLD |
+
+5. Any warning that names the new part, or lies inside its courtyard, counts as the part's until shown otherwise.
+6. With a limits document, compare the DRC with the default-rule baseline. An entry in only one of them shows which limit it comes from; say which.
+   An error that only the default rules give does not fail the part.
+
+Attribute each error before acting:
 
 - **Footprint's fault** (pad to pad, silkscreen, courtyard): activate the library's tab,
   fix the item, save, and repeat step 7 in a new numbered design.
 - **Test board's fault** (a bad route, placement, via size): fix the board.
-- Never approve an error, loosen a rule or delete a pad to reach zero. The one exception is the
+- Never approve an error or a warning, go looser than the rules in use or delete a pad to reach zero. The one exception is the
   SMD-to-via clearance for thermal vias on a test board (step 7).
 
 Change **only what you created in this run**. Fix the footprint in place where you can, because the 3D
@@ -662,7 +728,10 @@ Keep it short:
 - library, and the names of the package, symbol and device; what was saved and where;
 - pins and pads checked, with any renamed pins;
 - pad dimensions, the F and P used, and differences from the datasheet's land pattern;
-- ERC and DRC counts, with every remaining warning, and any design rule changed on the test board;
+- ERC and DRC counts, and which rules the DRC used: the limits document and profile, or Fusion's defaults
+  with the warning about missing board maker limits;
+- every remaining ERC and DRC warning, with its cause and why it is acceptable, and any other design rule changed on the
+  test board;
 - the exposed pad's net and its source, or that it is unconnected and waiting for the manufacturer
   or the end user;
 - the 3D package: the measured sizes against the datasheet. If it wasn't made, put the manual
