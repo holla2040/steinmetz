@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 861.
+- **Old library:** version 762 or earlier. **Read up to:** version 870.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -100,7 +100,7 @@ ICs are being redrawn one package at a time with pin 1 at the upper left, counti
 | `ADC-MAX11060` | none | `-TSSOP-38` |
 | `OPTO-LTV817` | none | `-SMD-4` |
 | `COMM-FT4232H` | `L` | `-LQFP-64-10X10` |
-| `ADC-ADS130F08` | none | `-TQFP-64-10X10` |
+| `ADC-ADS130F08`, now `ADC-ADS130E08` (870) | none | `-TQFP-64-10X10` |
 | `CPU-PIC32MX795F512L` | `PT` | `-TQFP-100-12X12` |
 
 **Moved in version 819**, one device per footprint:
@@ -189,8 +189,8 @@ SOT footprints have pin 1 at the **lower left** at 0°, counting right, with a d
 
 **`SC-70-3` numbers its pads differently:** old 1 (top) is new 3, old 2 is new 1, old 3 is new 2. `FET-PCH` was re-matched, so gate, source and drain stay on the same leads.
 
-**`SC-70-6` and `SOT-553` have new pads (858).** `SC-70-6`: 0.35 x 1.00 mm, rows 1.90 mm apart (were 0.50 x 1.00, 1.80). `SOT-553`: 0.30 x 0.67 mm, rows 1.48 mm apart (were 0.35 x 0.55, 1.35).
-Pad centres moved by 0.05 and 0.065 mm.
+**`SC-70-6` (862) and `SOT-553` (858) have new pads.** `SC-70-6`: 0.40 x 1.05 mm, rows 1.85 mm apart (were 0.50 x 1.00, 1.80). `SOT-553`: 0.30 x 0.67 mm, rows 1.48 mm apart (were 0.35 x 0.55, 1.35).
+Pad centres moved by 0.025 and 0.065 mm.
 
 ## Name changes
 
@@ -234,6 +234,23 @@ Pad centres moved by 0.05 and 0.065 mm.
 - **`IC-TSSOP-20-EP`, `IC-VSSOP-8` and `IC-DFN-10-3X3` got longer signal pads (820).** Every old pad centre is inside the new pad, so a track that ended on one stays connected.
   The pads reach further out, so check the clearances beside them after an update.
 - **`C-1210` lost its dot (778).** If a polarized part sits there, it now has no mark.
+- **Pins are short (864, 865).** On 85 symbols the wire's connection point is 2.54 mm closer to the body, so check the wires of an updated schematic. What an update does with them hasn't been tried.
+- **Pin names (862 to 870).** Same pads, new names:
+
+| Device | Old pin name → new (pad) |
+|---|---|
+| `VREG-XL6019-BOOST` | `!ON!/OFF` → `EN` (2) |
+| `VREG-ENABLE` | `FB` → `FB/NR/NC` (4) |
+| `IO-SC16IS752` | `SPI#` → `I2C_SPI#` (9), `CS#` → `CS#_A0` (10), `SI` → `SI_A1` (11), `SCLK` → `SCLK_SCL` (13), `VSS14` → `SDA` (14) |
+| `CPU-PIC32MX795F512L` | `VREG` → `VDD6` (86) |
+| `ADC-MCP3304` | `DGDN` → `DGND` (9) |
+| `DAC-MCP4725` | `AO` → `A0` (6) |
+| `ADC-MAX11060` | `CASOUT` → `CASCOUT` (14) |
+| `CODEC-PCM2900` | `VCCP1L` → `VCCP1I` (17) |
+| `IC-AMP-LM486X` | `V01` → `VO1` (5) |
+
+- **`OPAMP`: pins 1, 5 and 8 are `P1`, `P5` and `P8` (867).** In the DIL version the old names were `ON1` (1), `ON5` (5) and `NC8` (8). In the SOIC-8 version `ON5` was on pad 8 and `NC8` on pad 5,
+  so anything wired to those two needs checking by pad number.
 
 ## What Fusion's library update does
 

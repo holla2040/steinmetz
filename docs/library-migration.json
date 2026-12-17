@@ -1023,8 +1023,8 @@
   },
   {
    "old": "ADC-ADS130F08",
-   "new": "ADC-ADS130F08",
-   "libraryVersion": 818,
+   "new": "ADC-ADS130E08",
+   "libraryVersion": 870,
    "status": "done",
    "versions": {
     "": "-TQFP-64-10X10"
@@ -1476,6 +1476,107 @@
    ],
    "libraryVersion": 858,
    "what": "Pads 0.30 x 0.67 mm (were 0.35 x 0.55). Pad centres moved 0.065 mm outward."
+  },
+  {
+   "footprints": [
+    "SC-70-6"
+   ],
+   "libraryVersion": 862,
+   "what": "Pads 0.40 x 1.05 mm, rows 1.85 mm apart (0.35 x 1.00 and 1.90 in 858, 0.50 x 1.00 and 1.80 before). Pad centres 0.025 mm from the original ones."
+  },
+  {
+   "footprints": [
+    "SOT-89",
+    "SOT-223"
+   ],
+   "libraryVersion": 862,
+   "what": "Silkscreen taken off the pads. Pads unchanged."
+  },
+  {
+   "footprints": [
+    "FUSE-1206"
+   ],
+   "libraryVersion": 862,
+   "what": "Value text 0.6096 mm (was 0.762)"
+  }
+ ],
+ "pinNames": [
+  {
+   "device": "VREG-XL6019-BOOST",
+   "libraryVersion": 862,
+   "pins": {
+    "!ON!/OFF": "EN"
+   }
+  },
+  {
+   "device": "VREG-ENABLE",
+   "libraryVersion": 862,
+   "pins": {
+    "FB": "FB/NR/NC"
+   }
+  },
+  {
+   "device": "IO-SC16IS752",
+   "libraryVersion": 863,
+   "pins": {
+    "SPI#": "I2C_SPI#",
+    "CS#": "CS#_A0",
+    "SI": "SI_A1",
+    "SCLK": "SCLK_SCL",
+    "VSS14": "SDA"
+   }
+  },
+  {
+   "device": "OPAMP",
+   "libraryVersion": 867,
+   "pins": {
+    "ON1": "P1",
+    "ON5": "P5",
+    "NC8": "P8"
+   },
+   "note": "In the old SOIC-8 version ON5 was on pad 8 and NC8 on pad 5: check those two by pad number."
+  },
+  {
+   "device": "CPU-PIC32MX795F512L",
+   "libraryVersion": 870,
+   "pins": {
+    "VREG": "VDD6"
+   }
+  },
+  {
+   "device": "ADC-MCP3304",
+   "libraryVersion": 870,
+   "pins": {
+    "DGDN": "DGND"
+   }
+  },
+  {
+   "device": "DAC-MCP4725",
+   "libraryVersion": 870,
+   "pins": {
+    "AO": "A0"
+   }
+  },
+  {
+   "device": "ADC-MAX11060",
+   "libraryVersion": 870,
+   "pins": {
+    "CASOUT": "CASCOUT"
+   }
+  },
+  {
+   "device": "CODEC-PCM2900",
+   "libraryVersion": 870,
+   "pins": {
+    "VCCP1L": "VCCP1I"
+   }
+  },
+  {
+   "device": "IC-AMP-LM486X",
+   "libraryVersion": 870,
+   "pins": {
+    "V01": "VO1"
+   }
   }
  ]
 }

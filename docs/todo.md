@@ -4,41 +4,9 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 
 ## Symbols
 
-- [ ] **Short pins on every part we change.** Open the symbol and set the pin length to *short*, for the parts below and for every part changed from now on.
-  Changing the length moves the point where a wire connects, so a schematic that uses the part needs its wires checked after a library update.
-  - **SOIC-8:** `SO08`, `AMP-OPAMP-DUAL`, `OPAMP`, `AMP-LT1167`, `IC-AMP-LM486X`, `ADC-INA219`, `DCDC-ADM660`, `IC-DRIVER-RS485`, `MEMORY-EEPROM`, `MEMORY-SERIALFLASH`,
-    `POWER-MIC2026`, `RTC-DS1337S`, `RTC-MCP7940N`, `SENSOR-CURRENT-ACS712`, `SENSOR-CURRENT-CSA-1V`, `SENSOR-TC-MAX31855`, `SENSOR-TEMP-LM75`, `VREG-MIC4681`
-  - **SOIC-16:** `SO16`, `ADC-MCP3304`, `IC-DRIVER-MAX3232`, `IO-HC4051`, `IO-TPL7407L`
-  - **SSOP-28:** `CODEC-PCM2900`, `IC-DRIVER-FT232R`, `IO-MCP23017`
-  - **TSSOP-28:** `IO-PCA9685`, `IO-SC16IS752`
-  - **MSOP-8:** `AMP-INA225`, `RTC-DS1339A`, `SENSOR-TEMP-TMP75`
-  - **MSOP-10:** `ADC-ADS1015`
-  - **SOIC-14:** `SO14`, `COMM-MAX13433E`
-  - **TSSOP-8:** `MEMORY-SERIALFLASH`, listed under SOIC-8 (same symbol)
-  - **SOIC-20W:** `74*245`
-  - **SOIC-24W:** `MOTOR-A3982`
-  - **SOIC-28W:** `IO-MCP23017`, listed under SSOP-28 (same symbol)
-  - **TSSOP-38:** `ADC-MAX11060`
-  - **SMD-4:** `OPTO-LTV817`
-  - **LQFP-64:** `COMM-FT4232H`
-  - **TQFP-64:** `ADC-ADS130F08`
-  - **TQFP-100:** `CPU-PIC32MX795F512L`
-  - **SOIC-8-EP:** `VREG-LM22674`
-  - **TSSOP-16-EP:** `VREG-LM46002`
-  - **TSSOP-20-EP:** `BATTCHARGER-LTC3106`
-  - **SSOP-24-EP:** `POWER-VNQ5050AK-E`
-  - **DFN-10-3X3:** `BATTCHARGER-LTC4079`
-  - **VSSOP-8:** `IO-PCA9306`
-  - **SOT-23-3:** `FET-NCH`, `FET-PCH`, `FET-NCH-DEPLETION`, `VREG-SOT23-3`, `ZENER-3TERM-PIN1-2`, `ZENER-3TERM-PIN1-3`, `TRANSISTOR_NPN`, `TRANSISTOR_PNP`, `VREF`, `ESD-GSOTXXC`,
-    `PROTECTION-DUAL-AZ23CXXX`, `SENSOR-TEMP-MCP970X`, `SENSOR-HALLEFFECT-DRV5053`
-  - **SOT-23-5:** `VREG-ENABLE`, `DCDC-TPS61040`, `VREG-MCP73831`
-  - **SOT-23-6:** `VREG-MT3608`
-  - **SOT-223:** `VREG`, `TRANSISTOR_NPN`
-  - **SOT-89:** `TRANSISTOR_NPN`
-  - **Small SOTs:** `DAC-MCP4725`, `VREG-SOT6`, `IC-EEPROM-AT24MAC402-STUM-T`, `VREG-ADR36X`, `VREG-LM2734Y`, `GATE-AND-SINGLE`, `PROTECTION-USBUF`, `ESD-TPD2E001`
-  - **DPAK:** `FET-NCH`, `FET-PCH`, `FET-NCH-DEPLETION`, `FET-FDD4141`, `VREG`
-  - **D2PAK:** `VREG`, `VREG-LM2596`, `VREG-XL6019-BOOST`
-  - **Diodes and LEDs:** every device in the tables of [library-migration.md](library-migration.md)
+- [x] **Short pins on every part:** done in versions 864 (the parts changed in this cleanup) and 865 (the rest). It's now a rule for every part changed or added.
+  - Left long, because the pin line is part of the drawing: `SENSOR-CURRENT-AMETES-CS`, `CONN-ACPLUG`, `CONN-DB09M-DUAL`, `CONN-DB09FM-DUAL`.
+  - 26 symbols that no part uses also still have long pins.
 
 ## Packages
 
@@ -48,7 +16,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **`D2PAK-TO263-3`:** two lead drawings moved from the bottom silkscreen to the top. Done in version 846.
 - [x] **DPAK at JLC:** hendley now shifts the three tested parts 1.0 mm toward the leads, and the preview shows them centred.
 - [x] **The small ones** (done, version 857): `TSOT-23-6`, `SC-70-3`, `SC-70-5`, `SC-70-6`, `SOT-553`; `SOT23-6` merged into `SOT-23-6`, `SOT95P280X100-5N` into `SOT-23-5`. Same layout, 3D models, previewed at JLC.
-- [x] **`SC-70-6` and `SOT-553` pads:** now the makers' land patterns, 0.35 x 1.00 mm (ST) and 0.30 x 0.67 mm (TI). Done in version 858.
+- [x] **`SC-70-6` and `SOT-553` pads:** now the makers' land patterns, 0.40 x 1.05 mm (ST) and 0.30 x 0.67 mm (TI). Done in version 858; `SC-70-6` corrected to ST's current drawing in version 862.
 - [x] **`SOT-23-5` merge, AT24MAC402:** fits, checked against Atmel's own datasheet (8807E).
 - [ ] **`SOT-23-5` merge, ADR36x:** check the package and pins against Analog Devices' own datasheet. Their site timed out.
 - [ ] **`SOT-23-6` pads:** the rows are 2.34 mm apart; the MT3608 datasheet suggests 2.60 mm. Kept as they were.
@@ -67,7 +35,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 
 ## Check
 
-- [ ] **`COMM-MAX13433E`:** check the pins against Maxim's own datasheet.
+- [x] **`COMM-MAX13433E`:** all pins match Analog Devices' (Maxim's) datasheet. Checked by Codex on 2026-12-17.
 - [x] **`VREG-XL6019-BOOST`:** part number and maker were the LM2596's. Now XL6019E1, XLSEMI, in version 846.
 - [x] **`VREG-XL6019-BOOST`:** its Newark and Farnell numbers were the LM2596's. Now empty, in version 861.
 - [x] **Tab pads with no pin:** `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` (pad 4, now C), `VREG-LM2596` (pad 6, now GND). Done in version 846.
@@ -75,10 +43,18 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **`VREG` pinouts:** `SOT-223` is wired ground, output, input (1117 types); all the others input, ground, output (78xx types). The device's description says so since version 860.
 - [x] **`SOT-89` tab pad:** 3.3 mm long, was 2.0, to cover the metal under the part. Done in version 846.
 - [x] **`SOT-89` solder paste:** two openings on the tab pad, 64 % of the metal, after NXP's drawing. Done in version 861.
-- [ ] **`OPAMP`, pins `ON5` and `NC8`:** pads 5 and 8 are swapped between its SOIC-8 and DIL versions.
-- [ ] **`ADC-ADS130F08`:** check the part number. No datasheet was found under that name; its pins were checked against the ADS130E08.
-- [ ] **`CPU-PIC32MX795F512L`, pin 86:** named `VREG`, but `VDD` in the datasheet.
-- [ ] **`CODEC-PCM2900`, pin 17:** named `VCCP1L`, but `VCCP1I` in TI's datasheet.
-- [ ] **`IO-SC16IS752`, pin 14:** named `VSS14`, but it is `SDA` in I2C mode.
+- [x] **`OPAMP`, pins 1, 5 and 8:** what they do depends on the op amp, so they are now named `P1`, `P5` and `P8`, on those pads in both versions. The description lists 16 op amps. Done in versions 863 to 869.
+- [x] **`ADC-ADS130F08`:** renamed `ADC-ADS130E08`, the part its symbol and pins match. Done in version 870.
+- [x] **`CPU-PIC32MX795F512L`, pin 86:** was named `VREG`, but is `VDD` in the datasheet. Now `VDD6`. Done in version 870.
+- [x] **`CODEC-PCM2900`, pin 17:** was `VCCP1L`, now `VCCP1I`. Done in version 870.
+- [x] **`IO-SC16IS752`:** pins 9, 10, 11, 13 and 14 are now named for both SPI and I2C. With SPI, pin 14 (`SDA`) must be tied to VSS. Done in version 863.
+- [x] **Pin names misspelled:** `ADC-MCP3304` `DGND`, `DAC-MCP4725` `A0`, `ADC-MAX11060` `CASCOUT`, `IC-AMP-LM486X` `VO1`. Headings of `IC-AMP-LM486X` (LM4862) and `IO-PCA9306`. Done in version 870.
+- [x] **`VREG-XL6019-BOOST`:** pin 2 was `!ON!/OFF`, but the chip is on when it's high. Now `EN`, and the description is the XL6019's. Done in version 862.
+- [x] **`VREG-ENABLE`, pin 4:** is now `FB/NR/NC`, because it differs between the regulators it stands for. Done in version 862.
+- [x] **`LED` `-3MM-THRU`:** had the order numbers of a surface-mount RGB LED. Now empty. Done in version 862.
+- [x] **`SENSOR-CURRENT-ACS712`:** had no 3D model. Done in version 862.
+- [x] **Silkscreen on the pads** of `SOT-89` and `SOT-223`, and the value text of `FUSE-1206`. Done in version 862.
+- [ ] **`C-POLARIZED`:** no polarity mark on the board. It shares the plain `C` footprints, so it needs its own.
+- [ ] **Origin not in the middle of the pads:** `D2PAK-TO263-5` (0.44 mm) and `SOT-89` (0.05 mm). The 3D models and JLCPCB positions need checking after a move.
 - [x] **`IO-PCA9306`:** its pads were short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm. Done in version 820.
 - [x] **`BATTCHARGER-LTC4079`:** its signal pads were short, 0.45 mm; the datasheet advises 0.70 mm. Done in version 820.
