@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 846.
+- **Old library:** version 762 or earlier. **Read up to:** version 857.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -174,6 +174,20 @@ SOT footprints have pin 1 at the **lower left** at 0°, counting right, with a d
 - **Tabs connected (846):** pad 4 of `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` is now on C, and pad 6 of `VREG-LM2596` on GND. An updated board gets airwires there if the tab isn't on that net.
 - **`SOT-89` has a longer tab pad (846),** 3.3 mm instead of 2.0, reaching to 0.2 mm from pad 2. Check the tracks under the part.
 - **Replaced footprints are now called `OLD-DO-NOT-USE-<old name>`** in the library (840), the ICs' too. Old boards keep the old names.
+
+**Small SOTs, version 848.** No turn for any of them.
+
+| Old footprint | New footprint | Old version → new version |
+|---|---|---|
+| `SOT23-6` | `SOT-23-6` | `DAC-MCP4725` `SOT` → `-SOT-23-6`; `VREG-SOT6` `-TPS56X200` keeps its name |
+| `SOT95P280X100-5N` | `SOT-23-5` | `IC-EEPROM-AT24MAC402-STUM-T` none, `VREG-ADR36X` `-TSOT5` → `-SOT-23-5` |
+| `TSOT23-6` | `TSOT-23-6` | `VREG-LM2734Y` none → `-TSOT-23-6` |
+| `SC70-5L` | `SC-70-5` | `GATE-AND-SINGLE` `-SOT70-5` → `-SC-70-5` |
+| `SOT-323-6L` | `SC-70-6` | `PROTECTION-USBUF` none → `-SC-70-6` |
+| `DRL_R-PDSO-N5` | `SOT-553` | `ESD-TPD2E001` none → `-SOT-553` |
+| `SOT-323` | `SC-70-3` | `FET-PCH` `-SOT-323` → `-SC-70-3` |
+
+**`SC-70-3` numbers its pads differently:** old 1 (top) is new 3, old 2 is new 1, old 3 is new 2. `FET-PCH` was re-matched, so gate, source and drain stay on the same leads.
 
 ## Name changes
 

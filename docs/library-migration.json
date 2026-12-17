@@ -513,6 +513,63 @@
    "libraryVersion": 839,
    "addAngle": 0,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT23-6",
+   "new": "SOT-23-6",
+   "libraryVersion": 848,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT95P280X100-5N",
+   "new": "SOT-23-5",
+   "libraryVersion": 848,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "TSOT23-6",
+   "new": "TSOT-23-6",
+   "libraryVersion": 848,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SC70-5L",
+   "new": "SC-70-5",
+   "libraryVersion": 848,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT-323-6L",
+   "new": "SC-70-6",
+   "libraryVersion": 848,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DRL_R-PDSO-N5",
+   "new": "SOT-553",
+   "libraryVersion": 848,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT-323",
+   "new": "SC-70-3",
+   "libraryVersion": 848,
+   "addAngle": 0,
+   "status": "done",
+   "note": "Pads numbered differently: old 1 is new 3, old 2 is new 1, old 3 is new 2."
   }
  ],
  "devices": [
@@ -1058,11 +1115,12 @@
   {
    "old": "FET-PCH",
    "new": "FET-PCH",
-   "libraryVersion": 839,
+   "libraryVersion": 848,
    "status": "done",
    "versions": {
     "-SOT23": "-SOT-23-3",
-    "-TO252": "-DPAK-TO252"
+    "-TO252": "-DPAK-TO252",
+    "-SOT-323": "-SC-70-3"
    }
   },
   {
@@ -1238,6 +1296,69 @@
    "status": "done",
    "versions": {
     "-TO263-5": "-D2PAK-TO263-5"
+   }
+  },
+  {
+   "old": "DAC-MCP4725",
+   "new": "DAC-MCP4725",
+   "libraryVersion": 848,
+   "status": "done",
+   "versions": {
+    "SOT": "-SOT-23-6"
+   }
+  },
+  {
+   "old": "IC-EEPROM-AT24MAC402-STUM-T",
+   "new": "IC-EEPROM-AT24MAC402-STUM-T",
+   "libraryVersion": 848,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-5"
+   }
+  },
+  {
+   "old": "VREG-ADR36X",
+   "new": "VREG-ADR36X",
+   "libraryVersion": 848,
+   "status": "done",
+   "versions": {
+    "-TSOT5": "-SOT-23-5"
+   }
+  },
+  {
+   "old": "VREG-LM2734Y",
+   "new": "VREG-LM2734Y",
+   "libraryVersion": 848,
+   "status": "done",
+   "versions": {
+    "": "-TSOT-23-6"
+   }
+  },
+  {
+   "old": "GATE-AND-SINGLE",
+   "new": "GATE-AND-SINGLE",
+   "libraryVersion": 848,
+   "status": "done",
+   "versions": {
+    "-SOT70-5": "-SC-70-5"
+   }
+  },
+  {
+   "old": "PROTECTION-USBUF",
+   "new": "PROTECTION-USBUF",
+   "libraryVersion": 848,
+   "status": "done",
+   "versions": {
+    "": "-SC-70-6"
+   }
+  },
+  {
+   "old": "ESD-TPD2E001",
+   "new": "ESD-TPD2E001",
+   "libraryVersion": 848,
+   "status": "done",
+   "versions": {
+    "": "-SOT-553"
    }
   }
  ],

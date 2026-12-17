@@ -198,4 +198,19 @@ A `SOT-23-6` part fits its pads half a turn out too, so check its pin 1 mark.
   The preview can't prove the real placement: check DFM Analysis after ordering.
 - **A footprint's origin must be in the middle of its pads.** `D2PAK` had it on the tab, and the part came out 4.9 mm off.
 
+**The small SOTs,** board `steinmetz-jlc-sot7-test`, 2026-12-17. Uploaded without and then with the corrections: all right at 0° and 90°, centred on their pads.
+
+| Footprint | Part | Correction |
+|---|---|---|
+| `SC-70-3` | BSS84W-7-F, C110490 | 270 |
+| `SC-70-5` | SN74LVC1G08DCKR, C7832 | 270 |
+| `SC-70-6` | USBUF01W6, C123726 | 270 |
+| `TSOT-23-6` | LM2734YMKX/NOPB, C2071157 | 0 |
+| `SOT-553` | TPD2E001DRLR, C150526 | 270 |
+| `SOT-23-6` | MCP4725A0T-E/CH, C144198 | 0 |
+| `SOT-23-5` | AT24MAC402-STUM-T, C2061068 | 270 |
+
+- **JLC draws no pink mark on the USBUF01W6.** The grey dot on the body was used, and it agrees with ST's datasheet. A half turn would swap ground and 3.3 V: check DFM Analysis after ordering.
+- **`SOT-23-5` now has two angles:** 0 for the ME6211, 270 for the AT24MAC402.
+
 Add a row for each new footprint or part number checked.
