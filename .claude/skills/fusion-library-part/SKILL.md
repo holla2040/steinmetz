@@ -402,6 +402,8 @@ The `SMD`, `LAYER`, `WIRE`, `CIRCLE` and `TEXT` forms with `mm` suffixes were me
 
 Besides the pads, draw (sizes after the board maker check above):
 
+**An IC has pin 1 at the upper left at 0 degrees,** counting down. Diodes and LEDs have the cathode on the left. See [Which way round](#changing-existing-parts).
+
 | Layer | Content |
 |---|---|
 | 21 tPlace | Silkscreen corners and a pin 1 mark, lines at least the board maker's minimum width (0.15 mm if none is set), at least 0.15 mm clear of copper. Check mask clearance and distinct marker separation against fab limits |
@@ -794,9 +796,11 @@ contain parentheses.
 **Never read every pin of a whole library in one call.** It hung Fusion. Read names for all, pins only for the devices you change.
 
 **Which way round, for JLCPCB.** Two-pin diodes and LEDs: cathode on the left at 0 degrees. Confirmed in JLC's preview for two of them; they need no correction.
-**ICs are different.** Draw them with pin 1 at the top left (IPC-7351 level A) and expect a correction: four such parts (TSSOP-20, SOT-23-6, DFN-8, a 10-pin array) each needed
-270 degrees in hendley, so JLC holds them with pin 1 at the bottom left. Don't redraw ICs to avoid the correction unless the user decides that. Check any new
-footprint at 0 and 90 degrees in the placement preview: `docs/jlc-placement-check.md`.
+**ICs: pin 1 at the upper left at 0 degrees, always,** counting down the left side (IPC-7351B, IEC 61188-7 level A). Pin 1 in the middle of a side goes to the top centre.
+An old footprint with pin 1 at the lower left gets redrawn that way, under a new name, and its part on an old board turns by +90. SOT and transistor footprints stay as they are
+until the user decides.
+**Never turn an IC footprint to suit JLC.** JLC's angle goes with the part number: two parts in `IC-TSSOP-28` need 0 and 270. hendley holds those corrections and lists the parts nobody has seen in
+the placement preview yet. Check a new part there at 0 and 90 degrees: `docs/jlc-placement-check.md`.
 
 **A footprint that turns gets a new name, and so does its device version.** Fusion's library update and hendley's rotation corrections both go by name. With the old name, an old board
 would take the new footprint in unturned, or lose or gain a correction. Add a row to `docs/library-migration.json` and `.md` in the same sitting.
@@ -838,7 +842,7 @@ one keeps it.
 - *New model:* step 6, one footprint at a time. Where the Package Generator has no type, or for a family of similar parts, draw it instead:
   `model_ui.sh start NAME`, look at the Save dialog, `model_ui.sh save NAME`, `package_model.py NAME '{...}'`, look at the picture, `model_ui.sh finish NAME`.
   After the first one, `ref` and `same` check the folder of the next ones by themselves, so several can run in a row. Opening a footprint with `EDIT` scrolls the
-  list to it and marks it with ` *`: no search needed. Ask the user to leave Fusion in front and keep off the mouse.
+  list to it and marks it with ` *` or `*`: no search needed. Ask the user to leave Fusion in front and keep off the mouse.
 - *Copy of a model in the hub:* `menu -Name <PKG> -Type DataItem -Text 'Attach Copy of Existing 3D Model'`, pick the file, and
   in the Save dialog use `type` to give the copy a name the library doesn't have yet. No 3D editor opens.
 - *Switch a device to another model:* `EDIT '<DEV>.dev';`, then in the Variants panel the row's `...` button and

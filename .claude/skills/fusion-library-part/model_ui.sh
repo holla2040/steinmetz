@@ -15,6 +15,10 @@ set -u
 : "${LIB:?}" "${OUT:?}"; H=.claude/skills/fusion-library-part; P=.venv/Scripts/python; [ -x $P ] || P=python
 ui() { pwsh -NoProfile -File $H/fusion-ui.ps1 "$@"; }
 has() { ui -Do wins | grep -q "$1"; }
+# The list marks the item open for editing as "NAME *" or "NAME*", it varies. Prints which; waits up to about 12 s.
+opened() { local n; for _ in 1 2 3 4 5; do sleep 2
+  n="$(ui -Do find -Type DataItem -Name "$1*" | awk -F' [|] ' -v a="$1 *" -v b="$1*" '$2 == a || $2 == b {print $2}')"
+  [ -n "$n" ] && [ "$(echo "$n" | wc -l)" = 1 ] && { echo "$n"; return 0; }; done; return 1; }
 until_has() { for _ in $(seq 1 "$2"); do has "$1" && return 0; sleep 1.5; done; return 1; }
 shot() { read -r _ _ _ box < <(ui -Do wins | grep '| Save |' | tr '|' ' ' | sed 's/  */ /g'); ui -Do shot -Text "$(echo "$box" | tr -d ' ' | sed 's/x/,/')" -Out "$OUT/save.png" >/dev/null; }
 case "${1:-}" in
@@ -24,7 +28,8 @@ import sys; sys.path[:0]=['src','.claude/skills/fusion-library-part']
 from library_edit import Library
 sys.exit(1 if Library(sys.argv[1]).commands("EDIT '%s.pac';" % sys.argv[2])[0]['status'] else 0)
 PY
-  sleep 2; ui -Do menu -Name "$2 *" -Type DataItem -Text 'Create New 3D Model' | tail -1   # an item open for editing has " *"
+  item="$(opened "$2")" || { echo "$2 is not in the list, or not once"; exit 1; }
+  ui -Do menu -Name "$item" -Type DataItem -Text 'Create New 3D Model' | tail -1
   until_has '| Save |' 8 || { echo "no Save dialog"; exit 1; }; sleep 1; shot; echo "look at $OUT/save.png";;
  ref) cp "$OUT/save.png" "$OUT/save_ref.png";;
  same) $P - "$OUT" <<'PY'
