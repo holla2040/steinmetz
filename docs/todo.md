@@ -41,7 +41,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
   - `IC-SOIC-8`, `IC-SOIC-16`, `IC-SSOP-28`, `IC-TSSOP-28`, `IC-MSOP-8`, `IC-MSOP-10`, `IC-SOIC-14`, `IC-TSSOP-8`,
     `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`, `IC-TQFP-100-12X12`,
     `IC-SOIC-8-EP`, `IC-TSSOP-16-EP`, `IC-TSSOP-20-EP`, `IC-SSOP-24-EP`, `IC-DFN-10-3X3`, `IC-VSSOP-8`
-- [ ] **3D models for the last 14 IC footprints:** `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`,
+- [x] **3D models for the last 14 IC footprints** (done, version 834): `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`,
   `IC-TQFP-100-12X12`, `IC-SOIC-8-EP`, `IC-TSSOP-16-EP`, `IC-TSSOP-20-EP`, `IC-SSOP-24-EP`, `IC-DFN-10-3X3`, `IC-VSSOP-8`
 
 ## Check

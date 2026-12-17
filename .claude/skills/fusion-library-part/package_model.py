@@ -15,7 +15,12 @@ The board is z = 0 and the footprint's origin is the model's. Two-pin parts have
     axial  DO-41, DO-35            length, diameter, span, lead (diameter), glass true/false
     round_led  3 mm, 5 mm          diameter, flange, height, span
     ic     gull-wing IC, SOT, SOP  body, span, pitch, lead [width, thickness, foot], left [pad numbers top to bottom],
-                                   right [numbers bottom to top], slots (places per side), and pin1 [x, y] for the dot
+                                   right [numbers bottom to top], slots (places per side), and pin1 [x, y] for the dot;
+                                   optional standoff, and ep [x, y] for an exposed pad (standoff is then about .05)
+    quad   gull-wing QFP           body [X,Y,H], span [X,Y], pitch, lead [width, thickness, foot], pins (per side), pin1 [x, y],
+                                   standoff. Pin 1 is the top of the left side, then down and round counterclockwise
+    dfn    DFN, SON, no leads      body, pitch, lead [width, thickness, length] for the terminals, left, right, slots, pin1
+                                   and ep as for ic, standoff (the body's underside, .02)
     parts  anything else           parts [[name, [[x0,x1,y0,y1,z0,z1], ["cyl",p,q,r], ["sph",p,r]], [R,G,B]], ...]
 
 Prints each body's size, to compare with the datasheet, and saves a picture. The editor's document is not saved.
@@ -99,14 +104,31 @@ def round_led(diameter, flange, height, span):
             ("Cathode lead", leg(-e, 2.2), AG), ("Anode lead", leg(e, 3), AG)]
 
 
-def ic(body, span, pitch, lead, left, right, slots, pin1, standoff=.1):
+def wing(n, e, t, foot, mid):
+    """A gull-wing lead's foot, leg and shoulder as (inner, outer, z0, z1), outward from the centre of a body n wide."""
+    return [(e - foot, e, 0, t), (e - foot, e - foot + t, 0, mid + t / 2), (n / 2 - .05, e - foot + t, mid - t / 2, mid + t / 2)]
+
+
+def top(body, pin1, boxes):
+    return [("Body", boxes, K), ("Pin 1 dot", [["cyl", (pin1[0], pin1[1], body[2]), (pin1[0], pin1[1], body[2] + .01), min(.3, body[0] / 8)]], SV)]
+
+
+def exposed(ep, standoff, inner):
+    """The pad under the body, .02 into it. ``inner`` is where the leads start."""
+    if not ep:
+        return []
+    if ep[0] / 2 >= inner:
+        raise ValueError("the exposed pad touches the leads")
+    return [("Exposed pad", [bx(-ep[0] / 2, ep[0] / 2, ep[1] / 2, 0, standoff + .02)], AG)]
+
+
+def ic(body, span, pitch, lead, left, right, slots, pin1, standoff=.1, ep=None):
     """Leads left and right. ``left`` and ``right`` name the pad in each place, None for an empty one."""
     (n, w, h), (lw, t, foot) = body, lead
     if len(left) != slots or len(right) != slots:
         raise ValueError("left and right need one entry per slot, null for an empty one")
-    m, e = n / 2 + .05, span / 2
-    out = [("Body", [[-n / 2, n / 2, -w / 2, w / 2, standoff, h]], K),
-           ("Pin 1 dot", [["cyl", (pin1[0], pin1[1], h), (pin1[0], pin1[1], h + .01), min(.3, n / 8)]], SV)]
+    e = span / 2
+    out = top(body, pin1, [[-n / 2, n / 2, -w / 2, w / 2, standoff, h]]) + exposed(ep, standoff, min(e - foot, n / 2 - .05))
     mid = (h + standoff) / 2
     for s, pads in ((-1, left), (1, right)):
         for i, pad in enumerate(pads):
@@ -115,11 +137,46 @@ def ic(body, span, pitch, lead, left, right, slots, pin1, standoff=.1):
             y = (slots - 1) / 2 * pitch - i * pitch
             y = y if s < 0 else -y                        # right side runs bottom to top
             q = lambda a, b, z0, z1: [min(s * a, s * b), max(s * a, s * b), y - lw / 2, y + lw / 2, z0, z1]
-            out.append(("Pin %s" % pad, [q(e - foot, e, 0, t), q(e - foot, e - foot + t, 0, mid + t / 2), q(n / 2 - .05, e - foot + t, mid - t / 2, mid + t / 2)], AG))
+            out.append(("Pin %s" % pad, [q(*r) for r in wing(n, e, t, foot, mid)], AG))
     return out
 
 
-KINDS = {f.__name__: f for f in (gull, flat, cbend, chip, led, melf, axial, round_led, ic)}
+def quad(body, span, pitch, lead, pins, pin1, standoff=.1):
+    (n, w, h), (lw, t, foot) = body, lead
+    out, mid = top(body, pin1, [[-n / 2, n / 2, -w / 2, w / 2, standoff, h]]), (h + standoff) / 2
+    for side in range(4):                                 # left, bottom, right, top
+        s, k = (-1, -1, 1, 1)[side], side % 2             # k: the axis the leads point along
+        for i in range(pins):
+            c = ((pins - 1) / 2 * pitch - i * pitch) * (1, -1, -1, 1)[side]
+            boxes = []
+            for a, b, z0, z1 in wing(body[k], span[k] / 2, t, foot, mid):
+                along, across = [min(s * a, s * b), max(s * a, s * b)], [c - lw / 2, c + lw / 2]
+                boxes.append((across + along if k else along + across) + [z0, z1])
+            out.append(("Pin %d" % (side * pins + i + 1), boxes, AG))
+    return out
+
+
+def dfn(body, pitch, lead, left, right, slots, pin1, standoff=.02, ep=None):
+    """Terminals flush with the body's sides. The body is cut out round them, so no two faces lie in one place."""
+    (n, w, h), (lw, t, length) = body, lead
+    if len(left) != slots or len(right) != slots:
+        raise ValueError("left and right need one entry per slot, null for an empty one")
+    m = n / 2 - length
+    boxes, pins = [[-n / 2, n / 2, -w / 2, w / 2, t, h], [-m, m, -w / 2, w / 2, standoff, t + .05]], []
+    for s, pads in ((-1, left), (1, right)):
+        low = -w / 2
+        for y, pad in sorted((((slots - 1) / 2 * pitch - i * pitch) * -s, pad) for i, pad in enumerate(pads) if pad is not None):
+            boxes.append([*sorted((s * (m - .05), s * n / 2)), low, y - lw / 2, standoff, t + .05])
+            low = y + lw / 2
+        boxes.append([*sorted((s * (m - .05), s * n / 2)), low, w / 2, standoff, t + .05])
+        for i, pad in enumerate(pads):
+            if pad is not None:
+                y = ((slots - 1) / 2 * pitch - i * pitch) * -s
+                pins.append(("Pin %s" % pad, [[*sorted((s * m, s * n / 2)), y - lw / 2, y + lw / 2, 0, t]], AG))
+    return top(body, pin1, boxes) + exposed(ep, standoff, m) + pins
+
+
+KINDS = {f.__name__: f for f in (gull, flat, cbend, chip, led, melf, axial, round_led, ic, quad, dfn)}
 
 DRAW = """import adsk.core, adsk.fusion
 def run(_context=None):

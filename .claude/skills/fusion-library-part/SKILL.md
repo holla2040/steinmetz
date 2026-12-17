@@ -783,7 +783,7 @@ version went up and `isModified` is False. Making a 3D model needs a saved libra
 | `library_edit.py` | check, move device versions to another footprint, rename, delete, save; compares the whole library after every step |
 | `footprint_text.py` | name and value text |
 | `two_pad_footprint.py` | diode and LED footprints in one layout |
-| `package_model.py` | 3D bodies from datasheet sizes: two-pin parts, gull-wing ICs, or any boxes, cylinders and spheres |
+| `package_model.py` | 3D bodies from datasheet sizes: two-pin parts, gull-wing ICs (two or four sides, exposed pad), DFNs, or any boxes, cylinders and spheres |
 | `model_ui.sh` | the dialogs around a new 3D model |
 
 Use `library_edit.py` for every delete and every footprint change. **Never call `deleteMe()` on a device, a version or a 3D model**: it can return True and
