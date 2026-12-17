@@ -70,7 +70,9 @@ The intended placement workflow is anchor-first: manually put the IC or other
 reference part where it belongs, leave that anchor **unselected**, then
 GROUP-select only the surrounding parts you want Steinmetz to place toward it.
 The placer moves exactly the selected parts and treats every unselected part,
-including the IC, as frozen context.
+including the IC, as frozen context. Selected parts that are only on power or
+plane nets are listed as not optimized; `--include-nets VCC VSS` makes the
+placer count such nets.
 
 ## The path
 
@@ -125,7 +127,7 @@ flowchart LR
 | `src/schematic.py` | Schematic edits through the object API: place parts (`Instances.add`), net classes, connect pins by reference (`Nets.addByPins`), open pins, ERC. |
 | `src/libsearch.py` | **Tool:** `steinmetz libsearch` — search Fusion's library index (`LibraryManager.search` / SQL views), read-only. |
 | `src/export.py` | **Tool:** `steinmetz export status|pdf|cam` — board/schematic PDFs and CAM jobs. Never saves; refuses a CAM export of a board with unsaved changes unless `--allow-stale`. |
-| `src/migrate.py` | **Tool:** `steinmetz migrate [--apply]` — move a copy of a design to the library's new part names and footprints, then check every pad and pin. Shows the plan unless `--apply`; never saves. See [`docs/library-migration.md`](docs/library-migration.md). |
+| `src/migrate.py` | **Tool:** `steinmetz migrate [--apply]` — move a copy of a design to the library's new part names and footprints, then check every pad and pin. Shows the plan unless `--apply`; never saves. The names come from a map of the `holla` library (`--map` for another). Tried on one copied design so far; parts with more than one symbol are not supported. See [`docs/library-migration.md`](docs/library-migration.md). |
 | `src/screenshot.py` | Snapshot the board to a PNG (`WINDOW FIT` + EAGLE `EXPORT IMAGE`) for visual verification; Fusion writes it to its scratch dir (`C:\tmp` on Windows, `/tmp` on macOS, `STEINMETZ_FUSION_TMP` overrides). |
 | `src/steinmetz_cli.py` | The `steinmetz` command (`steinmetz read`, `place`, `screenshot`, …) — the Makefile's tasks, cross-platform. |
 | `scripts/evaluate_place.py` | Read-only placement evaluator for live-board experiments; computes the candidate and overlap report without writing `MOVE`/`ROTATE` commands. |
@@ -134,6 +136,12 @@ flowchart LR
 | `tests/` | Offline unit tests (`python -m unittest discover -s tests -t .`): no Fusion needed. A fake bridge compiles every generated Fusion-side script; the routing script's keep/roll-back logic runs against an in-memory fake of the routing API. |
 | `scripts/validate_placevec.py` | Read-only spec check (`make validate`): asserts the numpy engine agrees with `Placer`'s scalar methods on randomized states of the live board. |
 | `docs/fusion-bridge.md` | The verified handshake + write-path recipe and the gotchas behind every rule. |
+| `docs/board-submission.md` | Checklist for sending a board out: design checks, output files, upload. |
+| `docs/jlc-placement-check.md` | How to check which way round JLCPCB will fit each part, in its placement preview, and the results so far. |
+| `docs/jlcpcb-limits.md`, `docs/pcbway-limits.md` | Board maker limits as ERC, DRC and assembly values for Fusion. The PCBWay page has had no independent check, and its `.dru` lines have not been loaded in Fusion. |
+| `docs/component-zero-orientation-*` | Research on which way a footprint should face at 0 degrees: the standards, and what board houses and libraries do. |
+| `docs/todo.md`, `docs/autodesk-insider.md` | Open work on the `holla` library, and gaps in the Fusion API to report to Autodesk. |
+| `.claude/skills/fusion-library-part/` | Claude Code skill for making and changing library parts. See [Library parts](#library-parts). |
 | `examples/` | `read_design.py` (read + summarize), `run_command.py` (prove the write path). |
 
 ```python
@@ -160,6 +168,42 @@ By default, `src/place.py` snaps origins to one tenth of that live main grid,
 expose alternate-grid distance/unit settings, and the Fusion ULP runtime
 available through the bridge has not provided a reliable alternate-grid value
 either.
+
+## Library parts
+
+[`fusion-library-part`](.claude/skills/fusion-library-part/SKILL.md) is a Claude
+Code skill. Open this repo in Claude Code and ask for a part, or type
+`/fusion-library-part`.
+
+- **New part:** give it a part number and a datasheet. It makes the symbol,
+  footprint, device and 3D package, then a test schematic and board with ERC and
+  DRC.
+- **Existing parts:** it changes name and value text, footprints, device versions
+  and 3D models in a library you already have.
+
+The 3D package step needs Windows: the API can't create one, so the skill drives
+Fusion's window with the mouse. Leave Fusion in front and keep off the mouse while
+it runs. Your own settings (test project, 3D model folder, board maker limits) go
+in a file outside the repo; copy
+[`local.example.md`](.claude/skills/fusion-library-part/local.example.md).
+
+The tools for existing parts are in the skill's folder and also run by themselves,
+from the repo root with the library open in Fusion:
+
+| Tool | Purpose |
+|------|---------|
+| `library_edit.py` | Check the library, move device versions to another footprint, rename, delete, save. Compares the whole library after every step. |
+| `footprint_text.py` | Set the size, font and position of name and value text. `--dry-run` shows the plan. |
+| `two_pad_footprint.py` | Draw diode and LED footprints in one layout, cathode on the left, from a JSON file of sizes. |
+| `package_model.py` | Draw a 3D model from datasheet sizes in Fusion's open package editor. |
+| `model_ui.sh`, `fusion-ui.ps1` | Work Fusion's dialogs for a new 3D model (Windows; Git Bash and PowerShell 7). |
+
+```
+python .claude/skills/fusion-library-part/library_edit.py --lib LIB check
+python .claude/skills/fusion-library-part/footprint_text.py --lib LIB R-0603 --dry-run
+```
+
+Of these, only `library_edit.py save` and the 3D model dialogs save anything.
 
 ## Quick start
 
