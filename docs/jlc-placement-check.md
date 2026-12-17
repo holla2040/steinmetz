@@ -168,4 +168,15 @@ Their result says nothing certain about the originals, and they differ electrica
 - **Not seen,** because JLC had none: A3982 (C459277), MAX11060 (C1542940), VNQ5050AK-E (C1556767) and LTC4079EDD (C580833). C24908, C527390, C2680353 and C687269 stood in for them.
 - The preview can't show thermal pads.
 
+**The four SOT footprints,** board `steinmetz-jlc-sot4-test`, 2026-12-16, pin 1 at the lower left. Uploaded with hendley's corrections in: all right at 0° and 90°.
+
+| Footprint | Part | Correction |
+|---|---|---|
+| `SOT-23-3` | MMBT3904, C20526 | 270 |
+| `SOT-23-5` | ME6211C33M5G, C82942 | 0 |
+| `SOT-23-6` | MT3608, C84817 | 0 |
+| `SOT-223` | AMS1117-3.3, C6186 | 270 |
+
+A `SOT-23-6` part fits its pads half a turn out too, so check its pin 1 mark.
+
 Add a row for each new footprint or part number checked.

@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 834.
+- **Old library:** version 762 or earlier. **Read up to:** version 837.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -133,6 +133,29 @@ ICs are being redrawn one package at a time with pin 1 at the upper left, counti
 - **`steinmetz migrate` will stop on `SO28W` and `SOIC08`.** It allows a pad to move 0.6 mm. The origin of `SO28W` moved 0.635 mm to the centre of the pads, and the pads of
   `IC-SOIC-8` are 0.61 mm closer in than those of `SOIC08`. It stops after the swap, before the turn, so close without saving. Swap those two by hand.
 - **`steinmetz migrate` can't do the dual op-amp:** it has two symbols. It stops and says so. `RTC-DS1337S` only gets the new footprint name.
+
+## SOT: pin 1 at the lower left
+
+SOT footprints have pin 1 at the **lower left** at 0°, counting right, with a dot beside it. The name is below the part and the value above. Done in version 835:
+
+| Old footprint | New footprint | Old pin 1 | Add to the angle |
+|---|---|---|---|
+| `SOT23-3` | `SOT-23-3` | lower left | 0° |
+| `SOT23-5` | `SOT-23-5` | lower left | 0° |
+| `SOT95P280X145-6N` | `SOT-23-6` | **upper left** | **270°** |
+
+`SOT-223` keeps its name and angle. Pad sizes didn't change on any of the four. The 270° is worked out from the pads, not yet tried on a board.
+
+| New version | Old version | Devices |
+|---|---|---|
+| `-SOT-23-3` | `-SOT23` | `FET-NCH`, `FET-PCH`, `FET-NCH-DEPLETION` |
+| `-SOT-23-3` | `-SOT23-3` | `VREG-SOT23-3`, `ZENER-3TERM-PIN1-2`, `ZENER-3TERM-PIN1-3` |
+| `-SOT-23-3` | `SOT23-3` | `TRANSISTOR_NPN` |
+| `-SOT-23-3` | none | `TRANSISTOR_PNP`, `VREF`, `ESD-GSOTXXC`, `PROTECTION-DUAL-AZ23CXXX`, `SENSOR-TEMP-MCP970X`, `SENSOR-HALLEFFECT-DRV5053` |
+| `-SOT-23-5` | none | `VREG-ENABLE`, `DCDC-TPS61040`, `VREG-MCP73831` |
+| `-SOT-23-6` | none | `VREG-MT3608` |
+
+`VREG-SOT23-3` `-MCP1525` keeps its version name, which is a part number; it only gets the new footprint name.
 
 ## Name changes
 

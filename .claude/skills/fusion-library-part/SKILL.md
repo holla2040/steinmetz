@@ -402,7 +402,7 @@ The `SMD`, `LAYER`, `WIRE`, `CIRCLE` and `TEXT` forms with `mm` suffixes were me
 
 Besides the pads, draw (sizes after the board maker check above):
 
-**An IC has pin 1 at the upper left at 0 degrees,** counting down. Diodes and LEDs have the cathode on the left. See [Which way round](#changing-existing-parts).
+**An IC has pin 1 at the upper left at 0 degrees,** counting down. A SOT has it at the lower left. Diodes and LEDs have the cathode on the left. See [Which way round](#changing-existing-parts).
 
 | Layer | Content |
 |---|---|
@@ -797,8 +797,10 @@ contain parentheses.
 
 **Which way round, for JLCPCB.** Two-pin diodes and LEDs: cathode on the left at 0 degrees. Confirmed in JLC's preview for two of them; they need no correction.
 **ICs: pin 1 at the upper left at 0 degrees, always,** counting down the left side (IPC-7351B, IEC 61188-7 level A). Pin 1 in the middle of a side goes to the top centre.
-An old footprint with pin 1 at the lower left gets redrawn that way, under a new name, and its part on an old board turns by +90. SOT and transistor footprints stay as they are
-until the user decides.
+An old footprint with pin 1 at the lower left gets redrawn that way, under a new name, and its part on an old board turns by +90.
+**SOTs: pin 1 at the lower left at 0 degrees,** counting right, with a filled silkscreen dot (0.2 mm radius) to the left of pad 1 and no "1". The **name goes below** the part, near pin 1, and the
+value above, in the standard size. `footprint_text.py` puts the name on top, so set the two positions after it and don't run it on them again. Footprint names are the plain package name:
+`SOT-23-3`, `SOT-23-5`, `SOT-23-6`, `SOT-223`. Ask before changing any other SOT or transistor footprint (`docs/todo.md`).
 **Never turn an IC footprint to suit JLC.** JLC's angle goes with the part number: two parts in `IC-TSSOP-28` need 0 and 270. hendley holds those corrections and lists the parts nobody has seen in
 the placement preview yet. Check a new part there at 0 and 90 degrees: `docs/jlc-placement-check.md`.
 

@@ -439,6 +439,30 @@
    "libraryVersion": 819,
    "addAngle": 90,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT23-3",
+   "new": "SOT-23-3",
+   "libraryVersion": 835,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT23-5",
+   "new": "SOT-23-5",
+   "libraryVersion": 835,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT95P280X145-6N",
+   "new": "SOT-23-6",
+   "libraryVersion": 835,
+   "addAngle": 270,
+   "status": "done"
   }
  ],
  "devices": [
@@ -970,6 +994,159 @@
    "versions": {
     "": "-VSSOP-8"
    }
+  },
+  {
+   "old": "FET-NCH",
+   "new": "FET-NCH",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "-SOT23": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "FET-PCH",
+   "new": "FET-PCH",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "-SOT23": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "FET-NCH-DEPLETION",
+   "new": "FET-NCH-DEPLETION",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "-SOT23": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "VREG-SOT23-3",
+   "new": "VREG-SOT23-3",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "-SOT23-3": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "ZENER-3TERM-PIN1-2",
+   "new": "ZENER-3TERM-PIN1-2",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "-SOT23-3": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "ZENER-3TERM-PIN1-3",
+   "new": "ZENER-3TERM-PIN1-3",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "-SOT23-3": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "TRANSISTOR_NPN",
+   "new": "TRANSISTOR_NPN",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "SOT23-3": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "TRANSISTOR_PNP",
+   "new": "TRANSISTOR_PNP",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "VREF",
+   "new": "VREF",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "ESD-GSOTXXC",
+   "new": "ESD-GSOTXXC",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "PROTECTION-DUAL-AZ23CXXX",
+   "new": "PROTECTION-DUAL-AZ23CXXX",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "SENSOR-TEMP-MCP970X",
+   "new": "SENSOR-TEMP-MCP970X",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "SENSOR-HALLEFFECT-DRV5053",
+   "new": "SENSOR-HALLEFFECT-DRV5053",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-3"
+   }
+  },
+  {
+   "old": "VREG-ENABLE",
+   "new": "VREG-ENABLE",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-5"
+   }
+  },
+  {
+   "old": "DCDC-TPS61040",
+   "new": "DCDC-TPS61040",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-5"
+   }
+  },
+  {
+   "old": "VREG-MCP73831",
+   "new": "VREG-MCP73831",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-5"
+   }
+  },
+  {
+   "old": "VREG-MT3608",
+   "new": "VREG-MT3608",
+   "libraryVersion": 835,
+   "status": "done",
+   "versions": {
+    "": "-SOT-23-6"
+   }
   }
  ],
  "symbols": [
@@ -1056,6 +1233,15 @@
    ],
    "libraryVersion": 820,
    "what": "Signal pads 0.70 x 0.25 mm (were 0.45 x 0.25). Pad centres moved up to 0.075 mm. Every old pad centre is inside the new pad."
+  },
+  {
+   "footprints": [
+    "SOT-23-3",
+    "SOT-23-5",
+    "SOT-223"
+   ],
+   "libraryVersion": 835,
+   "what": "Pin 1 dot on the silkscreen; standard text, name below the part and value above. Pads unchanged."
   }
  ]
 }
