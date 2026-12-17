@@ -120,7 +120,20 @@ For ICs, JLC's pink mark is a dot beside pin 1. "Correction" is what hendley mus
 - **JLC has no single rule to draw to.** It holds the 20-pin and the 28-pin TSSOP a quarter turn apart, and this QFN differently from the QFPs.
 - **One part's result may not hold for another part in the same footprint.** Only one part per footprint was tested, so check each new part number. hendley can
   hold a correction for one C-number on one footprint, and it has a separate table for each assembler.
-- **Redrawn so far:** `SO08` became `IC-SOIC-8` and `IC-SO16` became `IC-SOIC-16`. Both should need 270 at JLC. That is worked out from the table, not yet seen in the preview.
+- **Redrawn so far:** `SO08` became `IC-SOIC-8` and `IC-SO16` became `IC-SOIC-16`. Both need 270 at JLC, and hendley adds it.
+  Confirmed in the preview on 2026-12-16, board `steinmetz-jlc-soic-test`, at 0° and 90°: LM358DR2G (C7950) and MAX3232CSE+T (C7258).
   What moved is in [library-migration.md](library-migration.md).
+- **`IC-SSOP-28` and `IC-TSSOP-28`,** board `steinmetz-jlc-28-test`, 2026-12-16, at 0° and 90°, uploaded with the board's own angles:
+
+| Footprint | Part | Pin 1 at JLC | Correction |
+|---|---|---|---|
+| `IC-TSSOP-28` | PCA9685PW, C2678753 | top left, counting down | 0 |
+| `IC-TSSOP-28` | SC16IS752IPW, C57156 | bottom left, counting right | **270** |
+| `IC-SSOP-28` | FT232RL, C8690 | bottom left, counting right | 270 |
+| `IC-SSOP-28` | MCP23017-E/SS, C506653 | bottom left, counting right | 270 |
+| `IC-SSOP-28` | PCM2900CDBR, C180425 | bottom left, counting right | 270 |
+
+  **Two parts in the same footprint need different corrections.** So JLC's angle does belong to the part number, and a footprint's correction is only a first guess for a new part.
+  The 270s are worked out from this preview, not uploaded again.
 
 Add a row for each new footprint or part number checked.

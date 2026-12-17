@@ -255,6 +255,30 @@
    "libraryVersion": 808,
    "addAngle": 90,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SSOP28",
+   "new": "IC-SSOP-28",
+   "libraryVersion": 810,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SSOP28DB",
+   "new": "IC-SSOP-28",
+   "libraryVersion": 810,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "TSSOP28",
+   "new": "IC-TSSOP-28",
+   "libraryVersion": 810,
+   "addAngle": 90,
+   "status": "done"
   }
  ],
  "devices": [
@@ -558,6 +582,51 @@
    "status": "done",
    "versions": {
     "-SO16": "-SOIC-16"
+   }
+  },
+  {
+   "old": "IO-MCP23017",
+   "new": "IO-MCP23017",
+   "libraryVersion": 810,
+   "status": "done",
+   "versions": {
+    "SS": "-SSOP-28"
+   }
+  },
+  {
+   "old": "IC-DRIVER-FT232R",
+   "new": "IC-DRIVER-FT232R",
+   "libraryVersion": 810,
+   "status": "done",
+   "versions": {
+    "L": "-SSOP-28"
+   }
+  },
+  {
+   "old": "CODEC-PCM2900",
+   "new": "CODEC-PCM2900",
+   "libraryVersion": 810,
+   "status": "done",
+   "versions": {
+    "": "-SSOP-28"
+   }
+  },
+  {
+   "old": "IO-SC16IS752",
+   "new": "IO-SC16IS752",
+   "libraryVersion": 810,
+   "status": "done",
+   "versions": {
+    "": "-TSSOP-28"
+   }
+  },
+  {
+   "old": "IO-PCA9685",
+   "new": "IO-PCA9685",
+   "libraryVersion": 810,
+   "status": "done",
+   "versions": {
+    "-TSSOP28": "-TSSOP-28"
    }
   }
  ],

@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 809.
+- **Old library:** version 762 or earlier. **Read up to:** version 812.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -53,9 +53,15 @@ ICs are being redrawn one package at a time with pin 1 at the upper left, counti
 | `SO08` | `IC-SOIC-8` | lower left | 90° | Done, 804 |
 | `SO-08`, `SOP08`, `SOIC8`, `IC-SO8` | `IC-SOIC-8` | lower left | 90° | Done, 806 |
 | `IC-SO16` | `IC-SOIC-16` | lower left | 90° | Done, 808 |
+| `SSOP28`, `SSOP28DB` | `IC-SSOP-28` | lower left | 90° | Done, 810 |
+| `TSSOP28` | `IC-TSSOP-28` | lower left | 90° | Done, 810 |
 | `SOIC127P600X175-8N` | `IC-SOIC-8` | upper left | 0° | Done, 804 |
 
 **Moved to `IC-SOIC-16`, version `-SOIC-16`:** `SO16`, `IO-HC4051`, `IO-TPL7407L` (no version name before), `ADC-MCP3304` (`SO16`) and `IC-DRIVER-MAX3232` (`-SO16`).
+
+**Moved to `IC-SSOP-28`, version `-SSOP-28`:** `IO-MCP23017` (`SS`), `IC-DRIVER-FT232R` (`L`) and `CODEC-PCM2900` (no version name before).
+
+**Moved to `IC-TSSOP-28`, version `-TSSOP-28`:** `IO-SC16IS752` (no version name before) and `IO-PCA9685` (`-TSSOP28`).
 
 **Moved to `IC-SOIC-8`, version `-SOIC-8`:**
 
