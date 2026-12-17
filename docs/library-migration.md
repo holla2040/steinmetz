@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 858.
+- **Old library:** version 762 or earlier. **Read up to:** version 859.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -171,7 +171,7 @@ SOT footprints have pin 1 at the **lower left** at 0°, counting right, with a d
 - **`DPAK` and `DPAK-TO252` number their pads differently.** The tab was pad 2 and is now 3; the right lead was 3 and is now 2. `VREG`'s pins were re-matched, so each signal stays on the same lead.
 - **`D2PAK-TO263-3` has a new origin (845),** 3.58 mm from the old one, in the middle of the pads. An updated part lands 3.58 mm out until it is moved back. `steinmetz migrate` allows 0.6 mm, so it
   should stop there. Not tried on a board.
-- **Tabs connected (846):** pad 4 of `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` is now on C, and pad 6 of `VREG-LM2596` on GND. An updated board gets airwires there if the tab isn't on that net.
+- **Tabs connected (846):** pad 4 of `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` is now on C, and pad 6 of `VREG-LM2596` on GND. Pad 2 of `VREG` in `SOT-223` is on VOUT with the tab (859). An updated board gets airwires there if the tab isn't on that net.
 - **`SOT-89` has a longer tab pad (846),** 3.3 mm instead of 2.0, reaching to 0.2 mm from pad 2. Check the tracks under the part.
 - **Replaced footprints are now called `OLD-DO-NOT-USE-<old name>`** in the library (840), the ICs' too. Old boards keep the old names.
 
