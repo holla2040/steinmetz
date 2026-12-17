@@ -1035,6 +1035,27 @@
    ],
    "libraryVersion": 798,
    "what": "Keepout reduced to 0.10 mm outside pads or body, 0.18 mm from 1206 up; names and values moved in"
+  },
+  {
+   "footprints": [
+    "IC-TSSOP-20-EP"
+   ],
+   "libraryVersion": 820,
+   "what": "Signal pads 1.58 x 0.43 mm (were 1.05 x 0.45). Pad centres moved up to 0.12 mm. Every old pad centre is inside the new pad."
+  },
+  {
+   "footprints": [
+    "IC-VSSOP-8"
+   ],
+   "libraryVersion": 820,
+   "what": "Signal pads 0.85 x 0.30 mm (were 0.50 x 0.25). Pad centres moved up to 0.175 mm. Every old pad centre is inside the new pad."
+  },
+  {
+   "footprints": [
+    "IC-DFN-10-3X3"
+   ],
+   "libraryVersion": 820,
+   "what": "Signal pads 0.70 x 0.25 mm (were 0.45 x 0.25). Pad centres moved up to 0.075 mm. Every old pad centre is inside the new pad."
   }
  ]
 }

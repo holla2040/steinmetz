@@ -155,4 +155,17 @@ For ICs, JLC's pink mark is a dot beside pin 1. "Correction" is what hendley mus
 JLC leaves a part that is out of stock off the preview, so it can't be checked until it's back. C98455 and C7432173 were tested in place of the two that were missing.
 Their result says nothing certain about the originals, and they differ electrically: check the datasheets before using one as a replacement.
 
+**The last 15 redrawn ICs,** board `steinmetz-jlc-f15-test`, 2026-12-16. Uploaded twice, the second time with the corrections in: all right at 0° and 90°.
+
+| Correction | Footprint and part |
+|---|---|
+| 270 | `IC-SOIC-20W` SN74LS245DWR C129580, `IC-SOIC-24W` A3967SLBTR-T C24908, `IC-SOIC-28W` MCP23017-E/SO C47023, `IC-TSSOP-38` ADS8688IDBTR C527390, `IC-SMD-4` LTV-817S C109227, `IC-TQFP-100-12X12` PIC32MX795F512L C2832751, `IC-SOIC-8` ACS712ELCTR-20A-T C10681, `IC-SOIC-8-EP` LM22674MRX-ADJ C132193, `IC-TSSOP-16-EP` LM46002PWPR C79086, `IC-TSSOP-20-EP` LTC3106EFE C684032, `IC-SSOP-24-EP` VNQ5160KTR-E C2680353, `IC-DFN-10-3X3` LTC4079IDD C687269 |
+| 0 | `IC-LQFP-64-10X10` FT4232HL C56742, `IC-TQFP-64-10X10` ADS130E08IPAG C1520699 |
+| **180** | `IC-VSSOP-8` PCA9306DCUR C33196 |
+
+- **The PCA9306 sits neatly on its pads while half a turn out.** Square QFPs fit at any quarter turn, and JLC holds them differently: the two 64-pin parts need 0, the 100-pin part
+  and the STM32F103 need 270. On all of these only the pin 1 mark shows a mistake.
+- **Not seen,** because JLC had none: A3982 (C459277), MAX11060 (C1542940), VNQ5050AK-E (C1556767) and LTC4079EDD (C580833). C24908, C527390, C2680353 and C687269 stood in for them.
+- The preview can't show thermal pads.
+
 Add a row for each new footprint or part number checked.

@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 819.
+- **Old library:** version 762 or earlier. **Read up to:** version 820.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -115,7 +115,8 @@ ICs are being redrawn one package at a time with pin 1 at the upper left, counti
 | `IO-PCA9306` | none | `-VSSOP-8` |
 
 `IC-TSSOP-16-EP` has TI's recommended signal pads (PWP0016G), because the lead heels hung off the pads of `HTSSOP16`. The pad centres moved 0.1 mm inward.
-The other five keep their old pads; those of `PSOP-8` moved 0.02 mm, to centre them on the origin. `steinmetz migrate` won't stop on any of the six for pad shift.
+`IC-SOIC-8-EP` and `IC-SSOP-24-EP` keep their old pads. The other three got longer signal pads in version 820, so after the turn their pad centres are up to 0.12 mm (`TSSOP20-PAD`),
+0.18 mm (`PSOP-8`) and 0.075 mm (`DFN10-3X3`) from the old ones. `steinmetz migrate` won't stop on any of the six for pad shift: its limit is 0.6 mm.
 
 **Moved to `IC-SOIC-8`, version `-SOIC-8`:**
 
@@ -172,6 +173,8 @@ The other five keep their old pads; those of `PSOP-8` moved 0.02 mm, to centre t
 - **Keepouts (layer 39, version 798):** 0.10 mm outside the pads or body on 0201 to 0805 chips, `D-0603`, `D-SOD-323` and `D-SOD-523`; 0.18 mm on 1206 and larger chips, `D-SOD-123`,
   SMA, SMB, SMC and SMP. Two neighbours need 0.2 mm or more. That suits JLCPCB for small parts but not next to chips, which need 0.4 to 1.0 mm: check those by eye.
 - **Courtyards and text** changed too. Names already moved by hand on a board (smashed) probably keep their old size and place.
+- **`IC-TSSOP-20-EP`, `IC-VSSOP-8` and `IC-DFN-10-3X3` got longer signal pads (820).** Every old pad centre is inside the new pad, so a track that ended on one stays connected.
+  The pads reach further out, so check the clearances beside them after an update.
 - **`C-1210` lost its dot (778).** If a polarized part sits there, it now has no mark.
 
 ## What Fusion's library update does

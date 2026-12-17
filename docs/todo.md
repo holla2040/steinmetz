@@ -41,6 +41,8 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
   - `IC-SOIC-8`, `IC-SOIC-16`, `IC-SSOP-28`, `IC-TSSOP-28`, `IC-MSOP-8`, `IC-MSOP-10`, `IC-SOIC-14`, `IC-TSSOP-8`,
     `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`, `IC-TQFP-100-12X12`,
     `IC-SOIC-8-EP`, `IC-TSSOP-16-EP`, `IC-TSSOP-20-EP`, `IC-SSOP-24-EP`, `IC-DFN-10-3X3`, `IC-VSSOP-8`
+- [ ] **3D models for the last 14 IC footprints:** `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`,
+  `IC-TQFP-100-12X12`, `IC-SOIC-8-EP`, `IC-TSSOP-16-EP`, `IC-TSSOP-20-EP`, `IC-SSOP-24-EP`, `IC-DFN-10-3X3`, `IC-VSSOP-8`
 
 ## Check
 
@@ -50,5 +52,5 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [ ] **`CPU-PIC32MX795F512L`, pin 86:** named `VREG`, but `VDD` in the datasheet.
 - [ ] **`CODEC-PCM2900`, pin 17:** named `VCCP1L`, but `VCCP1I` in TI's datasheet.
 - [ ] **`IO-SC16IS752`, pin 14:** named `VSS14`, but it is `SDA` in I2C mode.
-- [ ] **`IO-PCA9306`:** its pads are short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm.
-- [ ] **`BATTCHARGER-LTC4079`:** its signal pads are short, 0.45 mm; the datasheet advises 0.70 mm.
+- [x] **`IO-PCA9306`:** its pads were short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm. Done in version 820.
+- [x] **`BATTCHARGER-LTC4079`:** its signal pads were short, 0.45 mm; the datasheet advises 0.70 mm. Done in version 820.
