@@ -7,7 +7,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [ ] **Short pins on every part we change.** Open the symbol and set the pin length to *short*, for the parts below and for every part changed from now on.
   Changing the length moves the point where a wire connects, so a schematic that uses the part needs its wires checked after a library update.
   - **SOIC-8:** `SO08`, `AMP-OPAMP-DUAL`, `OPAMP`, `AMP-LT1167`, `IC-AMP-LM486X`, `ADC-INA219`, `DCDC-ADM660`, `IC-DRIVER-RS485`, `MEMORY-EEPROM`, `MEMORY-SERIALFLASH`,
-    `POWER-MIC2026`, `RTC-DS1337S`, `RTC-MCP7940N`, `SENSOR-CURRENT-CSA-1V`, `SENSOR-TC-MAX31855`, `SENSOR-TEMP-LM75`, `VREG-MIC4681`
+    `POWER-MIC2026`, `RTC-DS1337S`, `RTC-MCP7940N`, `SENSOR-CURRENT-ACS712`, `SENSOR-CURRENT-CSA-1V`, `SENSOR-TC-MAX31855`, `SENSOR-TEMP-LM75`, `VREG-MIC4681`
   - **SOIC-16:** `SO16`, `ADC-MCP3304`, `IC-DRIVER-MAX3232`, `IO-HC4051`, `IO-TPL7407L`
   - **SSOP-28:** `CODEC-PCM2900`, `IC-DRIVER-FT232R`, `IO-MCP23017`
   - **TSSOP-28:** `IO-PCA9685`, `IO-SC16IS752`
@@ -15,13 +15,40 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
   - **MSOP-10:** `ADC-ADS1015`
   - **SOIC-14:** `SO14`, `COMM-MAX13433E`
   - **TSSOP-8:** `MEMORY-SERIALFLASH`, listed under SOIC-8 (same symbol)
+  - **SOIC-20W:** `74*245`
+  - **SOIC-24W:** `MOTOR-A3982`
+  - **SOIC-28W:** `IO-MCP23017`, listed under SSOP-28 (same symbol)
+  - **TSSOP-38:** `ADC-MAX11060`
+  - **SMD-4:** `OPTO-LTV817`
+  - **LQFP-64:** `COMM-FT4232H`
+  - **TQFP-64:** `ADC-ADS130F08`
+  - **TQFP-100:** `CPU-PIC32MX795F512L`
+  - **SOIC-8-EP:** `VREG-LM22674`
+  - **TSSOP-16-EP:** `VREG-LM46002`
+  - **TSSOP-20-EP:** `BATTCHARGER-LTC3106`
+  - **SSOP-24-EP:** `POWER-VNQ5050AK-E`
+  - **DFN-10-3X3:** `BATTCHARGER-LTC4079`
+  - **VSSOP-8:** `IO-PCA9306`
   - **Diodes and LEDs:** every device in the tables of [library-migration.md](library-migration.md)
 
 ## Packages
 
-- [ ] **Update the description field** of the packages changed on 2026-12-16. The eight `IC-` footprints got new descriptions when they were drawn; check the rest.
+- [ ] **Update the description field** of the packages changed on 2026-12-16. The 22 `IC-` footprints got new descriptions when they were drawn; check the rest.
   - `R-0201` to `R-2512`, `C-0201` to `C-1210`, `FUSE-1206`
   - `D-0603`, `D-1005`, `D-DO-15`, `D-DO-35`, `D-DO-41`, `D-LL-34`, `D-SMA-DO214AC`, `D-SMB-DO214AA`, `D-SMC-DO214AB`, `D-SMINI2`, `D-SMP-DO220AA`, `D-SOD-123`, `D-SOD-323`,
     `D-SOD-523`, `D-VMN2`
   - `LED-0603-CHIP`, `LED-0805-CHIP`, `LED-3MM-THRU`
-  - `IC-SOIC-8`, `IC-SOIC-16`, `IC-SSOP-28`, `IC-TSSOP-28`, `IC-MSOP-8`, `IC-MSOP-10`, `IC-SOIC-14`, `IC-TSSOP-8`
+  - `IC-SOIC-8`, `IC-SOIC-16`, `IC-SSOP-28`, `IC-TSSOP-28`, `IC-MSOP-8`, `IC-MSOP-10`, `IC-SOIC-14`, `IC-TSSOP-8`,
+    `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`, `IC-TQFP-100-12X12`,
+    `IC-SOIC-8-EP`, `IC-TSSOP-16-EP`, `IC-TSSOP-20-EP`, `IC-SSOP-24-EP`, `IC-DFN-10-3X3`, `IC-VSSOP-8`
+
+## Check
+
+- [ ] **`COMM-MAX13433E`:** check the pins against Maxim's own datasheet.
+- [ ] **`OPAMP`, pins `ON5` and `NC8`:** pads 5 and 8 are swapped between its SOIC-8 and DIL versions.
+- [ ] **`ADC-ADS130F08`:** check the part number. No datasheet was found under that name; its pins were checked against the ADS130E08.
+- [ ] **`CPU-PIC32MX795F512L`, pin 86:** named `VREG`, but `VDD` in the datasheet.
+- [ ] **`CODEC-PCM2900`, pin 17:** named `VCCP1L`, but `VCCP1I` in TI's datasheet.
+- [ ] **`IO-SC16IS752`, pin 14:** named `VSS14`, but it is `SDA` in I2C mode.
+- [ ] **`IO-PCA9306`:** its pads are short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm.
+- [ ] **`BATTCHARGER-LTC4079`:** its signal pads are short, 0.45 mm; the datasheet advises 0.70 mm.

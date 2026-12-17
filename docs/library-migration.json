@@ -319,6 +319,126 @@
    "libraryVersion": 813,
    "addAngle": 90,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SO20W",
+   "new": "IC-SOIC-20W",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SO24W",
+   "new": "IC-SOIC-24W",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SO28W",
+   "new": "IC-SOIC-28W",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "TSSOP38",
+   "new": "IC-TSSOP-38",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "LTV817",
+   "new": "IC-SMD-4",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "LQFP64-OLD",
+   "new": "IC-LQFP-64-10X10",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SQFP-S-10X10-64",
+   "new": "IC-TQFP-64-10X10",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "TQFP100-12X12-PT",
+   "new": "IC-TQFP-100-12X12",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOIC08",
+   "new": "IC-SOIC-8",
+   "libraryVersion": 818,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "MRA08B",
+   "new": "IC-SOIC-8-EP",
+   "libraryVersion": 819,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "HTSSOP16",
+   "new": "IC-TSSOP-16-EP",
+   "libraryVersion": 819,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "TSSOP20-PAD",
+   "new": "IC-TSSOP-20-EP",
+   "libraryVersion": 819,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "POWERSSO-24",
+   "new": "IC-SSOP-24-EP",
+   "libraryVersion": 819,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DFN10-3X3",
+   "new": "IC-DFN-10-3X3",
+   "libraryVersion": 819,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "PSOP-8",
+   "new": "IC-VSSOP-8",
+   "libraryVersion": 819,
+   "addAngle": 90,
+   "status": "done"
   }
  ],
  "devices": [
@@ -628,10 +748,11 @@
   {
    "old": "IO-MCP23017",
    "new": "IO-MCP23017",
-   "libraryVersion": 810,
+   "libraryVersion": 818,
    "status": "done",
    "versions": {
-    "SS": "-SSOP-28"
+    "SS": "-SSOP-28",
+    "SO": "-SOIC-28W"
    }
   },
   {
@@ -722,6 +843,132 @@
    "status": "done",
    "versions": {
     "": "-SOIC-14"
+   }
+  },
+  {
+   "old": "74*245",
+   "new": "74*245",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "DW": "-SOIC-20W"
+   }
+  },
+  {
+   "old": "MOTOR-A3982",
+   "new": "MOTOR-A3982",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-24W"
+   }
+  },
+  {
+   "old": "ADC-MAX11060",
+   "new": "ADC-MAX11060",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "": "-TSSOP-38"
+   }
+  },
+  {
+   "old": "OPTO-LTV817",
+   "new": "OPTO-LTV817",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "": "-SMD-4"
+   }
+  },
+  {
+   "old": "COMM-FT4232H",
+   "new": "COMM-FT4232H",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "L": "-LQFP-64-10X10"
+   }
+  },
+  {
+   "old": "ADC-ADS130F08",
+   "new": "ADC-ADS130F08",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "": "-TQFP-64-10X10"
+   }
+  },
+  {
+   "old": "CPU-PIC32MX795F512L",
+   "new": "CPU-PIC32MX795F512L",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "PT": "-TQFP-100-12X12"
+   }
+  },
+  {
+   "old": "SENSOR-CURRENT-ACS712",
+   "new": "SENSOR-CURRENT-ACS712",
+   "libraryVersion": 818,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "VREG-LM22674",
+   "new": "VREG-LM22674",
+   "libraryVersion": 819,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8-EP"
+   }
+  },
+  {
+   "old": "VREG-LM46002",
+   "new": "VREG-LM46002",
+   "libraryVersion": 819,
+   "status": "done",
+   "versions": {
+    "": "-TSSOP-16-EP"
+   }
+  },
+  {
+   "old": "BATTCHARGER-LTC3106",
+   "new": "BATTCHARGER-LTC3106",
+   "libraryVersion": 819,
+   "status": "done",
+   "versions": {
+    "": "-TSSOP-20-EP"
+   }
+  },
+  {
+   "old": "POWER-VNQ5050AK-E",
+   "new": "POWER-VNQ5050AK-E",
+   "libraryVersion": 819,
+   "status": "done",
+   "versions": {
+    "": "-SSOP-24-EP"
+   }
+  },
+  {
+   "old": "BATTCHARGER-LTC4079",
+   "new": "BATTCHARGER-LTC4079",
+   "libraryVersion": 819,
+   "status": "done",
+   "versions": {
+    "": "-DFN-10-3X3"
+   }
+  },
+  {
+   "old": "IO-PCA9306",
+   "new": "IO-PCA9306",
+   "libraryVersion": 819,
+   "status": "done",
+   "versions": {
+    "": "-VSSOP-8"
    }
   }
  ],

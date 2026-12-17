@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 813.
+- **Old library:** version 762 or earlier. **Read up to:** version 819.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -59,6 +59,21 @@ ICs are being redrawn one package at a time with pin 1 at the upper left, counti
 | `MSOP10_0.5` | `IC-MSOP-10` | lower left | 90° | Done, 813 |
 | `SO14` | `IC-SOIC-14` | lower left | 90° | Done, 813 |
 | `TSSOP8` | `IC-TSSOP-8` | lower left | 90° | Done, 813 |
+| `SO20W` | `IC-SOIC-20W` | lower left | 90° | Done, 818 |
+| `SO24W` | `IC-SOIC-24W` | lower left | 90° | Done, 818 |
+| `SO28W` | `IC-SOIC-28W` | lower left | 90° | Done, 818 |
+| `TSSOP38` | `IC-TSSOP-38` | lower left | 90° | Done, 818 |
+| `LTV817` | `IC-SMD-4` | lower left | 90° | Done, 818 |
+| `LQFP64-OLD` | `IC-LQFP-64-10X10` | lower left | 90° | Done, 818 |
+| `SQFP-S-10X10-64` | `IC-TQFP-64-10X10` | lower left | 90° | Done, 818 |
+| `TQFP100-12X12-PT` | `IC-TQFP-100-12X12` | lower left | 90° | Done, 818 |
+| `SOIC08` | `IC-SOIC-8` | lower left | 90° | Done, 818 |
+| `MRA08B` | `IC-SOIC-8-EP` | lower left | 90° | Done, 819 |
+| `HTSSOP16` | `IC-TSSOP-16-EP` | lower left | 90° | Done, 819 |
+| `TSSOP20-PAD` | `IC-TSSOP-20-EP` | lower left | 90° | Done, 819 |
+| `POWERSSO-24` | `IC-SSOP-24-EP` | lower left | 90° | Done, 819 |
+| `DFN10-3X3` | `IC-DFN-10-3X3` | lower left | 90° | Done, 819 |
+| `PSOP-8` | `IC-VSSOP-8` | lower left | 90° | Done, 819 |
 | `SOIC127P600X175-8N` | `IC-SOIC-8` | upper left | 0° | Done, 804 |
 
 **Moved to `IC-SOIC-16`, version `-SOIC-16`:** `SO16`, `IO-HC4051`, `IO-TPL7407L` (no version name before), `ADC-MCP3304` (`SO16`) and `IC-DRIVER-MAX3232` (`-SO16`).
@@ -75,18 +90,47 @@ ICs are being redrawn one package at a time with pin 1 at the upper left, counti
 
 **Moved to `IC-TSSOP-8`, version `-TSSOP-8`:** `MEMORY-SERIALFLASH` (`-8-TSSOP`).
 
+**Moved in version 818**, one device per footprint:
+
+| Device | Old version | New version, on the `IC-` footprint of that name |
+|---|---|---|
+| `74*245` | `DW` | `-SOIC-20W` |
+| `MOTOR-A3982` | none | `-SOIC-24W` |
+| `IO-MCP23017` | `SO` | `-SOIC-28W` |
+| `ADC-MAX11060` | none | `-TSSOP-38` |
+| `OPTO-LTV817` | none | `-SMD-4` |
+| `COMM-FT4232H` | `L` | `-LQFP-64-10X10` |
+| `ADC-ADS130F08` | none | `-TQFP-64-10X10` |
+| `CPU-PIC32MX795F512L` | `PT` | `-TQFP-100-12X12` |
+
+**Moved in version 819**, one device per footprint:
+
+| Device | Old version | New version, on the `IC-` footprint of that name |
+|---|---|---|
+| `VREG-LM22674` | none | `-SOIC-8-EP` |
+| `VREG-LM46002` | none | `-TSSOP-16-EP` |
+| `BATTCHARGER-LTC3106` | none | `-TSSOP-20-EP` |
+| `POWER-VNQ5050AK-E` | none | `-SSOP-24-EP` |
+| `BATTCHARGER-LTC4079` | none | `-DFN-10-3X3` |
+| `IO-PCA9306` | none | `-VSSOP-8` |
+
+`IC-TSSOP-16-EP` has TI's recommended signal pads (PWP0016G), because the lead heels hung off the pads of `HTSSOP16`. The pad centres moved 0.1 mm inward.
+The other five keep their old pads; those of `PSOP-8` moved 0.02 mm, to centre them on the origin. `steinmetz migrate` won't stop on any of the six for pad shift.
+
 **Moved to `IC-SOIC-8`, version `-SOIC-8`:**
 
 | Old version | Devices |
 |---|---|
-| none | `SO08`, `SENSOR-CURRENT-CSA-1V`, `DCDC-ADM660`, `SENSOR-TC-MAX31855`, `RTC-MCP7940N`, `VREG-MIC4681`, `POWER-MIC2026` |
+| none | `SO08`, `SENSOR-CURRENT-CSA-1V`, `DCDC-ADM660`, `SENSOR-TC-MAX31855`, `RTC-MCP7940N`, `VREG-MIC4681`, `POWER-MIC2026`, `SENSOR-CURRENT-ACS712` (818) |
 | `-SO08` | `AMP-OPAMP-DUAL` (804), `OPAMP`, `SENSOR-TEMP-LM75`, `MEMORY-EEPROM` |
 | `-SOIC8` | `IC-AMP-LM486X`, `ADC-INA219` |
 | `-S8`, `-8-SOIC`, `-SO8` | `AMP-LT1167`, `MEMORY-SERIALFLASH`, `IC-DRIVER-RS485` |
 
-`SENSOR-CURRENT-ACS712` still uses `SOIC08`, and `IC-DRIVER-RELAY` still uses `SO16`. Both have pads set wider apart. `SO16` already has pin 1 upper left.
+`SENSOR-CURRENT-ACS712` moved from `SOIC08` to `IC-SOIC-8` in version 818. `IC-DRIVER-RELAY` still uses `SO16`, with pads set wider apart. `SO16` already has pin 1 upper left.
 
 - The 90° is worked out from the pad positions, not yet tried on a board.
+- **`steinmetz migrate` will stop on `SO28W` and `SOIC08`.** It allows a pad to move 0.6 mm. The origin of `SO28W` moved 0.635 mm to the centre of the pads, and the pads of
+  `IC-SOIC-8` are 0.61 mm closer in than those of `SOIC08`. It stops after the swap, before the turn, so close without saving. Swap those two by hand.
 - **`steinmetz migrate` can't do the dual op-amp:** it has two symbols. It stops and says so. `RTC-DS1337S` only gets the new footprint name.
 
 ## Name changes
