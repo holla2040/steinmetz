@@ -49,7 +49,8 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **DPAK at JLC:** hendley now shifts the three tested parts 1.0 mm toward the leads, and the preview shows them centred.
 - [x] **The small ones** (done, version 857): `TSOT-23-6`, `SC-70-3`, `SC-70-5`, `SC-70-6`, `SOT-553`; `SOT23-6` merged into `SOT-23-6`, `SOT95P280X100-5N` into `SOT-23-5`. Same layout, 3D models, previewed at JLC.
 - [x] **`SC-70-6` and `SOT-553` pads:** now the makers' land patterns, 0.35 x 1.00 mm (ST) and 0.30 x 0.67 mm (TI). Done in version 858.
-- [ ] **`SOT-23-5` merge:** check the AT24MAC402 and ADR36x package drawings against the makers' own datasheets. Other copies were used.
+- [x] **`SOT-23-5` merge, AT24MAC402:** fits, checked against Atmel's own datasheet (8807E).
+- [ ] **`SOT-23-5` merge, ADR36x:** check the package and pins against Analog Devices' own datasheet. Their site timed out.
 - [ ] **`SOT-23-6` pads:** the rows are 2.34 mm apart; the MT3608 datasheet suggests 2.60 mm. Kept as they were.
 - [ ] **Update the description field** of the packages changed on 2026-12-16. The 22 `IC-` footprints got new descriptions when they were drawn; check the rest.
   - `R-0201` to `R-2512`, `C-0201` to `C-1210`, `FUSE-1206`
@@ -68,12 +69,12 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 
 - [ ] **`COMM-MAX13433E`:** check the pins against Maxim's own datasheet.
 - [x] **`VREG-XL6019-BOOST`:** part number and maker were the LM2596's. Now XL6019E1, XLSEMI, in version 846.
-- [ ] **`VREG-XL6019-BOOST`:** its Newark and Farnell numbers are still the LM2596's. No listing for the XL6019E1 was found at either.
+- [x] **`VREG-XL6019-BOOST`:** its Newark and Farnell numbers were the LM2596's. Now empty, in version 861.
 - [x] **Tab pads with no pin:** `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` (pad 4, now C), `VREG-LM2596` (pad 6, now GND). Done in version 846.
 - [x] **`VREG` in `SOT-223`:** pad 2 had no pin. Now VOUT, along with the tab. Done in version 859.
 - [x] **`VREG` pinouts:** `SOT-223` is wired ground, output, input (1117 types); all the others input, ground, output (78xx types). The device's description says so since version 860.
 - [x] **`SOT-89` tab pad:** 3.3 mm long, was 2.0, to cover the metal under the part. Done in version 846.
-- [ ] **`SOT-89` solder paste:** the opening grew with the pad, to 6.6 mm² over about 4.75 mm² of metal. Consider reducing it.
+- [x] **`SOT-89` solder paste:** two openings on the tab pad, 64 % of the metal, after NXP's drawing. Done in version 861.
 - [ ] **`OPAMP`, pins `ON5` and `NC8`:** pads 5 and 8 are swapped between its SOIC-8 and DIL versions.
 - [ ] **`ADC-ADS130F08`:** check the part number. No datasheet was found under that name; its pins were checked against the ADS130E08.
 - [ ] **`CPU-PIC32MX795F512L`, pin 86:** named `VREG`, but `VDD` in the datasheet.
