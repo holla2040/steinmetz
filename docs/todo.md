@@ -54,7 +54,8 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **`LED` `-3MM-THRU`:** had the order numbers of a surface-mount RGB LED. Now empty. Done in version 862.
 - [x] **`SENSOR-CURRENT-ACS712`:** had no 3D model. Done in version 862.
 - [x] **Silkscreen on the pads** of `SOT-89` and `SOT-223`, and the value text of `FUSE-1206`. Done in version 862.
-- [ ] **`C-POLARIZED`:** no polarity mark on the board. It shares the plain `C` footprints, so it needs its own.
+- [x] **`C-POLARIZED`:** 0402 to 1210 have their own footprints, `C-POL-0402` to `C-POL-1210`, with a + by pad 1. The cans `C-E-3` to `C-E-10` got a + too. Done in version 871.
+- [x] **`C-POLARIZED` 3D models:** all 18 sizes have one, 16 of them new. Done in versions 873 to 888.
 - [ ] **Origin not in the middle of the pads:** `D2PAK-TO263-5` (0.44 mm) and `SOT-89` (0.05 mm). The 3D models and JLCPCB positions need checking after a move.
 - [x] **`IO-PCA9306`:** its pads were short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm. Done in version 820.
 - [x] **`BATTCHARGER-LTC4079`:** its signal pads were short, 0.45 mm; the datasheet advises 0.70 mm. Done in version 820.

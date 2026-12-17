@@ -1498,6 +1498,30 @@
    ],
    "libraryVersion": 862,
    "what": "Value text 0.6096 mm (was 0.762)"
+  },
+  {
+   "device": "C-POLARIZED",
+   "footprints": [
+    "C-POL-0402",
+    "C-POL-0603",
+    "C-POL-0805",
+    "C-POL-1206",
+    "C-POL-1210"
+   ],
+   "libraryVersion": 871,
+   "what": "C-POLARIZED versions -0402 to -1210 keep their names but use these footprints instead of C-0402 to C-1210. Same pads, same places, + on the silkscreen by pad 1."
+  },
+  {
+   "footprints": [
+    "C-E-3",
+    "C-E-4",
+    "C-E-5",
+    "C-E-6",
+    "C-E-8",
+    "C-E-10"
+   ],
+   "libraryVersion": 871,
+   "what": "+ on the silkscreen by the + pad; standard text. Pads unchanged."
   }
  ],
  "pinNames": [
