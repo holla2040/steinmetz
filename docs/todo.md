@@ -43,7 +43,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 
 - [x] **First four SOT footprints** (done, version 837): `SOT-23-3`, `SOT-23-5`, `SOT-23-6`, `SOT-223`. Pin 1 at the lower left with a dot, name below, value above, 3D models, checked at JLC.
 - [x] **The larger ones** (done, version 845): `DPAK-TO252`, `D2PAK-TO263-3`, `D2PAK-TO263-5`, `SOT-89`, and `SOT223` merged into `SOT-223`. Same layout, checked at JLC. Replaced footprints are named `OLD-DO-NOT-USE-*`.
-- [ ] **`D2PAK-TO263-3`:** move its 3D model up 3.5775 mm. By calculation it is that far off, because it was made before the origin moved.
+- [x] **`D2PAK-TO263-3`:** 3D model moved 3.5775 mm onto its pads. Done in version 847. Moving a footprint's origin doesn't move its model.
 - [x] **`D2PAK-TO263-3`:** two lead drawings moved from the bottom silkscreen to the top. Done in version 846.
 - [x] **DPAK at JLC:** hendley now shifts the three tested parts 1.0 mm toward the leads, and the preview shows them centred.
 - [ ] **The other SOT and transistor footprints.** Ask before starting. Craig decided on pin 1 at the **lower left** for SOTs (2026-12-16); names are the plain package name, no `Q-`.
