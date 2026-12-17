@@ -463,6 +463,56 @@
    "libraryVersion": 835,
    "addAngle": 270,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "TO252",
+   "new": "DPAK-TO252",
+   "libraryVersion": 839,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "DPAK",
+   "new": "DPAK-TO252",
+   "libraryVersion": 839,
+   "addAngle": 0,
+   "status": "done",
+   "note": "Pads numbered differently: old 2 (tab) is new 3, old 3 is new 2."
+  },
+  {
+   "kind": "footprint",
+   "old": "D2PAK",
+   "new": "D2PAK-TO263-3",
+   "libraryVersion": 845,
+   "addAngle": 0,
+   "status": "done",
+   "note": "Origin moved 3.5775 mm, from the middle of the tab pad to the middle of all pads."
+  },
+  {
+   "kind": "footprint",
+   "old": "TO263-5",
+   "new": "D2PAK-TO263-5",
+   "libraryVersion": 839,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT89",
+   "new": "SOT-89",
+   "libraryVersion": 839,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOT223",
+   "new": "SOT-223",
+   "libraryVersion": 839,
+   "addAngle": 0,
+   "status": "done"
   }
  ],
  "devices": [
@@ -998,28 +1048,31 @@
   {
    "old": "FET-NCH",
    "new": "FET-NCH",
-   "libraryVersion": 835,
+   "libraryVersion": 839,
    "status": "done",
    "versions": {
-    "-SOT23": "-SOT-23-3"
+    "-SOT23": "-SOT-23-3",
+    "-TO252": "-DPAK-TO252"
    }
   },
   {
    "old": "FET-PCH",
    "new": "FET-PCH",
-   "libraryVersion": 835,
+   "libraryVersion": 839,
    "status": "done",
    "versions": {
-    "-SOT23": "-SOT-23-3"
+    "-SOT23": "-SOT-23-3",
+    "-TO252": "-DPAK-TO252"
    }
   },
   {
    "old": "FET-NCH-DEPLETION",
    "new": "FET-NCH-DEPLETION",
-   "libraryVersion": 835,
+   "libraryVersion": 839,
    "status": "done",
    "versions": {
-    "-SOT23": "-SOT-23-3"
+    "-SOT23": "-SOT-23-3",
+    "-TO252": "-DPAK-TO252"
    }
   },
   {
@@ -1052,10 +1105,12 @@
   {
    "old": "TRANSISTOR_NPN",
    "new": "TRANSISTOR_NPN",
-   "libraryVersion": 835,
+   "libraryVersion": 839,
    "status": "done",
    "versions": {
-    "SOT23-3": "-SOT-23-3"
+    "SOT23-3": "-SOT-23-3",
+    "SOT89": "-SOT-89",
+    "": "-SOT-223"
    }
   },
   {
@@ -1146,6 +1201,43 @@
    "status": "done",
    "versions": {
     "": "-SOT-23-6"
+   }
+  },
+  {
+   "old": "FET-FDD4141",
+   "new": "FET-FDD4141",
+   "libraryVersion": 839,
+   "status": "done",
+   "versions": {
+    "TO252": "-DPAK-TO252"
+   }
+  },
+  {
+   "old": "VREG",
+   "new": "VREG",
+   "libraryVersion": 845,
+   "status": "done",
+   "versions": {
+    "-DPAK": "-DPAK-TO252",
+    "-D2PAK": "-D2PAK-TO263-3"
+   }
+  },
+  {
+   "old": "VREG-LM2596",
+   "new": "VREG-LM2596",
+   "libraryVersion": 839,
+   "status": "done",
+   "versions": {
+    "S": "-D2PAK-TO263-5"
+   }
+  },
+  {
+   "old": "VREG-XL6019-BOOST",
+   "new": "VREG-XL6019-BOOST",
+   "libraryVersion": 839,
+   "status": "done",
+   "versions": {
+    "-TO263-5": "-D2PAK-TO263-5"
    }
   }
  ],

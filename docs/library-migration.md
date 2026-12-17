@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 837.
+- **Old library:** version 762 or earlier. **Read up to:** version 845.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -156,6 +156,22 @@ SOT footprints have pin 1 at the **lower left** at 0°, counting right, with a d
 | `-SOT-23-6` | none | `VREG-MT3608` |
 
 `VREG-SOT23-3` `-MCP1525` keeps its version name, which is a part number; it only gets the new footprint name.
+
+**DPAK, D2PAK, SOT-89 and SOT-223, version 839.** Pin 1 was already at the lower left, so no turn. They got the same dot and text.
+
+| Old footprint | New footprint | Old version → new version |
+|---|---|---|
+| `TO252` | `DPAK-TO252` | `FET-NCH`, `FET-PCH`, `FET-NCH-DEPLETION` `-TO252`, `FET-FDD4141` `TO252` → `-DPAK-TO252` |
+| `DPAK` | `DPAK-TO252` | `VREG` `-DPAK` → `-DPAK-TO252` |
+| `D2PAK` | `D2PAK-TO263-3` | `VREG` `-D2PAK` → `-D2PAK-TO263-3` |
+| `TO263-5` | `D2PAK-TO263-5` | `VREG-LM2596` `S`, `VREG-XL6019-BOOST` `-TO263-5` → `-D2PAK-TO263-5` |
+| `SOT89` | `SOT-89` | `TRANSISTOR_NPN` `SOT89` → `-SOT-89` |
+| `SOT223` | `SOT-223` | `TRANSISTOR_NPN` none → `-SOT-223` |
+
+- **`DPAK` and `DPAK-TO252` number their pads differently.** The tab was pad 2 and is now 3; the right lead was 3 and is now 2. `VREG`'s pins were re-matched, so each signal stays on the same lead.
+- **`D2PAK-TO263-3` has a new origin (845),** 3.58 mm from the old one, in the middle of the pads. An updated part lands 3.58 mm out until it is moved back. `steinmetz migrate` allows 0.6 mm, so it
+  should stop there. Not tried on a board.
+- **Replaced footprints are now called `OLD-DO-NOT-USE-<old name>`** in the library (840), the ICs' too. Old boards keep the old names.
 
 ## Name changes
 

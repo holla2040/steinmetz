@@ -800,7 +800,9 @@ contain parentheses.
 An old footprint with pin 1 at the lower left gets redrawn that way, under a new name, and its part on an old board turns by +90.
 **SOTs: pin 1 at the lower left at 0 degrees,** counting right, with a filled silkscreen dot (0.2 mm radius) to the left of pad 1 and no "1". The **name goes below** the part, near pin 1, and the
 value above, in the standard size. `footprint_text.py` puts the name on top, so set the two positions after it and don't run it on them again. Footprint names are the plain package name:
-`SOT-23-3`, `SOT-23-5`, `SOT-23-6`, `SOT-223`. Ask before changing any other SOT or transistor footprint (`docs/todo.md`).
+`SOT-23-3`, `SOT-23-5`, `SOT-23-6`, `SOT-89`, `SOT-223`. DPAK and D2PAK follow the same layout, named `DPAK-TO252`, `D2PAK-TO263-3` and `D2PAK-TO263-5`. Ask before changing any other SOT or transistor footprint (`docs/todo.md`).
+**The origin goes in the middle of the pads,** tab included; the placement file sends it as the part's position. To move a footprint's contents, show all its layers and use `GROUP ALL;` then
+`MOVE (> 0 0) (x y);`. Setting line end points through the API lost three lines. A 3D model made before the move must be checked again.
 **Never turn an IC footprint to suit JLC.** JLC's angle goes with the part number: two parts in `IC-TSSOP-28` need 0 and 270. hendley holds those corrections and lists the parts nobody has seen in
 the placement preview yet. Check a new part there at 0 and 90 degrees: `docs/jlc-placement-check.md`.
 
@@ -848,7 +850,7 @@ one keeps it.
 - *Copy of a model in the hub:* `menu -Name <PKG> -Type DataItem -Text 'Attach Copy of Existing 3D Model'`, pick the file, and
   in the Save dialog use `type` to give the copy a name the library doesn't have yet. No 3D editor opens.
 - *Switch a device to another model:* `EDIT '<DEV>.dev';`, then in the Variants panel the row's `...` button and
-  `invoke -Name 'Replace Package'`. Search the dialog for the footprint, check that its preview names the right footprint
+  `invoke -Name 'Replace Package'`. Search the dialog for the 3D model's name (it can differ from the footprint's), click its row, check that its preview names the right footprint
   **and** 3D model, and press OK. Pins and attributes stayed as they were; check them anyway.
 - *Remove an unused model:* can't be done safely. See the tools above.
 

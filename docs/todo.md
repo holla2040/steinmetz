@@ -33,16 +33,22 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
     `PROTECTION-DUAL-AZ23CXXX`, `SENSOR-TEMP-MCP970X`, `SENSOR-HALLEFFECT-DRV5053`
   - **SOT-23-5:** `VREG-ENABLE`, `DCDC-TPS61040`, `VREG-MCP73831`
   - **SOT-23-6:** `VREG-MT3608`
-  - **SOT-223:** `VREG`
+  - **SOT-223:** `VREG`, `TRANSISTOR_NPN`
+  - **SOT-89:** `TRANSISTOR_NPN`
+  - **DPAK:** `FET-NCH`, `FET-PCH`, `FET-NCH-DEPLETION`, `FET-FDD4141`, `VREG`
+  - **D2PAK:** `VREG`, `VREG-LM2596`, `VREG-XL6019-BOOST`
   - **Diodes and LEDs:** every device in the tables of [library-migration.md](library-migration.md)
 
 ## Packages
 
 - [x] **First four SOT footprints** (done, version 837): `SOT-23-3`, `SOT-23-5`, `SOT-23-6`, `SOT-223`. Pin 1 at the lower left with a dot, name below, value above, 3D models, checked at JLC.
+- [x] **The larger ones** (done, version 845): `DPAK-TO252`, `D2PAK-TO263-3`, `D2PAK-TO263-5`, `SOT-89`, and `SOT223` merged into `SOT-223`. Same layout, checked at JLC. Replaced footprints are named `OLD-DO-NOT-USE-*`.
+- [ ] **`D2PAK-TO263-3`:** check its 3D model, which was made before the origin moved 3.58 mm. One lead is drawn on the bottom silkscreen (layer 22) instead of the top.
+- [ ] **DPAK at JLC:** parts sit 1.0 mm toward the tab in the preview. Craig to decide whether hendley gets position corrections by part number.
 - [ ] **The other SOT and transistor footprints.** Ask before starting. Craig decided on pin 1 at the **lower left** for SOTs (2026-12-16); names are the plain package name, no `Q-`.
-  - Lower left now: `SOT23-6`, `TSOT23-6`, `SOT95P280X100-5N`, `SOT223`, `SOT89`, `SC70-5L`, `SOT-323-6L`, `DRL_R-PDSO-N5`, `DPAK`, `TO252`, `D2PAK`, `TO263-5`
+  - Lower left now: `SOT23-6`, `TSOT23-6`, `SOT95P280X100-5N`, `SC70-5L`, `SOT-323-6L`, `DRL_R-PDSO-N5`
   - Pin 1 at the top centre now: `SOT-323`
-  - Check for duplicates first: `SOT-223` and `SOT223`, `DPAK` and `TO252`, `SOT-23-5` and `SOT95P280X100-5N`, `SOT-23-6` and `SOT23-6`
+  - Check for duplicates first: `SOT-23-5` and `SOT95P280X100-5N`, `SOT-23-6` and `SOT23-6`
 - [ ] **`SOT-23-6` pads:** the rows are 2.34 mm apart; the MT3608 datasheet suggests 2.60 mm. Kept as they were.
 - [ ] **Update the description field** of the packages changed on 2026-12-16. The 22 `IC-` footprints got new descriptions when they were drawn; check the rest.
   - `R-0201` to `R-2512`, `C-0201` to `C-1210`, `FUSE-1206`
@@ -52,13 +58,16 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
   - `IC-SOIC-8`, `IC-SOIC-16`, `IC-SSOP-28`, `IC-TSSOP-28`, `IC-MSOP-8`, `IC-MSOP-10`, `IC-SOIC-14`, `IC-TSSOP-8`,
     `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`, `IC-TQFP-100-12X12`,
     `IC-SOIC-8-EP`, `IC-TSSOP-16-EP`, `IC-TSSOP-20-EP`, `IC-SSOP-24-EP`, `IC-DFN-10-3X3`, `IC-VSSOP-8`
-  - `SOT-23-3`, `SOT-23-5`, `SOT-223`
+  - `SOT-23-3`, `SOT-23-5`, `SOT-223`, `SOT-89`, `DPAK-TO252`, `D2PAK-TO263-3`, `D2PAK-TO263-5`
 - [x] **3D models for the last 14 IC footprints** (done, version 834): `IC-SOIC-20W`, `IC-SOIC-24W`, `IC-SOIC-28W`, `IC-TSSOP-38`, `IC-SMD-4`, `IC-LQFP-64-10X10`, `IC-TQFP-64-10X10`,
   `IC-TQFP-100-12X12`, `IC-SOIC-8-EP`, `IC-TSSOP-16-EP`, `IC-TSSOP-20-EP`, `IC-SSOP-24-EP`, `IC-DFN-10-3X3`, `IC-VSSOP-8`
 
 ## Check
 
 - [ ] **`COMM-MAX13433E`:** check the pins against Maxim's own datasheet.
+- [ ] **`VREG-XL6019-BOOST`:** its part number attribute is the LM2596's, `LM2596S-ADJ/NOPB`.
+- [ ] **Tab pads with no pin:** `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` (pad 4), `VREG-LM2596` (pad 6).
+- [ ] **`SOT-89` tab pad:** 2.0 mm long, but the metal under the part is about 2.75 mm.
 - [ ] **`OPAMP`, pins `ON5` and `NC8`:** pads 5 and 8 are swapped between its SOIC-8 and DIL versions.
 - [ ] **`ADC-ADS130F08`:** check the part number. No datasheet was found under that name; its pins were checked against the ADS130E08.
 - [ ] **`CPU-PIC32MX795F512L`, pin 86:** named `VREG`, but `VDD` in the datasheet.

@@ -179,4 +179,22 @@ Their result says nothing certain about the originals, and they differ electrica
 
 A `SOT-23-6` part fits its pads half a turn out too, so check its pin 1 mark.
 
+**The larger transistor and regulator footprints,** 2026-12-16. Boards `steinmetz-jlc-power-test` (no corrections) and `steinmetz-jlc-power-test-2` (corrections in): all face the right way at 0° and 90°.
+
+| Footprint | Part | Correction | Off toward the tab |
+|---|---|---|---|
+| `DPAK-TO252` | AOD4184A, C99124 | 90 | 1.0 mm |
+| `DPAK-TO252` | AOD403, C28969 | 90 | 1.0 mm |
+| `DPAK-TO252` | L78M05CDT-TR, C55509 | 0 | 1.0 mm |
+| `D2PAK-TO263-3` | L7805CD2T-TR, C15077 | 90 | 1.2 mm |
+| `D2PAK-TO263-5` | LM2596S-5.0, C347421 | 270 | 0.7 mm |
+| `D2PAK-TO263-5` | XL6019E1, C73018 | 90 | 0.5 mm |
+| `SOT-89` | 2SD882, C842818 | 270 | 0.4 mm |
+| `SOT-223` | BCP56-16-TP, C668878 | 270 | 0 |
+
+- **Parts in one footprint need different corrections,** even 180° apart.
+- **On the three DPAKs the leads only just touch their pads, or stop up to 0.2 mm short.** Our footprint is centred on its pads, so the difference is in where JLC centres the part. hendley can't correct a position.
+  Check it under DFM Analysis after ordering.
+- **A footprint's origin must be in the middle of its pads.** `D2PAK` had it on the tab, and the part came out 4.9 mm off.
+
 Add a row for each new footprint or part number checked.
