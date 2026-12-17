@@ -193,8 +193,9 @@ A `SOT-23-6` part fits its pads half a turn out too, so check its pin 1 mark.
 | `SOT-223` | BCP56-16-TP, C668878 | 270 | 0 |
 
 - **Parts in one footprint need different corrections,** even 180° apart.
-- **On the three DPAKs the leads only just touch their pads, or stop up to 0.2 mm short.** Our footprint is centred on its pads, so the difference is in where JLC centres the part. hendley can't correct a position.
-  Check it under DFM Analysis after ordering.
+- **The three DPAKs were 1.0 mm out,** with the leads just touching their pads or up to 0.2 mm short. Our footprint is centred on its pads, so the difference is in where JLC centres the part. hendley now shifts these
+  part numbers 1.0 mm toward the leads. Uploaded a third time with that in: centred, every lead 0.8 to 1.05 mm onto its 1.6 mm pad. hendley doesn't shift parts on the bottom side.
+  The preview can't prove the real placement: check DFM Analysis after ordering.
 - **A footprint's origin must be in the middle of its pads.** `D2PAK` had it on the tab, and the part came out 4.9 mm off.
 
 Add a row for each new footprint or part number checked.

@@ -43,8 +43,9 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 
 - [x] **First four SOT footprints** (done, version 837): `SOT-23-3`, `SOT-23-5`, `SOT-23-6`, `SOT-223`. Pin 1 at the lower left with a dot, name below, value above, 3D models, checked at JLC.
 - [x] **The larger ones** (done, version 845): `DPAK-TO252`, `D2PAK-TO263-3`, `D2PAK-TO263-5`, `SOT-89`, and `SOT223` merged into `SOT-223`. Same layout, checked at JLC. Replaced footprints are named `OLD-DO-NOT-USE-*`.
-- [ ] **`D2PAK-TO263-3`:** check its 3D model, which was made before the origin moved 3.58 mm. One lead is drawn on the bottom silkscreen (layer 22) instead of the top.
-- [ ] **DPAK at JLC:** parts sit 1.0 mm toward the tab in the preview. Craig to decide whether hendley gets position corrections by part number.
+- [ ] **`D2PAK-TO263-3`:** move its 3D model up 3.5775 mm. By calculation it is that far off, because it was made before the origin moved.
+- [x] **`D2PAK-TO263-3`:** two lead drawings moved from the bottom silkscreen to the top. Done in version 846.
+- [x] **DPAK at JLC:** hendley now shifts the three tested parts 1.0 mm toward the leads, and the preview shows them centred.
 - [ ] **The other SOT and transistor footprints.** Ask before starting. Craig decided on pin 1 at the **lower left** for SOTs (2026-12-16); names are the plain package name, no `Q-`.
   - Lower left now: `SOT23-6`, `TSOT23-6`, `SOT95P280X100-5N`, `SC70-5L`, `SOT-323-6L`, `DRL_R-PDSO-N5`
   - Pin 1 at the top centre now: `SOT-323`
@@ -65,9 +66,12 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 ## Check
 
 - [ ] **`COMM-MAX13433E`:** check the pins against Maxim's own datasheet.
-- [ ] **`VREG-XL6019-BOOST`:** its part number attribute is the LM2596's, `LM2596S-ADJ/NOPB`.
-- [ ] **Tab pads with no pin:** `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` (pad 4), `VREG-LM2596` (pad 6).
-- [ ] **`SOT-89` tab pad:** 2.0 mm long, but the metal under the part is about 2.75 mm.
+- [x] **`VREG-XL6019-BOOST`:** part number and maker were the LM2596's. Now XL6019E1, XLSEMI, in version 846.
+- [ ] **`VREG-XL6019-BOOST`:** its Newark and Farnell numbers are still the LM2596's. No listing for the XL6019E1 was found at either.
+- [x] **Tab pads with no pin:** `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` (pad 4, now C), `VREG-LM2596` (pad 6, now GND). Done in version 846.
+- [ ] **`VREG` in `SOT-223`:** pad 2 has no pin; VOUT is on the tab only.
+- [x] **`SOT-89` tab pad:** 3.3 mm long, was 2.0, to cover the metal under the part. Done in version 846.
+- [ ] **`SOT-89` solder paste:** the opening grew with the pad, to 6.6 mm² over about 4.75 mm² of metal. Consider reducing it.
 - [ ] **`OPAMP`, pins `ON5` and `NC8`:** pads 5 and 8 are swapped between its SOIC-8 and DIL versions.
 - [ ] **`ADC-ADS130F08`:** check the part number. No datasheet was found under that name; its pins were checked against the ADS130E08.
 - [ ] **`CPU-PIC32MX795F512L`, pin 86:** named `VREG`, but `VDD` in the datasheet.

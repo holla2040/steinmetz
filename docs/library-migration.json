@@ -1334,6 +1334,13 @@
    ],
    "libraryVersion": 835,
    "what": "Pin 1 dot on the silkscreen; standard text, name below the part and value above. Pads unchanged."
+  },
+  {
+   "footprints": [
+    "SOT-89"
+   ],
+   "libraryVersion": 846,
+   "what": "Tab pad 4 is 2.0 x 3.3 mm (was 2.0 x 2.0), longer toward pad 2. Its centre moved 0.65 mm."
   }
  ]
 }
