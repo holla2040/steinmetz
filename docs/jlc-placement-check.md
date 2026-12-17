@@ -136,4 +136,23 @@ For ICs, JLC's pink mark is a dot beside pin 1. "Correction" is what hendley mus
   **Two parts in the same footprint need different corrections.** So JLC's angle does belong to the part number, and a footprint's correction is only a first guess for a new part.
   The 270s are worked out from this preview, not uploaded again.
 
+**MSOP, SOIC-14 and TSSOP-8,** board `steinmetz-jlc-m4-test`, 2026-12-16, same method. JLC's pin 1 was at the bottom left on every part it placed:
+
+| Footprint | Part | Correction |
+|---|---|---|
+| `IC-MSOP-8` | TMP75AIDGKR, C105258 | 270 |
+| `IC-MSOP-8` | INA225AIDGKR, C485974 | 270 |
+| `IC-MSOP-8` | DS1339AU+T, C3304599 | not seen: out of stock |
+| `IC-MSOP-8` | DS1339U-33+T&R, C98455 | 270 |
+| `IC-MSOP-10` | ADS1015IDGSR, C193969 | 270 |
+| `IC-SOIC-14` | LM324DR, C7943 | 270 |
+| `IC-SOIC-14` | MAX13433EESD+T, C140862 | not seen: out of stock |
+| `IC-SOIC-14` | MAX13433EIM/TR (HGSEMI), C7432173 | 270 |
+| `IC-TSSOP-8` | CAT25256YI-GT3, C233782 | 270 |
+
+**Confirmed:** uploaded a second time with 270 added, and all seven placed parts were right at 0° and 90°.
+
+JLC leaves a part that is out of stock off the preview, so it can't be checked until it's back. C98455 and C7432173 were tested in place of the two that were missing.
+Their result says nothing certain about the originals, and they differ electrically: check the datasheets before using one as a replacement.
+
 Add a row for each new footprint or part number checked.

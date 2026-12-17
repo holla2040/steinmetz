@@ -279,6 +279,46 @@
    "libraryVersion": 810,
    "addAngle": 90,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "MSOP8",
+   "new": "IC-MSOP-8",
+   "libraryVersion": 813,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "MSOP8-3MMX3MM",
+   "new": "IC-MSOP-8",
+   "libraryVersion": 813,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "MSOP10_0.5",
+   "new": "IC-MSOP-10",
+   "libraryVersion": 813,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SO14",
+   "new": "IC-SOIC-14",
+   "libraryVersion": 813,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "TSSOP8",
+   "new": "IC-TSSOP-8",
+   "libraryVersion": 813,
+   "addAngle": 90,
+   "status": "done"
   }
  ],
  "devices": [
@@ -515,10 +555,11 @@
   {
    "old": "MEMORY-SERIALFLASH",
    "new": "MEMORY-SERIALFLASH",
-   "libraryVersion": 806,
+   "libraryVersion": 813,
    "status": "done",
    "versions": {
-    "-8-SOIC": "-SOIC-8"
+    "-8-SOIC": "-SOIC-8",
+    "-8-TSSOP": "-TSSOP-8"
    }
   },
   {
@@ -627,6 +668,60 @@
    "status": "done",
    "versions": {
     "-TSSOP28": "-TSSOP-28"
+   }
+  },
+  {
+   "old": "RTC-DS1339A",
+   "new": "RTC-DS1339A",
+   "libraryVersion": 813,
+   "status": "done",
+   "versions": {
+    "": "-MSOP-8"
+   }
+  },
+  {
+   "old": "SENSOR-TEMP-TMP75",
+   "new": "SENSOR-TEMP-TMP75",
+   "libraryVersion": 813,
+   "status": "done",
+   "versions": {
+    "DGK": "-MSOP-8"
+   }
+  },
+  {
+   "old": "AMP-INA225",
+   "new": "AMP-INA225",
+   "libraryVersion": 813,
+   "status": "done",
+   "versions": {
+    "": "-MSOP-8"
+   }
+  },
+  {
+   "old": "ADC-ADS1015",
+   "new": "ADC-ADS1015",
+   "libraryVersion": 813,
+   "status": "done",
+   "versions": {
+    "-MSOP10": "-MSOP-10"
+   }
+  },
+  {
+   "old": "SO14",
+   "new": "SO14",
+   "libraryVersion": 813,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-14"
+   }
+  },
+  {
+   "old": "COMM-MAX13433E",
+   "new": "COMM-MAX13433E",
+   "libraryVersion": 813,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-14"
    }
   }
  ],
