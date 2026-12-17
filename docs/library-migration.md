@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 891.
+- **Old library:** version 762 or earlier. **Read up to:** version 895.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -238,6 +238,7 @@ Pad centres moved by 0.025 and 0.065 mm.
 - **`IC-TSSOP-20-EP`, `IC-VSSOP-8` and `IC-DFN-10-3X3` got longer signal pads (820).** Every old pad centre is inside the new pad, so a track that ended on one stays connected.
   The pads reach further out, so check the clearances beside them after an update.
 - **`C-1210` lost its dot (778).** If a polarized part sits there as a plain `C`, it has no mark: use `C-POLARIZED`.
+- **`D2PAK-TO263-5` and `SOT-89` have their origin in the middle of the pads (893).** An updated `D2PAK-TO263-5` lands 0.437 mm toward its leads, and a `SOT-89` 0.05 mm toward its tab. Move them back, or check the tracks.
 - **Pins are short (864, 865).** On 85 symbols the wire's connection point is 2.54 mm closer to the body, so check the wires of an updated schematic. What an update does with them hasn't been tried.
 - **Pin names (862 to 870).** Same pads, new names:
 

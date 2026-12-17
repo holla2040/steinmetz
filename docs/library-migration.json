@@ -1540,6 +1540,20 @@
    ],
    "libraryVersion": 871,
    "what": "+ on the silkscreen by the + pad; standard text. Pads unchanged."
+  },
+  {
+   "footprints": [
+    "D2PAK-TO263-5"
+   ],
+   "libraryVersion": 893,
+   "what": "Origin moved 0.43715 mm toward the tab, to the middle of the pads. An updated part lands 0.437 mm toward the leads until it is moved back."
+  },
+  {
+   "footprints": [
+    "SOT-89"
+   ],
+   "libraryVersion": 893,
+   "what": "Origin moved 0.05 mm toward the leads, to the middle of the pads. An updated part lands 0.05 mm toward the tab."
   }
  ],
  "pinNames": [

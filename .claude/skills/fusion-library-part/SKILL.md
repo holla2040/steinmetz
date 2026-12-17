@@ -500,10 +500,22 @@ top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI gu
 - `commandDefinitions.itemById("PackageGenerator")` must exist. If not, the
   `ElectronicsPackageGenerator` add-in is off: stop and ask the user to start it (Shift+S). It
   had been turned off here. Don't change add-in settings yourself.
-- The library is the active tab and saved. Fusion must already have foreground focus.
-  The terminal takes focus whenever the user types in it, so run `-Do wait` in the background, ask them to click
-  once on an empty part of the canvas, and carry on when it returns.
-- Find things by searching, never by scrolling: `-Do search` for the Content Manager. To learn which folder a
+- The library is the active tab and saved.
+- **Bring Fusion to the front yourself. Never ask the user to click on it, and don't sit in a long `-Do wait`:** every reply they type puts the
+  terminal in front again. Say in one line that you're taking the mouse, run this in PowerShell, do the job, and say when it's done:
+  ```powershell
+  Add-Type 'using System;using System.Runtime.InteropServices;public static class F{[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();}'
+  $p=Get-Process Fusion360 | ? MainWindowHandle -ne 0 | select -First 1; $h=$p.MainWindowHandle
+  [void][F]::SetForegroundWindow($h); Start-Sleep -m 400
+  if([F]::GetForegroundWindow() -ne $h){ [void](New-Object -ComObject WScript.Shell).AppActivate($p.Id); Start-Sleep -m 400 }
+  if([F]::GetForegroundWindow() -eq $h){'front'}else{'refused'; exit 1}
+  ```
+  Run it again before each group of clicks. If it says `refused`, tell the user at once.
+- **The Content Manager's search box: click in it, wait 1 second, then type.** Without the wait the letters miss the box, and Fusion runs them as
+  shortcuts: they once started the PTH Pad Array tool on an open footprint. Before typing, check that the focused UI Automation element is an Edit whose id contains
+  `ContentManager`. Don't send Ctrl+A, which throws the cursor out of the box; clear an old search with the box's own x. Do the click, the wait and
+  the typing in one script. `fusion-ui.ps1 -Do search` waits only 0.6 s and sends Ctrl+A, and failed this way on 2026-12-17.
+- Find things by searching, never by scrolling. To learn which folder a
   file is in, ask the user to type its name in the data panel's search box; its card says "Stored in".
   Fusion's file pickers have no search.
 - `shot` refuses if another app covers Fusion, so that it can't photograph the user's other windows. If
@@ -513,7 +525,7 @@ top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI gu
 
 **Sequence.** After each action run `wins`, and look at a screenshot before the next one.
 Coordinates differ every time: take them from that screenshot, never from this file.
-1. Open the Content Manager's Footprints tab, `search -Text <PKG>`, then `menu -Name <PKG> -Type DataItem -Text 'Create New 3D Model'`. On another tab the search finds no footprint.
+1. Open the Content Manager's Footprints tab, search for `<PKG>` (click, wait 1 second, type: see above), then `menu -Name <PKG> -Type DataItem -Text 'Create New 3D Model'`. On another tab the search finds no footprint.
 2. A Save dialog opens. **Save 3D packages in the 3D model
    folder from the local settings**, unless the user names another place. Never in a project's top
    level, and not in the folder the dialog defaults to. Open the list with
@@ -846,7 +858,8 @@ one keeps it.
 - *New model:* step 6, one footprint at a time. Where the Package Generator has no type, or for a family of similar parts, draw it instead:
   `model_ui.sh start NAME`, look at the Save dialog, `model_ui.sh save NAME`, `package_model.py NAME '{...}'`, look at the picture, `model_ui.sh finish NAME`.
   After the first one, `ref` and `same` check the folder of the next ones by themselves, so several can run in a row. Opening a footprint with `EDIT` scrolls the
-  list to it and marks it with ` *` or `*`: no search needed. Ask the user to leave Fusion in front and keep off the mouse.
+  list to it and marks it with ` *` or `*`: no search needed. If `start` can't find the
+  row, it is hidden just above the list: scroll up two notches. Bring Fusion to the front yourself (step 6) and ask the user to keep off the mouse.
 - *Copy of a model in the hub:* `menu -Name <PKG> -Type DataItem -Text 'Attach Copy of Existing 3D Model'`, pick the file, and
   in the Save dialog use `type` to give the copy a name the library doesn't have yet. No 3D editor opens.
 - *Switch a device to another model:* `EDIT '<DEV>.dev';`, then in the Variants panel the row's `...` button and
