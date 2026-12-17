@@ -71,6 +71,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [ ] **`VREG-XL6019-BOOST`:** its Newark and Farnell numbers are still the LM2596's. No listing for the XL6019E1 was found at either.
 - [x] **Tab pads with no pin:** `TRANSISTOR_NPN` in `SOT-89` and `SOT-223` (pad 4, now C), `VREG-LM2596` (pad 6, now GND). Done in version 846.
 - [x] **`VREG` in `SOT-223`:** pad 2 had no pin. Now VOUT, along with the tab. Done in version 859.
+- [x] **`VREG` pinouts:** `SOT-223` is wired ground, output, input (1117 types); all the others input, ground, output (78xx types). The device's description says so since version 860.
 - [x] **`SOT-89` tab pad:** 3.3 mm long, was 2.0, to cover the metal under the part. Done in version 846.
 - [ ] **`SOT-89` solder paste:** the opening grew with the pad, to 6.6 mm² over about 4.75 mm² of metal. Consider reducing it.
 - [ ] **`OPAMP`, pins `ON5` and `NC8`:** pads 5 and 8 are swapped between its SOIC-8 and DIL versions.
