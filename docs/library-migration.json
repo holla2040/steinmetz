@@ -199,6 +199,62 @@
    "libraryVersion": 799,
    "addAngle": 0,
    "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOIC127P600X175-8N",
+   "new": "IC-SOIC-8",
+   "libraryVersion": 804,
+   "addAngle": 0,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SO08",
+   "new": "IC-SOIC-8",
+   "libraryVersion": 804,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SO-08",
+   "new": "IC-SOIC-8",
+   "libraryVersion": 806,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOP08",
+   "new": "IC-SOIC-8",
+   "libraryVersion": 806,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "SOIC8",
+   "new": "IC-SOIC-8",
+   "libraryVersion": 806,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "IC-SO8",
+   "new": "IC-SOIC-8",
+   "libraryVersion": 806,
+   "addAngle": 90,
+   "status": "done"
+  },
+  {
+   "kind": "footprint",
+   "old": "IC-SO16",
+   "new": "IC-SOIC-16",
+   "libraryVersion": 808,
+   "addAngle": 90,
+   "status": "done"
   }
  ],
  "devices": [
@@ -313,6 +369,195 @@
     "-0603": "-0603-CHIP",
     "-0805": "-0805-CHIP",
     "-3MM-0.1": "-3MM-THRU"
+   }
+  },
+  {
+   "old": "AMP-OPAMP-DUAL",
+   "new": "AMP-OPAMP-DUAL",
+   "libraryVersion": 804,
+   "status": "done",
+   "versions": {
+    "-SO08": "-SOIC-8"
+   }
+  },
+  {
+   "old": "SO08",
+   "new": "SO08",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "SENSOR-CURRENT-CSA-1V",
+   "new": "SENSOR-CURRENT-CSA-1V",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "DCDC-ADM660",
+   "new": "DCDC-ADM660",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "SENSOR-TC-MAX31855",
+   "new": "SENSOR-TC-MAX31855",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "RTC-MCP7940N",
+   "new": "RTC-MCP7940N",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "VREG-MIC4681",
+   "new": "VREG-MIC4681",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "POWER-MIC2026",
+   "new": "POWER-MIC2026",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-8"
+   }
+  },
+  {
+   "old": "OPAMP",
+   "new": "OPAMP",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-SO08": "-SOIC-8"
+   }
+  },
+  {
+   "old": "AMP-LT1167",
+   "new": "AMP-LT1167",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-S8": "-SOIC-8"
+   }
+  },
+  {
+   "old": "SENSOR-TEMP-LM75",
+   "new": "SENSOR-TEMP-LM75",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-SO08": "-SOIC-8"
+   }
+  },
+  {
+   "old": "MEMORY-EEPROM",
+   "new": "MEMORY-EEPROM",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-SO08": "-SOIC-8"
+   }
+  },
+  {
+   "old": "IC-AMP-LM486X",
+   "new": "IC-AMP-LM486X",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-SOIC8": "-SOIC-8"
+   }
+  },
+  {
+   "old": "MEMORY-SERIALFLASH",
+   "new": "MEMORY-SERIALFLASH",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-8-SOIC": "-SOIC-8"
+   }
+  },
+  {
+   "old": "ADC-INA219",
+   "new": "ADC-INA219",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-SOIC8": "-SOIC-8"
+   }
+  },
+  {
+   "old": "IC-DRIVER-RS485",
+   "new": "IC-DRIVER-RS485",
+   "libraryVersion": 806,
+   "status": "done",
+   "versions": {
+    "-SO8": "-SOIC-8"
+   }
+  },
+  {
+   "old": "SO16",
+   "new": "SO16",
+   "libraryVersion": 808,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-16"
+   }
+  },
+  {
+   "old": "IO-HC4051",
+   "new": "IO-HC4051",
+   "libraryVersion": 808,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-16"
+   }
+  },
+  {
+   "old": "IO-TPL7407L",
+   "new": "IO-TPL7407L",
+   "libraryVersion": 808,
+   "status": "done",
+   "versions": {
+    "": "-SOIC-16"
+   }
+  },
+  {
+   "old": "ADC-MCP3304",
+   "new": "ADC-MCP3304",
+   "libraryVersion": 808,
+   "status": "done",
+   "versions": {
+    "SO16": "-SOIC-16"
+   }
+  },
+  {
+   "old": "IC-DRIVER-MAX3232",
+   "new": "IC-DRIVER-MAX3232",
+   "libraryVersion": 808,
+   "status": "done",
+   "versions": {
+    "-SO16": "-SOIC-16"
    }
   }
  ],

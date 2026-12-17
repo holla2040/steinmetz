@@ -218,7 +218,7 @@ neighbours by hand.
   in the CPL.
 - **Polarity:** mark it on the silkscreen. JLC reads it from there.
 - **Rotation:** some library footprints sit at a different zero angle from JLC's. hendley keeps the corrections in
-  `data/cpl-rotations.json` and applies them in `hendley pcba`. Corrections found so far:
+  `data/cpl-rotations/jlcpcb.json` and applies them in `hendley pcba`. Corrections found so far:
 
 | Footprint | Part | Add (counterclockwise) |
 |---|---|---|
@@ -263,7 +263,7 @@ the board. An ERC is meaningful when:
 
 Compared 2026-12-16 with [ThomsonLint](https://github.com/holla2040/ThomsonLint) (`docs/AI_Hardware_Design_Review_KnowledgeBase.md`,
 appendix G, and `ontology/ontology.json`) and hendley (`docs/api-reference.md`, transcribed from JLC's API documents, and
-`data/cpl-rotations.json`). ThomsonLint's figures are for any fabricator. Where they differ, **JLC's value applies**.
+`data/cpl-rotations/jlcpcb.json`). ThomsonLint's figures are for any fabricator. Where they differ, **JLC's value applies**.
 
 | Item | ThomsonLint | JLCPCB | Result |
 |---|---|---|---|

@@ -68,7 +68,7 @@ FID3  X  Y
 - [ ] **Placement preview:** [`jlc-placement-check.md`](jlc-placement-check.md) shows how to read it.
 - [ ] **Diodes and LEDs in the preview:** the cathode band opposite the `+`, on every one.
 - [ ] **ICs in the preview:** pin 1 on the board's pin 1 mark.
-- [ ] **A part is turned?** Turn it in the preview, then record it in hendley's `data/cpl-rotations.json` so it's right next time. The file's
+- [ ] **A part is turned?** Turn it in the preview, then record it in hendley's `data/cpl-rotations/jlcpcb.json` so it's right next time. The file's
       first lines say how. Not for a footprint that is still changing.
 - [ ] **JLC's own DFM check:** read every item.
 - [ ] **Confirm production file:** choose it when mask, via filling or V-cuts matter.

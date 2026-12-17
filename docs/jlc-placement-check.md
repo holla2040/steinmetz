@@ -64,7 +64,7 @@ For ICs, compare the dot or notch on the body with the board's pin 1 mark. Zoom 
 ## 5. If a part is turned
 
 - **A footprint from the library, used on real boards:** turn it in the preview until it's right, then record the angle in hendley's
-  `data/cpl-rotations.json`, counterclockwise. The app's Placement panel does the same. Run `hendley pcba` again and repeat the check.
+  `data/cpl-rotations/jlcpcb.json`, counterclockwise. The app's Placement panel does the same. Run `hendley pcba` again and repeat the check.
 - **A new footprint:** fix the footprint. It should match JLC at 0° with no correction. For two-pin diodes and LEDs that is the cathode on the left.
 - **A redrawn footprint gets a new name.** A correction applies only to the footprint it names, so older boards keep theirs.
 
@@ -88,5 +88,39 @@ Ask for it in those words: upload, go as far as Component Placements, and stop. 
 |---|---|---|---|---|
 | `D-SMA-DO214AC` | SS34, C2837271 | 0°, 90° | Right, no correction | 2026-12-16 |
 | `LED-0603-CHIP` | XL-1608SURC-06, C965799 | 0°, 90° | Right, no correction | 2026-12-16 |
+
+### ICs and transistors
+
+Board `steinmetz-jlc-ic-test`, 2026-12-16, every part at 0° and 90°, uploaded with the **board's own angles** (hendley's corrections taken out).
+For ICs, JLC's pink mark is a dot beside pin 1. "Correction" is what hendley must add, counterclockwise. 0° and 90° agreed on every part.
+
+| Footprint | Part | Pin 1 on our footprint | Pin 1 at JLC | Correction | In hendley |
+|---|---|---|---|---|---|
+| `SOT23-5` | ME6211C33M5G, C82942 | bottom left, counting right | same | 0 | not needed |
+| `SO08` | LM358DR2G, C7950 | bottom left, counting right | same | 0 | not needed |
+| `IC-SO16` | MAX3232CSE+T, C7258 | bottom left, counting right | same | 0 | not needed |
+| `QFN50P500X500X80-33N` | ESP32-C3, C2838500 | top left, counting down | same | 0 | not needed |
+| `SOT95P280X145-6N` | MT3608, C84817 | top left, counting down | bottom left, counting right | 270 | yes |
+| `20-TSSOP` | STM8S003F3P6TR, C52717 | top left, counting down | bottom left, counting right | 270 | yes |
+| `VSSOP-10` | ADS1115IDGSR, C37593 | top left, counting down | bottom left, counting right | **270** | **missing** |
+| `LQFP48` | STM32F103C8T6, C8734 | top left, counting down | bottom left, counting right | **270** | **missing** |
+| `QFP80P900X900X120-32N` | ATMEGA328P-AU, C14877 | top left, counting down | bottom left, counting right | **270** | **missing** |
+| `SOT23-3` | MMBT3904, C20526 | bottom left, counting right | bottom right, counting up | **270** | **missing** |
+| `SOT-223` | AMS1117-3.3, C6186 | bottom left, counting right | bottom right, counting up | **270** | **missing** |
+| `TSSOP28` | PCA9685PW, C2678753 | bottom left, counting right | top left, counting down | **90** | **missing** |
+
+- The corrections were worked out from the pin 1 positions. The two that hendley already had came out the same. The six missing ones have
+  not been uploaded again with the correction added.
+- Not tested: `8-POWERVDFN`, `SP3010-04UTG` (both already in hendley), SOT89, TO252, `MSOP8`, `SOT95P280X145-5N`, `SO16`, `SOIC127P600X175-8N` and the other QFNs.
+
+**Decided afterwards: draw ICs to the standard, and keep JLC's differences in hendley.**
+
+- **`holla` ICs get pin 1 at the upper left, counting down** (IPC-7351B, IEC 61188-7 level A). Fusion's own libraries, SnapEDA and Siemens' guide do the same. The research is in
+  the `component-zero-orientation-*` files here.
+- **JLC has no single rule to draw to.** It holds the 20-pin and the 28-pin TSSOP a quarter turn apart, and this QFN differently from the QFPs.
+- **One part's result may not hold for another part in the same footprint.** Only one part per footprint was tested, so check each new part number. hendley can
+  hold a correction for one C-number on one footprint, and it has a separate table for each assembler.
+- **Redrawn so far:** `SO08` became `IC-SOIC-8` and `IC-SO16` became `IC-SOIC-16`. Both should need 270 at JLC. That is worked out from the table, not yet seen in the preview.
+  What moved is in [library-migration.md](library-migration.md).
 
 Add a row for each new footprint or part number checked.

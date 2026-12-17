@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 802.
+- **Old library:** version 762 or earlier. **Read up to:** version 809.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -43,6 +43,33 @@ the angle is left alone, **anode and cathode trade places on the copper.** So ea
 
 Angles are counterclockwise. They were worked out from the old footprints' pad positions. A tool must not trust this table alone: **compare where
 pads `A` and `C` are on the board before and after.** `D-0603` keeps its name, so only the pad sizes tell old from new.
+
+## ICs: pin 1 moves to the upper left
+
+ICs are being redrawn one package at a time with pin 1 at the upper left, counting down, at 0°. Older ones had it at the lower left, so a swapped part must be turned.
+
+| Old footprint | New footprint | Old pin 1 | Add to the angle | Status |
+|---|---|---|---|---|
+| `SO08` | `IC-SOIC-8` | lower left | 90° | Done, 804 |
+| `SO-08`, `SOP08`, `SOIC8`, `IC-SO8` | `IC-SOIC-8` | lower left | 90° | Done, 806 |
+| `IC-SO16` | `IC-SOIC-16` | lower left | 90° | Done, 808 |
+| `SOIC127P600X175-8N` | `IC-SOIC-8` | upper left | 0° | Done, 804 |
+
+**Moved to `IC-SOIC-16`, version `-SOIC-16`:** `SO16`, `IO-HC4051`, `IO-TPL7407L` (no version name before), `ADC-MCP3304` (`SO16`) and `IC-DRIVER-MAX3232` (`-SO16`).
+
+**Moved to `IC-SOIC-8`, version `-SOIC-8`:**
+
+| Old version | Devices |
+|---|---|
+| none | `SO08`, `SENSOR-CURRENT-CSA-1V`, `DCDC-ADM660`, `SENSOR-TC-MAX31855`, `RTC-MCP7940N`, `VREG-MIC4681`, `POWER-MIC2026` |
+| `-SO08` | `AMP-OPAMP-DUAL` (804), `OPAMP`, `SENSOR-TEMP-LM75`, `MEMORY-EEPROM` |
+| `-SOIC8` | `IC-AMP-LM486X`, `ADC-INA219` |
+| `-S8`, `-8-SOIC`, `-SO8` | `AMP-LT1167`, `MEMORY-SERIALFLASH`, `IC-DRIVER-RS485` |
+
+`SENSOR-CURRENT-ACS712` still uses `SOIC08`, and `IC-DRIVER-RELAY` still uses `SO16`. Both have pads set wider apart. `SO16` already has pin 1 upper left.
+
+- The 90° is worked out from the pad positions, not yet tried on a board.
+- **`steinmetz migrate` can't do the dual op-amp:** it has two symbols. It stops and says so. `RTC-DS1337S` only gets the new footprint name.
 
 ## Name changes
 
@@ -153,4 +180,4 @@ within 0.05 mm on the diodes, no airwires, same wires and vias.
 ## Keeping this up to date
 
 Every library change that renames, removes, turns or resizes something gets a row here and in the `.json`, with the library version, **in the same sitting**. New diode
-footprints get a new name where hendley has a correction for the old one (`data/cpl-rotations.json`), so that old boards keep it.
+footprints get a new name where hendley has a correction for the old one (`data/cpl-rotations/jlcpcb.json`), so that old boards keep it.

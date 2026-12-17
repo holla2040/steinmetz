@@ -228,7 +228,7 @@ PCBWay assembles only boards that it made.
   the colour of LEDs.
 - **Designators:** the same in the BOM, the centroid file and on the silkscreen. No duplicates.
 - **Polarity:** mark it on the silkscreen, or send an assembly drawing. Use `+`, `-` or `K`; PCBWay says one line or dot is ambiguous for diodes. A dot is fine for pin 1.
-- **Rotation:** PCBWay publishes no zero-angle rules that were found. The corrections in hendley's `data/cpl-rotations.json` are for JLCPCB: **don't apply them here**.
+- **Rotation:** PCBWay publishes no zero-angle rules that were found. The corrections in hendley's `data/cpl-rotations/jlcpcb.json` are for JLCPCB: **don't apply them here**.
   Send an assembly drawing.
 
 ## 5. ERC
