@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 888.
+- **Old library:** version 762 or earlier. **Read up to:** version 891.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -230,6 +230,8 @@ Pad centres moved by 0.025 and 0.065 mm.
 - **They are shared.** The 0805 inductor uses `R-0805`, `TESTPOINT` 0603 uses `R-0603`. `C-POLARIZED` used the `C` footprints until 871.
 - **`C-POLARIZED` 0402 to 1210 have their own footprints (871),** `C-POL-0402` to `C-POL-1210`, with a + by pad 1, on the left. The version names, pads and positions are the same, so nothing turns.
   The cans `C-E-3` to `C-E-10` got a + by their + pad, on the right, and the standard text. The through-hole sizes only got the standard text (872). Every size has a 3D model (888).
+- **`C-TANT-7343-31` is now `C-POLARIZED` `-7343-31` (889),** footprint `7343-31` → `C-POL-7343-31`. **Add 180°:** the + pad was on the right and is now on the left. The pads are KEMET's, 2.43 x 2.37 mm
+  (were 2.70 x 2.95), and every old pad centre is inside the new pad. The pad names `+` and `-` are the same. Not tried on a board.
 - **Keepouts (layer 39, version 798):** 0.10 mm outside the pads or body on 0201 to 0805 chips, `D-0603`, `D-SOD-323` and `D-SOD-523`; 0.18 mm on 1206 and larger chips, `D-SOD-123`,
   SMA, SMB, SMC and SMP. Two neighbours need 0.2 mm or more. That suits JLCPCB for small parts but not next to chips, which need 0.4 to 1.0 mm: check those by eye.
 - **Courtyards and text** changed too. Names already moved by hand on a board (smashed) probably keep their old size and place.

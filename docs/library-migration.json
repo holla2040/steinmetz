@@ -570,6 +570,15 @@
    "addAngle": 0,
    "status": "done",
    "note": "Pads numbered differently: old 1 is new 3, old 2 is new 1, old 3 is new 2."
+  },
+  {
+   "kind": "footprint",
+   "old": "7343-31",
+   "new": "C-POL-7343-31",
+   "libraryVersion": 889,
+   "addAngle": 180,
+   "status": "done",
+   "note": "+ is on the left instead of the right."
   }
  ],
  "devices": [
@@ -1359,6 +1368,15 @@
    "status": "done",
    "versions": {
     "": "-SOT-553"
+   }
+  },
+  {
+   "old": "C-TANT-7343-31",
+   "new": "C-POLARIZED",
+   "libraryVersion": 889,
+   "status": "done",
+   "versions": {
+    "": "-7343-31"
    }
   }
  ],
