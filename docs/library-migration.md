@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 857.
+- **Old library:** version 762 or earlier. **Read up to:** version 858.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
@@ -188,6 +188,9 @@ SOT footprints have pin 1 at the **lower left** at 0°, counting right, with a d
 | `SOT-323` | `SC-70-3` | `FET-PCH` `-SOT-323` → `-SC-70-3` |
 
 **`SC-70-3` numbers its pads differently:** old 1 (top) is new 3, old 2 is new 1, old 3 is new 2. `FET-PCH` was re-matched, so gate, source and drain stay on the same leads.
+
+**`SC-70-6` and `SOT-553` have new pads (858).** `SC-70-6`: 0.35 x 1.00 mm, rows 1.90 mm apart (were 0.50 x 1.00, 1.80). `SOT-553`: 0.30 x 0.67 mm, rows 1.48 mm apart (were 0.35 x 0.55, 1.35).
+Pad centres moved by 0.05 and 0.065 mm.
 
 ## Name changes
 

@@ -1462,6 +1462,20 @@
    ],
    "libraryVersion": 846,
    "what": "Tab pad 4 is 2.0 x 3.3 mm (was 2.0 x 2.0), longer toward pad 2. Its centre moved 0.65 mm."
+  },
+  {
+   "footprints": [
+    "SC-70-6"
+   ],
+   "libraryVersion": 858,
+   "what": "Pads 0.35 x 1.00 mm (were 0.50 x 1.00). Pad centres moved 0.05 mm outward."
+  },
+  {
+   "footprints": [
+    "SOT-553"
+   ],
+   "libraryVersion": 858,
+   "what": "Pads 0.30 x 0.67 mm (were 0.35 x 0.55). Pad centres moved 0.065 mm outward."
   }
  ]
 }
