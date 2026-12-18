@@ -58,6 +58,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **`C-POLARIZED` 3D models:** all 18 sizes have one, 16 of them new. Done in versions 873 to 888.
 - [x] **`C-TANT-7343-31`:** merged into `C-POLARIZED` as `-7343-31`, with a + on the board, KEMET's pads and a 3D model. Done in versions 889 to 891.
 - [x] **Origin not in the middle of the pads:** `D2PAK-TO263-5` (0.44 mm) and `SOT-89` (0.05 mm). Moved, 3D models too. Done in versions 893 to 895.
-- [ ] **JLCPCB position of `D2PAK-TO263-5`:** the new origin should put JLC's part 0.44 mm further toward the tab: about 1.1 mm off for the LM2596S (C347421) and 0.9 mm for the XL6019 (C73018). Each needs a `positionOffsetMm` in hendley, like the DPAKs, and a new look in the preview.
+- [x] **JLCPCB position of `D2PAK-TO263-5`:** measured in the preview on 2026-12-17. hendley shifts the LM2596S (C347421) 1.1 mm and the XL6019 (C73018) 1.0 mm toward the leads; checked again with that in. See [jlc-placement-check.md](jlc-placement-check.md).
+- [x] **JLCPCB position of `SOT-89`:** the 2SD882 (C842818) sat about 0.32 mm toward the tab. hendley shifts it 0.35 mm toward the leads; checked again with that in, 2026-12-17.
 - [x] **`IO-PCA9306`:** its pads were short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm. Done in version 820.
 - [x] **`BATTCHARGER-LTC4079`:** its signal pads were short, 0.45 mm; the datasheet advises 0.70 mm. Done in version 820.

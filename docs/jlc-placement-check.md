@@ -187,12 +187,18 @@ A `SOT-23-6` part fits its pads half a turn out too, so check its pin 1 mark.
 | `DPAK-TO252` | AOD403, C28969 | 90 | 1.0 mm |
 | `DPAK-TO252` | L78M05CDT-TR, C55509 | 0 | 1.0 mm |
 | `D2PAK-TO263-3` | L7805CD2T-TR, C15077 | 90 | 1.2 mm |
-| `D2PAK-TO263-5` | LM2596S-5.0, C347421 | 270 | 0.7 mm |
-| `D2PAK-TO263-5` | XL6019E1, C73018 | 90 | 0.5 mm |
-| `SOT-89` | 2SD882, C842818 | 270 | 0.4 mm |
+| `D2PAK-TO263-5` | LM2596S-5.0, C347421 | 270 | 0.7 mm; 1.1 mm after 893 |
+| `D2PAK-TO263-5` | XL6019E1, C73018 | 90 | 0.5 mm; 1.0 mm after 893 |
+| `SOT-89` | 2SD882, C842818 | 270 | 0.4 mm; 0.35 mm after 893 |
 | `SOT-223` | BCP56-16-TP, C668878 | 270 | 0 |
 
-- **`D2PAK-TO263-5` and `SOT-89` were measured before their origins moved (893).** Expect about 1.1 mm (LM2596S), 0.9 mm (XL6019) and 0.35 mm (2SD882) now. Not checked yet.
+- **`D2PAK-TO263-5` and `SOT-89` were measured before their origins moved (893).** `D2PAK-TO263-5` was checked again on 2026-12-17, board `steinmetz-jlc-d2pak-test`, at 0° and 90°:
+  the LM2596S sat 1.1 mm toward the tab (Craig nudged it onto its pads in the preview: leads 0.6 mm inside the pad ends, body within 0.2 mm of our origin), and the XL6019 about 1.0 mm by its tab and body.
+  JLC draws the XL6019 1.1 mm shorter, so its leads would say 2.1 mm; Craig chose 1.0 mm. hendley now shifts C347421 1.1 mm and C73018 1.0 mm toward the leads.
+  Uploaded again with that in: all four sit on their pads.
+- **`SOT-89` after 893:** the 2SD882 sat about 0.32 mm toward the tab (lead tips 0.74 mm inside the pad ends, tab 0.10 mm inside its pad). hendley now shifts C842818 0.35 mm toward the leads.
+  Third upload, 2026-12-17: tab 0.22 mm and lead tips 0.46 mm inside their pads, at 0° and 90°.
+- **Why hendley and not the footprint:** our footprint has its origin in the middle of the pads, and the part fits it. JLC places these parts by its own point, about 1.3 mm toward the tab from the body centre, and the amount differs by part number. Moving the footprint was tried and undone.
 - **Parts in one footprint need different corrections,** even 180° apart.
 - **The three DPAKs were 1.0 mm out,** with the leads just touching their pads or up to 0.2 mm short. Our footprint is centred on its pads, so the difference is in where JLC centres the part. hendley now shifts these
   part numbers 1.0 mm toward the leads. Uploaded a third time with that in: centred, every lead 0.8 to 1.05 mm onto its 1.6 mm pad. hendley doesn't shift parts on the bottom side.
