@@ -6,7 +6,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 
 - [x] **Short pins on every part:** done in versions 864 (the parts changed in this cleanup) and 865 (the rest). It's now a rule for every part changed or added.
   - Left long, because the pin line is part of the drawing: `SENSOR-CURRENT-AMETES-CS`, `CONN-ACPLUG`, `CONN-DB09M-DUAL`, `CONN-DB09FM-DUAL`.
-  - 26 symbols that no part uses also still have long pins.
+  - The 26 symbols that no part uses got short pins too, in version 907.
 
 ## Packages
 
@@ -19,7 +19,7 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **`SC-70-6` and `SOT-553` pads:** now the makers' land patterns, 0.40 x 1.05 mm (ST) and 0.30 x 0.67 mm (TI). Done in version 858; `SC-70-6` corrected to ST's current drawing in version 862.
 - [x] **`SOT-23-5` merge, AT24MAC402:** fits, checked against Atmel's own datasheet (8807E).
 - [x] **`SOT-23-5` merge, ADR36x:** fits. Analog Devices' datasheet (Rev. D, via RS): 5-lead TSOT UJ-5 (MO-193-AB), 2.90 x 1.60 mm body, 0.95 mm pitch; pins 1 NC, 2 GND, 3 VIN, 4 VOUT, 5 TRIM, as in the library. Checked 2026-12-17, no change.
-- [ ] **`SOT-23-6` pads:** the rows are 2.34 mm apart; the MT3608 datasheet suggests 2.60 mm. Kept as they were.
+- [x] **`SOT-23-6` pads:** now TI's DBV0006A example board layout, 0.6 x 1.1 mm, rows 2.6 mm apart (MT3608's datasheet asks for 2.60 mm too). The outer pad edges, origin, pin 1 dot and text did not move; the pads only got shorter under the body. Version 908.
 - [x] **Update the description field** of the packages changed on 2026-12-16. The 22 `IC-` footprints and the diodes and LEDs already had them; the rest done in versions 905 and 906 (the SOTs, SC-70s, `SOT-553`, `TSOT-23-6`, DPAK, D2PAK, resistors, capacitors and `FUSE-1206`).
   - `R-0201` to `R-2512`, `C-0201` to `C-1210`, `FUSE-1206`
   - `D-0603`, `D-1005`, `D-DO-15`, `D-DO-35`, `D-DO-41`, `D-LL-34`, `D-SMA-DO214AC`, `D-SMB-DO214AA`, `D-SMC-DO214AB`, `D-SMINI2`, `D-SMP-DO220AA`, `D-SOD-123`, `D-SOD-323`,
@@ -70,6 +70,6 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **Old text on the large FET packages:** `8-POWERVDFN`, both `NEXPERIA_CCPAK1212` footprints and `INF-PG-HSOF-8-1-1-V` now have the standard name and value text. Version 904.
 - [x] **Skill notes:** never delete footprint rectangles; how to change an existing 3D model (hub links, Update to Latest, face colours). 2026-12-17.
 - [ ] **`tmp` project:** the board file `steinmetz-jlc-ic-test` refuses to delete through the API (`InternalValidationError`); delete it by hand.
-- [ ] **`holla-library-showcase`:** still has the old copies of the models above until it is updated from the library.
+- [x] **`holla-library-showcase`:** updated from library version 907 and saved, 2026-12-17. `UPDATE 'holla';` in the schematic and board, then `PullPCB3DCmd` in the 3D board; the part-number markings stayed.
 - [x] **`IO-PCA9306`:** its pads were short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm. Done in version 820.
 - [x] **`BATTCHARGER-LTC4079`:** its signal pads were short, 0.45 mm; the datasheet advises 0.70 mm. Done in version 820.

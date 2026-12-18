@@ -254,7 +254,7 @@ optimizes in ~2 s on the numpy engine (was ~3.5 min scalar). Next up: swaps,
 inventory checks, exports.
 
 The `holla` library (an EAGLE library about 20 years old) has been cleaned up with the
-library-part skill on Fusion Insider 2707.1.23. It is at version 906: 413 devices and
+library-part skill on Fusion Insider 2707.1.23. It is at version 908: 413 devices and
 610 footprints, with no broken parts. ICs have pin 1 at the upper left, SOTs and
 DPAKs at the lower left, diodes their cathode on the left, and footprint origins sit in
 the middle of the pads. 244 device versions have a 3D model, up from 163. The
