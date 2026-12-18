@@ -18,9 +18,9 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **The small ones** (done, version 857): `TSOT-23-6`, `SC-70-3`, `SC-70-5`, `SC-70-6`, `SOT-553`; `SOT23-6` merged into `SOT-23-6`, `SOT95P280X100-5N` into `SOT-23-5`. Same layout, 3D models, previewed at JLC.
 - [x] **`SC-70-6` and `SOT-553` pads:** now the makers' land patterns, 0.40 x 1.05 mm (ST) and 0.30 x 0.67 mm (TI). Done in version 858; `SC-70-6` corrected to ST's current drawing in version 862.
 - [x] **`SOT-23-5` merge, AT24MAC402:** fits, checked against Atmel's own datasheet (8807E).
-- [ ] **`SOT-23-5` merge, ADR36x:** check the package and pins against Analog Devices' own datasheet. Their site timed out.
+- [x] **`SOT-23-5` merge, ADR36x:** fits. Analog Devices' datasheet (Rev. D, via RS): 5-lead TSOT UJ-5 (MO-193-AB), 2.90 x 1.60 mm body, 0.95 mm pitch; pins 1 NC, 2 GND, 3 VIN, 4 VOUT, 5 TRIM, as in the library. Checked 2026-12-17, no change.
 - [ ] **`SOT-23-6` pads:** the rows are 2.34 mm apart; the MT3608 datasheet suggests 2.60 mm. Kept as they were.
-- [ ] **Update the description field** of the packages changed on 2026-12-16. The 22 `IC-` footprints got new descriptions when they were drawn; check the rest.
+- [x] **Update the description field** of the packages changed on 2026-12-16. The 22 `IC-` footprints and the diodes and LEDs already had them; the rest done in versions 905 and 906 (the SOTs, SC-70s, `SOT-553`, `TSOT-23-6`, DPAK, D2PAK, resistors, capacitors and `FUSE-1206`).
   - `R-0201` to `R-2512`, `C-0201` to `C-1210`, `FUSE-1206`
   - `D-0603`, `D-1005`, `D-DO-15`, `D-DO-35`, `D-DO-41`, `D-LL-34`, `D-SMA-DO214AC`, `D-SMB-DO214AA`, `D-SMC-DO214AB`, `D-SMINI2`, `D-SMP-DO220AA`, `D-SOD-123`, `D-SOD-323`,
     `D-SOD-523`, `D-VMN2`
@@ -66,7 +66,10 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
   - `INDUCTOR -7.3X6.6` (model `L-SMD-7.3X6.6`): the "Marking" letters on top removed. Version 898; version 897 updated the model to the hub's newest copy first.
   - `C -1210` (model `C-1210`): it was a polarized capacitor's model with a bar at one end; the bar is removed. Version 902.
   - These four models were linked to separate files in the hub. An edit only stays with the model after the link is broken, and Fusion refuses to save a model whose library copy is older than the hub's (Update to Latest first).
-- [ ] **`C-1206` 3D model:** has a "muRata" logo on top; real ceramics are unmarked.
+- [x] **`C-1206` 3D model:** the "muRata" logo on top removed. Version 903.
+- [x] **Old text on the large FET packages:** `8-POWERVDFN`, both `NEXPERIA_CCPAK1212` footprints and `INF-PG-HSOF-8-1-1-V` now have the standard name and value text. Version 904.
+- [x] **Skill notes:** never delete footprint rectangles; how to change an existing 3D model (hub links, Update to Latest, face colours). 2026-12-17.
+- [ ] **`tmp` project:** the board file `steinmetz-jlc-ic-test` refuses to delete through the API (`InternalValidationError`); delete it by hand.
 - [ ] **`holla-library-showcase`:** still has the old copies of the models above until it is updated from the library.
 - [x] **`IO-PCA9306`:** its pads were short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm. Done in version 820.
 - [x] **`BATTCHARGER-LTC4079`:** its signal pads were short, 0.45 mm; the datasheet advises 0.70 mm. Done in version 820.

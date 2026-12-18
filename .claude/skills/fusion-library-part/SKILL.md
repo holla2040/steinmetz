@@ -95,6 +95,7 @@ Read `docs/fusion-bridge.md` ("The command API", the object API section for
 | `documents.open` can raise a recovery prompt that blocks the whole server (measured, 2707.1.23) | Never open documents from a script. Ask the user to open the library |
 | MCP `undo` does nothing for Electronics (measured); `UNDO;` is untested in the library editor | In a library, correct by deleting and rebuilding your own item. On a board or schematic, send `UNDO;` as its own batch |
 | `deleteEntities()` is not implemented (seen earlier) | `deleteMe()` on wires, pads and texts. For devices, versions and footprints use `library_edit.py`: see [Changing existing parts](#changing-existing-parts) |
+| `deleteMe()` on footprint **rectangles** removed none of them and deleted a paste rectangle in another footprint; `DELETE` by point or group did nothing (measured, 2707.1.23) | Never delete rectangles. Move one out of the way with `rect.layer = 51`, then compare the whole library |
 
 ## Rules for every write
 
@@ -867,6 +868,16 @@ one keeps it.
   `invoke -Name 'Replace Package'`. Search the dialog for the 3D model's name (it can differ from the footprint's), click its row, check that its preview names the right footprint
   **and** 3D model, and press OK. Pins and attributes stayed as they were; check them anyway.
 - *Remove an unused model:* can't be done safely. See the tools above.
+- *Change an existing model* (colours, remove a body): open it from the Content Manager's Packages tab (the last tab, "Packages") with `-Do search`
+  and `dclick`, edit through the design API, then `model_ui.sh finish NAME` and save the library. Measured on 2707.1.23:
+  - **Many models are a link to another file in the hub** (`documentReferences`, an occurrence with `isReferencedComponent`). Edits made through
+    the link go into that other file and are lost on Finish. Run `occurrence.breakLink()` first; the model then holds its own copy, and the hub file
+    is left alone.
+  - **A blue arrows icon beside the model in the list** means the library holds an older version than the hub. Finish then says "Cannot be saved,
+    Out-of-date". Right-click, **Update to Latest**, check the library, then edit.
+  - **Faces with no colour of their own take the board's colour** in a 3D board (they came out black). After recolouring, set the colour
+    on every face explicitly, not only on the body.
+  - Close a model you only looked at with `Document.close(False)`. Remove bodies with `removeFeatures`, not `deleteMe()`.
 
 **Report** what changed, per footprint, with the old and new values; which other devices it reached; whether it is saved, and as
 which version; and that nothing was placed on a board, unless it was.

@@ -3,7 +3,7 @@
 The library's names, pads and diode orientation changed on 2026-12-16. This is what changed, what it does to a design made before
 then, and how to move one over. The same map is in [`library-migration.json`](library-migration.json), for a tool to read.
 
-- **Old library:** version 762 or earlier. **Read up to:** version 902. Versions 896 to 902 changed only 3D models (see [`todo.md`](todo.md)); nothing there needs migrating.
+- **Old library:** version 762 or earlier. **Read up to:** version 906. Versions 896 to 906 changed only 3D models, text and descriptions (see [`todo.md`](todo.md)); nothing there needs migrating.
 - **Done** means it is in the library. **Planned** means agreed, not done yet: don't migrate with those rows until they are.
 - **`steinmetz migrate` does the work.** See [the steps](#steps-for-one-design). Tried on one copy of a real design so far, comet.
 
