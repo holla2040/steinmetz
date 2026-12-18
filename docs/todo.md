@@ -60,5 +60,13 @@ Open work on the `holla` library. Tick an item when it's done, and say which lib
 - [x] **Origin not in the middle of the pads:** `D2PAK-TO263-5` (0.44 mm) and `SOT-89` (0.05 mm). Moved, 3D models too. Done in versions 893 to 895.
 - [x] **JLCPCB position of `D2PAK-TO263-5`:** measured in the preview on 2026-12-17. hendley shifts the LM2596S (C347421) 1.1 mm and the XL6019 (C73018) 1.0 mm toward the leads; checked again with that in. See [jlc-placement-check.md](jlc-placement-check.md).
 - [x] **JLCPCB position of `SOT-89`:** the 2SD882 (C842818) sat about 0.32 mm toward the tab. hendley shifts it 0.35 mm toward the leads; checked again with that in, 2026-12-17.
+- [x] **3D model colours and marks**, 2026-12-17, checked on the test board `steinmetz-model-check`:
+  - `CONN-DB09F -RH` (model `CONN-DB-09F-RH`, Amphenol LD09S33E4GV00LF): pink faces now black plastic, the shell, flange and jack posts steel. Versions 896, 900 and 901.
+  - `CONN-DB09M -RH` (model `CONN-DB-09M-RH`, Amphenol LD09P33E4GV00LF): was one flat grey; now a steel shroud, flange and posts, gold pins and a black housing. Version 899.
+  - `INDUCTOR -7.3X6.6` (model `L-SMD-7.3X6.6`): the "Marking" letters on top removed. Version 898; version 897 updated the model to the hub's newest copy first.
+  - `C -1210` (model `C-1210`): it was a polarized capacitor's model with a bar at one end; the bar is removed. Version 902.
+  - These four models were linked to separate files in the hub. An edit only stays with the model after the link is broken, and Fusion refuses to save a model whose library copy is older than the hub's (Update to Latest first).
+- [ ] **`C-1206` 3D model:** has a "muRata" logo on top; real ceramics are unmarked.
+- [ ] **`holla-library-showcase`:** still has the old copies of the models above until it is updated from the library.
 - [x] **`IO-PCA9306`:** its pads were short for its VSSOP-8, 0.25 x 0.5 mm; TI advises 0.30 x 0.85 mm. Done in version 820.
 - [x] **`BATTCHARGER-LTC4079`:** its signal pads were short, 0.45 mm; the datasheet advises 0.70 mm. Done in version 820.
