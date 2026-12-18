@@ -7,7 +7,7 @@
 #   -Do menu -Name N -Type T -Text 'Menu item'        right-click and choose, in one go
 #   -Do savewait -Name PKG -Text LIB                after Finish: answer both save dialogs, wait for the library
 #   -Do clickxy -X -Y ; -Do wheel -X -Y -Max -12      for controls with no name
-#   -Do search -Text NAME                             type NAME in the Content Manager's search box, to isolate one item
+#   -Do search -Text NAME                             click the Content Manager's search box, wait 1 s, type NAME (isolates one item)
 #   -Do type -Name OLD -Text NEW                      replace OLD with NEW in the focused text box that holds OLD
 #   -Do invoke -Name N                                trigger a menu item by name; for popup menus, which click refuses
 #   -Do fill -Text values.json                        {"fieldId": "8.8 mm"} into an open command dialog
@@ -112,9 +112,21 @@ switch($Do){
    while($n -lt 5){ if([W]::GetForegroundWindow() -eq $p.MainWindowHandle){$n++}else{$n=0}
      if(((Get-Date)-$t).TotalSeconds -gt $limit){throw 'Fusion did not come to the front'}; Start-Sleep -m 700 }
    'Fusion is in front' }
- 'search'{ $boxes=@(Get-Edits (Get-ActiveRoot) | Where-Object {$_.Current.AutomationId -match 'ContentManager' -and -not $_.Current.IsOffscreen})
+ # Click, wait 1 second, then type. Never Ctrl+A here: sent before the box has the cursor it selects the
+ # drawing, and the letters that follow run as shortcuts (seen 2026-12-17, it opened PTH Pad Array).
+ 'search'{ if($Text -notmatch '^[A-Za-z0-9._-]+$'){throw 'Only letters, digits, dot, dash and underscore can be typed'}
+   $boxes=@(Get-Edits (Get-ActiveRoot) | Where-Object {$_.Current.AutomationId -match 'ContentManager' -and -not $_.Current.IsOffscreen})
    if($boxes.Count -ne 1){throw "Expected one Content Manager search box, found $($boxes.Count)"}
-   $r=$boxes[0].Current.BoundingRectangle; Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2); Start-Sleep -m 600; Set-Box $boxes[0] $Text }
+   $box=$boxes[0]; $r=$box.Current.BoundingRectangle; [void](Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2)); Start-Sleep -m 1000
+   if(-not $box.Current.HasKeyboardFocus){ [void](Click ($r.X+$r.Width/2) ($r.Y+$r.Height/2)); Start-Sleep -m 1000 }
+   if(-not $box.Current.HasKeyboardFocus){throw 'The search box did not take the cursor. Nothing typed.'}
+   $old=[string](Get-Value $box)
+   if($old.Length){ Send-FieldInput $box '{END}'; Send-FieldInput $box ('{BACKSPACE '+$old.Length+'}'); Start-Sleep -m 400
+     if([string](Get-Value $box)){throw "Could not clear the search box; it holds '$(Get-Value $box)'"} }
+   foreach($ch in $Text.ToCharArray()){ Send-FieldInput $box ([string]$ch) }
+   Start-Sleep -m 600
+   if((Get-Value $box) -cne $Text){throw "The search box holds '$(Get-Value $box)'"}
+   "search: '$Text'" }
  'type'{ $boxes=@(Get-Edits (Get-ActiveRoot) | Where-Object {$_.Current.HasKeyboardFocus -and (Get-Value $_) -ceq $Name})
    if($boxes.Count -ne 1){throw "Expected one focused box holding '$Name', found $($boxes.Count)"}; Set-Box $boxes[0] $Text }
  'invoke'{ $c=New-Object System.Windows.Automation.PropertyCondition($A::NameProperty,$Name)

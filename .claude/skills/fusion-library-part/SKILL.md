@@ -513,8 +513,9 @@ top of the file). QFP-32 and QFN-32 were exercised on 2707.1.23 before the UI gu
   Run it again before each group of clicks. If it says `refused`, tell the user at once.
 - **The Content Manager's search box: click in it, wait 1 second, then type.** Without the wait the letters miss the box, and Fusion runs them as
   shortcuts: they once started the PTH Pad Array tool on an open footprint. Before typing, check that the focused UI Automation element is an Edit whose id contains
-  `ContentManager`. Don't send Ctrl+A, which throws the cursor out of the box; clear an old search with the box's own x. Do the click, the wait and
-  the typing in one script. `fusion-ui.ps1 -Do search` waits only 0.6 s and sends Ctrl+A, and failed this way on 2026-12-17.
+  `ContentManager`. Don't send Ctrl+A, which throws the cursor out of the box. Use `fusion-ui.ps1 -Do search -Text NAME`: it clicks, waits 1 second,
+  checks the box has the cursor (clicks once more if not), clears an old search with End and Backspace, and checks every letter lands in the box.
+  It sent Ctrl+A after 0.6 s until 2026-12-17, and failed that way once.
 - Find things by searching, never by scrolling. To learn which folder a
   file is in, ask the user to type its name in the data panel's search box; its card says "Stored in".
   Fusion's file pickers have no search.
