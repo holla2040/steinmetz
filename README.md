@@ -137,7 +137,8 @@ flowchart LR
 | `scripts/validate_placevec.py` | Read-only spec check (`make validate`): asserts the numpy engine agrees with `Placer`'s scalar methods on randomized states of the live board. |
 | `docs/fusion-bridge.md` | The verified handshake + write-path recipe and the gotchas behind every rule. |
 | `docs/board-submission.md` | Checklist for sending a board out: design checks, output files, upload. |
-| `docs/jlc-placement-check.md` | How to check which way round JLCPCB will fit each part, in its placement preview, and the results so far. |
+| `docs/jlc-placement-check.md` | How to check which way round, and where, JLCPCB will fit each part, in its placement preview, and the results so far. JLC's differences in angle and position are kept per part number in hendley, not drawn into the footprints. |
+| `docs/library-migration.md`, `docs/library-migration.json` | What changed in the `holla` library (names, pads, diode direction, origins) and how to move an older design over. |
 | `docs/jlcpcb-limits.md`, `docs/pcbway-limits.md` | Board maker limits as ERC, DRC and assembly values for Fusion. The PCBWay page has had no independent check, and its `.dru` lines have not been loaded in Fusion. |
 | `docs/component-zero-orientation-*` | Research on which way a footprint should face at 0 degrees: the standards, and what board houses and libraries do. |
 | `docs/todo.md`, `docs/autodesk-insider.md` | Open work on the `holla` library, and gaps in the Fusion API to report to Autodesk. |
@@ -181,11 +182,14 @@ Code skill. Open this repo in Claude Code and ask for a part, or type
 - **Existing parts:** it changes name and value text, footprints, device versions
   and 3D models in a library you already have.
 
-The 3D package step needs Windows: the API can't create one, so the skill drives
-Fusion's window with the mouse. Leave Fusion in front and keep off the mouse while
-it runs. Your own settings (test project, 3D model folder, board maker limits) go
-in a file outside the repo; copy
-[`local.example.md`](.claude/skills/fusion-library-part/local.example.md).
+The 3D package step needs Windows: the API can't create or move one, so the skill
+drives Fusion's window with the mouse. It brings Fusion to the front itself and says
+when it takes the mouse and when it is done; keep off the mouse in between. Your own
+settings (test project, 3D model folder, board maker limits) go in a file outside the
+repo; copy [`local.example.md`](.claude/skills/fusion-library-part/local.example.md).
+
+The library you take parts from must be open in Fusion. If it isn't, placing a part
+fails with "The library of the component is not available on this computer".
 
 The tools for existing parts are in the skill's folder and also run by themselves,
 from the repo root with the library open in Fusion:
@@ -196,7 +200,7 @@ from the repo root with the library open in Fusion:
 | `footprint_text.py` | Set the size, font and position of name and value text. `--dry-run` shows the plan. |
 | `two_pad_footprint.py` | Draw diode and LED footprints in one layout, cathode on the left, from a JSON file of sizes. |
 | `package_model.py` | Draw a 3D model from datasheet sizes in Fusion's open package editor. |
-| `model_ui.sh`, `fusion-ui.ps1` | Work Fusion's dialogs for a new 3D model (Windows; Git Bash and PowerShell 7). |
+| `model_ui.sh`, `fusion-ui.ps1` | Work Fusion's dialogs for a new 3D model, and search the Content Manager (click, wait 1 s, type; never Ctrl+A). Windows; Git Bash and PowerShell 7. |
 
 ```
 python .claude/skills/fusion-library-part/library_edit.py --lib LIB check
@@ -248,6 +252,21 @@ and verified against a live design, and the first real tool (`src/place.py`,
 minimal-airwire placement) runs on top of it end to end — a 23-part placement
 optimizes in ~2 s on the numpy engine (was ~3.5 min scalar). Next up: swaps,
 inventory checks, exports.
+
+The `holla` library (an EAGLE library about 20 years old) has been cleaned up with the
+library-part skill on Fusion Insider 2707.1.23. It is at version 895: 413 devices and
+610 footprints, with no broken parts. ICs have pin 1 at the upper left, SOTs and
+DPAKs at the lower left, diodes their cathode on the left, and footprint origins sit in
+the middle of the pads. 244 device versions have a 3D model, up from 163. The
+redrawn footprints have been checked in JLCPCB's placement preview with test boards
+([results](docs/jlc-placement-check.md)); the open items are in
+[`docs/todo.md`](docs/todo.md).
+
+![Every part on this board is from the holla library](img/holla-library-showcase.jpg)
+
+*Every part on this board is from the `holla` library: 244 parts on one 290 × 171 mm board.
+Rendered in Fusion, then restaged with AI, which garbled some of the small part
+markings.*
 
 ## Acknowledgments
 
