@@ -109,10 +109,9 @@ routing order itself, with the airwire layout ranging from 19 to 32 successes.
 | Escape with pairs | 418.69 | 57 | 7.53 | 434.16 | 26 |
 
 The combination cleared the most simple paths but had the lowest grid mean.
-A pad-clear path can still compete with another trace. A good next experiment
-would compare multiple candidate placements with Fusion's checked routing on
-disposable board copies, tracking new DRC errors, connected nets, actual copper
-length and vias. Keep required component relationships as acceptance criteria.
+A pad-clear path can still compete with another trace. The [Fusion routing
+comparison](#fusion-autorouting) below checks how the four individual
+strategies performed on two layers with vias.
 
 ## Live Fusion check
 
@@ -153,6 +152,67 @@ R7 because the USB connector mounting pad was offset. The reader now
 accounts for the board's long and offset pad elongation rules, converts
 inch coordinates to mm and excludes package cutouts from the board bounds.
 When the elongation rules are unavailable, the model assumes 100% extension.
+
+### Fusion autorouting
+
+I rebuilt the four placements above from their saved coordinates on fresh
+unrouted Feather copies. I verified all 34 elements before and after routing,
+including rotation and side. Each copy started with zero signal wires and
+vias, the original pours and design rules, and 30 active board outline
+clearance errors.
+
+Each trial used Fusion Insider's `AUTO;` once on all signals. The input
+requested a 5 mil grid. All four job reports recorded **8 mil**, two layers,
+TopRouter, Route and four optimization passes. I ran `RATSNEST;` again and
+checked DRC before reading the results. The table counts only the 37 nets
+with at least two contacts. An open net has at least one remaining airwire.
+
+| Mode | Trace mm | Vias | Open nets | Airwires | Airwire mm | Active DRC | New DRC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Airwire | 488.02 | 28 | 16 | 27 | 193.09 | 115 | 85 |
+| Affinity | 488.02 | 28 | 16 | 27 | 193.09 | 115 | 85 |
+| Congestion | 434.86 | 23 | 17 | 29 | 206.50 | 110 | 80 |
+| Escape | 465.19 | 27 | 16 | 27 | 208.45 | 115 | 85 |
+
+Trace length sums the centerlines of signal wires on layers 1 and 16,
+excluding polygons and vertical via travel. I cross-checked the Fusion
+wire lengths and via counts against the exported EAGLE boards. DRC totals
+exclude airwires, which have their own column. All new violations were
+acute angles. The same 30 outline errors remained on each copy.
+
+**Escape narrowly leads if we rank by open nets, then airwires, new DRC,
+vias and trace length.** Airwire and affinity had identical placement,
+wire and via geometry. Congestion saved five vias against airwire but
+left A0 and A2 open while closing A1.
+
+Only Y1 changed between airwire and escape. It moved about 1 mm and rotated
+180°. Escape closed `3` and `N$11` while leaving `2` and `11` open. Those
+two swaps account for 21.66 mm of the apparent 22.83 mm trace saving.
+Airwire had 15.36 mm less remaining straight-line airwire length. The
+eventual cost of finishing either layout is unknown.
+
+For a direct comparison, these are the **same 17 nets** fully connected in
+all four runs. Congestion had the longest traces on that subset.
+
+| Mode | Trace mm on shared nets | Vias on shared nets |
+|---|---:|---:|
+| Airwire | 223.06 | 14 |
+| Affinity | 223.06 | 14 |
+| Congestion | 238.00 | 13 |
+| Escape | 222.30 | 14 |
+
+**Check ground after refilling the pours.** The router reported 82.4%
+of connections finished for airwire, affinity and escape, and 81.3% for
+congestion. It credited 26 or 27 predefined connections out of 91. After
+routing and refill, GND alone had 11 or 12 open connections, up from
+one or two before routing. The table uses the final checked board.
+Thirteen nets remained open in every trial, including GND, +3V3, VBUS
+and USB D−. None of these test boards is ready for fabrication.
+
+This is a single trial per mode on one board with three unique placements.
+For the next experiment, preserve ground connectivity and prioritize the
+USB pair and supply nets before optimizing length. Compare checked results
+after every refill.
 
 ## Reproduce
 
