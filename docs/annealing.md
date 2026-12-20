@@ -6,17 +6,17 @@ With the project installed, run these commands from the checkout.
 
 ```sh
 python scripts/fetch_eagle.py --feather
-python scripts/anneal_feather.py output/eagle-tests/feather-32u4-unrouted.brd --serve --port 8163
+python scripts/anneal_feather.py output/eagle-tests/feather-32u4-unrouted.brd --serve --port 8167
 ```
 
-Open [the local viewer](http://127.0.0.1:8163/). It starts with a replay.
+Open [the local viewer](http://127.0.0.1:8167/). It starts with a replay.
 Click IC1 or another part to follow its trail. Use Space to pause or resume,
-the arrow keys to step between samples, and **Best legal** to see the export.
+the arrow keys to step between samples, and **View result** to compare both layouts.
 The default seed is 123. Change **Seed** and press **Run annealing** to stream
 another search. The browser replays the result at a slower speed. The server
 binds to loopback and computes new runs in memory.
 
-The command writes a standalone replay (`output/annealing/index.html`), a
+The command writes a standalone replay (`output/feather-offboard/index.html`), a
 JSON history and a separate `feather-123.brd`. Rerun with `--seed N` to export
 another seed. Omit `--serve` for offline use. The source is
 [Adafruit Feather 32u4 Basic rev B](https://github.com/adafruit/Adafruit-Feather-32u4-Basic-Proto-PCB/blob/42d06b39d8afeb23881364d3a9fabe1cc80b6dd5/Adafruit%20Feather%2032u4%20Basic%20rev%20B.brd).
@@ -32,6 +32,14 @@ U$35 (fiducials). Two drilled holes and four artwork elements stay put.
 The demo uses a 0.05 mm grid, 0.21 mm separation, 0.60 mm edge margin, three
 top copper restrictions and extra clearance around holes and fiducials.
 
+The default demo starts from a seeded random arrangement outside the board.
+It places the movable parts one at a time before cooling. At completion the
+viewer shows the unmodified source placement on the left and the checked
+result on the right. Select a part to highlight it in both views.
+The off-board run with seed 123 measured 434.53 mm versus 498.49 mm in the
+original model. The earlier Fusion measurements below apply only to runs
+started from the original placement. Use `--from-original` to reproduce those.
+
 Early proposals include jumps, swaps and rotations. The search sometimes
 accepts a worse score to get past local minima. As temperature drops, the
 typical move shrinks and the cost of overlapping parts rises. Only nets
@@ -45,13 +53,13 @@ C7=U2  C9=IC1  C8=IC1  C14=IC1  Y1=IC1  C6=X3  C3=U3
 
 The viewer interpolates poses between real samples every 100 trials, with
 more playback time for early exploration. The counters show sampled scores.
-The first sample is snapped to the grid. Percent changes use the original
+The original layout preserves its source coordinates. Percent changes use the original
 unsnapped input. A local repair looks for nearby free sites if conflicts remain.
 Only the best checked placement by combined score can be exported. If none
 passes, the run fails. The preview uses simplified bodies and rectangular
 geometry. Fusion DRC and routing still matter.
 
-## Feather results
+## Feather results for original starts
 
 Six runs of 40,000 trials each reached zero modeled overlap. The input measured
 498.49 mm in the wire model. Seed 123 had the best combined score and accepted

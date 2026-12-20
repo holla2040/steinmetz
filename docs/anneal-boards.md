@@ -1,14 +1,31 @@
 # Full placement trials on ten EAGLE designs
 
-[Watch the local gallery](http://127.0.0.1:8164/) or open
-`output/annealing-comparison/index.html` offline. **Play all** visits the
-shortest modeled placement for every board. **Compare** jumps to the table.
-Select a row or a saved seed to replay it. Click a part for its motion trail.
-The Back view keeps the same coordinates as the Front view. The animation
-interpolates samples taken every 100 proposals. Overlaps can appear during
-exploration. The final frame shows the lowest checked score.
+[Watch the randomized runs](http://127.0.0.1:8166/) or open
+`output/annealing-offboard/index.html` offline. Use **Play all** for a tour
+or select a board and seed. Start returns to the off-board arrangement.
+**View result** jumps to the original and optimized layouts at the same scale.
+Click a part in either view to highlight it in both. **Enlarge optimized**
+shows the result alone. The Back view keeps the same coordinates as the Front.
 
-## Fusion measurements
+## Starting outside the board
+
+The solver scatters unlocked components around the perimeter without overlapping
+their rectangular envelopes. It shuffles insertion order and evaluates up to
+16 random in-bounds poses per part against the current pin positions, collision
+cost and any specified pair targets. The remaining off-board parts still count
+toward wire length. The resulting arrangement starts 40,000 annealing trials.
+The viewer interpolates the real insertion steps and subsequent samples.
+The original panel uses the source file coordinates and rotations.
+
+In the first off-board batch, 59 of 60 searches passed the placement model.
+Feather RP2040 seed 42 retained 0.075 mm² of conflict. The best of six seeds
+per design reduced the combined non-ground airwire estimate from 5602.88 to
+4543.32 mm (18.9%). Fusion checks for these new starts are pending.
+
+The earlier [original-start gallery](http://127.0.0.1:8164/) and
+`output/annealing-comparison/` retain the prior measurements below.
+
+## Fusion measurements for original starts
 
 Each [source board](eagle-tests.md) was compared with its shortest modeled
 placement using separate, unrouted copies. Fusion imported both, recalculated
@@ -70,11 +87,12 @@ From the Windows checkout with project dependencies installed, replay saved
 trials or run a new batch into a separate output folder.
 
 ```sh
-python scripts/anneal_boards.py --replay --serve --port 8164
+python scripts/anneal_boards.py --replay --serve --port 8166
+python scripts/anneal_boards.py --output output/annealing-comparison --replay --serve --port 8164
 python scripts/anneal_boards.py --output output/new-trials --workers 4 --serve --port 8165
 ```
 
-A fresh batch fetches the pinned designs and validates their hashes. It saves
+Use `--from-original` for an original-start batch. A fresh batch fetches the pinned designs and validates their hashes. It saves
 `trials.csv`, `comparison.csv`, recorded poses, a standalone HTML viewer and
 unrouted input and placed EAGLE copies. Original files are unchanged. The
 local server also streams new seed searches without writing them to disk.

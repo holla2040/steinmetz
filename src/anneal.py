@@ -56,9 +56,54 @@ def _overlap(a, b, gap):
     return dx*dy if dy > 1e-9 else 0.
 
 
+def _scatter(p, rng, xy, rot, limits):
+    """Distribute footprints around the perimeter, with larger packages first."""
+    x0, y0, x1, y1 = p.b.outline
+    board = (x0, y0, x1, y1)
+    spacing = max(.8, p.clearance)
+    occupied = [p._bbox(i, xy[i]) for i in p.anchors]
+    order = list(p.movable)
+    rng.shuffle(order)
+
+    def size(i):
+        a, b, c, d = limits(i, rot[i])
+        return (c-a)*(d-b)
+
+    for i in sorted(order, key=size, reverse=True):
+        a, b, c, d = limits(i, rot[i])
+        for attempt in range(10000):
+            # Expand the sampling region only when the inner ring fills up.
+            pad = min(x1-x0, y1-y0) * (.24 + .08*(attempt//50))
+            side = rng.randrange(4)
+            if side < 2:
+                x = rng.uniform(x0-pad, x1+pad) - (a+c)/2
+                y = (y0-d-rng.uniform(1, pad+1) if side == 0
+                     else y1-b+rng.uniform(1, pad+1))
+            else:
+                x = (x0-c-rng.uniform(1, pad+1) if side == 2
+                     else x1-a+rng.uniform(1, pad+1))
+                y = rng.uniform(y0-pad, y1+pad) - (b+d)/2
+            x, y = p._snap((x, y))
+            rect = (x+a, y+b, x+c, y+d)
+            if (_overlap(rect, board, spacing) or
+                    any(_overlap(rect, other, spacing) for other in occupied)):
+                continue
+            xy[i] = (x, y)
+            occupied.append(rect)
+            break
+        else:
+            raise ValueError("cannot stage parts outside the board")
+    return order
+
+
 def anneal(p, *, steps=40000, seed=2040, angle_step=90, max_disp=None,
-           targets=None, observe=None, progress=None, keepouts=(), overlap_area=None):
+           targets=None, observe=None, progress=None, keepouts=(), overlap_area=None,
+           offboard=False):
     """Search by changing a part, swapping origins or translating a pair.
+
+    With offboard=True, randomized staging and sequential insertion precede
+    the trials. Step-zero frames show both phases. Only in-bounds poses are
+    eligible for the final layout, and the input stays available for comparison.
 
     The score is the exact non-plane pad MST, twice the paired pad distances
     and a rising penalty for overlapping clearance envelopes. Keepouts are
@@ -70,6 +115,8 @@ def anneal(p, *, steps=40000, seed=2040, angle_step=90, max_disp=None,
 
     if steps < 1 or not p.movable or (max_disp is not None and max_disp < 0):
         raise ValueError("need movable parts, positive steps and a nonnegative displacement")
+    if offboard and max_disp is not None:
+        raise ValueError("off-board initialization requires unrestricted movement")
     rng = random.Random(seed)
     targets = targets or {}
     angles = p._angle_steps(angle_step)
@@ -109,6 +156,9 @@ def anneal(p, *, steps=40000, seed=2040, angle_step=90, max_disp=None,
         return x+a, y+b, x+c, y+d
 
     for i in p.movable:
+        if offboard:
+            rot[i] = 0. if i in p.mirrored else rng.choice(angles)
+            continue
         for angle in ([0.] if i in p.mirrored else angles):
             pos = bounded(i, p.orig[i], angle)
             if pos is not None:
@@ -148,6 +198,47 @@ def anneal(p, *, steps=40000, seed=2040, angle_step=90, max_disp=None,
             for b in keepouts:
                 total += _overlap(a, b, p.clearance)
         return total
+
+    if offboard:
+        order = _scatter(p, rng, xy, rot, limits)
+        boxes = {i: box(i) for i in xy}
+
+        def staging_frame(phase):
+            if observe:
+                observe(Frame(0, 0., 0, p.airwire(xy, rot),
+                              sum(proximity(i) for i in targets), area(moving),
+                              xy.copy(), rot.copy(), phase))
+
+        staging_frame("Off board")
+        # Start from the scattered state. Use the current pin positions,
+        # including those still outside, to score each insertion.
+        for i in order:
+            candidates = []
+            poses = [0.] if i in p.mirrored else angles
+            for _ in range(16):
+                angle = rng.choice(poses)
+                pos = bounded(i, (rng.uniform(x0, x1), rng.uniform(y0, y1)), angle)
+                if pos is not None:
+                    candidates.append((pos, angle))
+            # A very large footprint may have just one fitting orientation.
+            if not candidates:
+                for angle in poses:
+                    pos = bounded(i, ((x0+x1)/2, (y0+y1)/2), angle)
+                    if pos is not None:
+                        candidates.append((pos, angle))
+                        break
+            if not candidates:
+                raise ValueError(f"no in-bounds pose for {p.b.elements[i].name}")
+
+            def cost(pose):
+                xy[i], rot[i] = pose
+                boxes[i] = box(i)
+                return (sum(wire(s) for s in incident[i])
+                        + 2*sum(proximity(j) for j in adjacent[i]) + 3*area({i}))
+
+            xy[i], rot[i] = min(candidates, key=cost)
+            boxes[i] = box(i)
+            staging_frame("Placing")
 
     lengths = {s: wire(s) for s in nets}
     distances = {i: proximity(i) for i in targets}

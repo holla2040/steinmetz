@@ -56,7 +56,7 @@ def design(source):
                          steps=STEPS, original=p.airwire(p.orig))
 
 
-def solve(p, keep, seed, publish):
+def solve(p, keep, seed, publish, *, offboard=True):
     def capture(frame):
         positions = [[*frame.centers[i], frame.rotations.get(i, 0)] for i in p.orig]
         publish(dict(step=frame.step, temp=round(frame.temperature, 5),
@@ -64,7 +64,7 @@ def solve(p, keep, seed, publish):
                      overlap=round(frame.overlap, 5), phase=frame.phase,
                      accepted=frame.accepted, poses=positions))
     return anneal.anneal(p, targets=anneal.pairs(p, PAIRS), steps=STEPS,
-                         seed=seed, observe=capture, keepouts=keep)
+                         seed=seed, observe=capture, keepouts=keep, offboard=offboard)
 
 
 def export_board(source, path, p, centers, rotation):
@@ -126,7 +126,8 @@ def serve(page, port, stream):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('source', type=Path)
-    ap.add_argument('--output', type=Path, default=Path('output/annealing'))
+    ap.add_argument('--output', type=Path, default=Path('output/feather-offboard'))
+    ap.add_argument('--from-original', action='store_true', help='start from initial component positions')
     ap.add_argument('--seed', type=int, default=123)
     ap.add_argument('--serve', action='store_true')
     ap.add_argument('--port', type=int, default=0)
@@ -136,7 +137,7 @@ def main():
     p, keep, info = design(args.source)
     args.output.mkdir(exist_ok=True, parents=True)
     frames = []
-    centers, rot = solve(p, keep, args.seed, frames.append)
+    centers, rot = solve(p, keep, args.seed, frames.append, offboard=not args.from_original)
     file = args.output/f'feather-{args.seed}.brd'
     if file.resolve() == args.source.resolve():
         ap.error('Output would replace the input')
@@ -151,7 +152,7 @@ def main():
     page = template.replace('/*PLACEMENT_DATA*/', packed).encode()
     (args.output/'index.html').write_bytes(page)
     if args.serve:
-        serve(page, args.port, lambda _, seed, send: solve(p, keep, seed, send))
+        serve(page, args.port, lambda _, seed, send: solve(p, keep, seed, send, offboard=not args.from_original))
 
 
 if __name__ == '__main__':

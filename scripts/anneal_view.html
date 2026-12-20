@@ -40,6 +40,17 @@ button:hover,select:hover{border-color:#71caaa}button:disabled{opacity:.5}#play,
 #design{font-size:17px;font-weight:600;color:#9deed6}
 details{cursor:pointer}#locklist{color:#fece90}
 @media(max-width:760px){.batch .stats{grid-template-columns:repeat(3,1fr)}.batch #board{height:350px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr)}
+.pair article:first-child,.caption{display:none}
+.twins .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#465867}
+.twins article:first-child{display:block}
+.twins .caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;padding:12px 15px;background:#1c2934;font-size:16px}
+.caption b{font:600 15px Consolas,monospace;color:#dfebf2}
+.twins article:last-child .caption,.twins article:last-child .caption b{color:#79edc9;background:#163a35}
+.twins canvas{height:clamp(265px,41vh,620px)!important;background:radial-gradient(ellipse at center,#263842,#111a23 75%);cursor:crosshair}
+#layout{padding:5px 10px;color:#78ebc5}
+@media(max-width:650px){.twins .caption{font-size:13px;padding:8px}.caption b{font-size:12px}.twins canvas{height:235px!important}}
+.offline #compare tr>*:nth-child(n+8){display:none}
 </style>
 <main><header><div class=name><svg class=logo viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 25V8h20l7 7H14l-3-3m21-1v17H12l-7-7h17l3 3"/><circle cx="4" cy="28" r="2"/><circle cx="32" cy="8" r="2"/></svg>Steinmetz <small> / PLACEMENT</small></div>
 <nav><span id=status></span><label for=seed>Seed</label><input type=number id=seed min=0 max=999999><button id=new>Run annealing</button></nav></header>
@@ -47,24 +58,29 @@ details{cursor:pointer}#locklist{color:#fece90}
 <nav><select id=design aria-label="Board"></select><select id=runs aria-label="Saved search"></select></nav>
 <nav><button id=tour>Play all</button><button id=compareBtn>Compare ↓</button></nav></div>
 <small id=failed></small></div><div class="bar title"><div><h1 id=single>Feather 32u4 Basic <span class=muted>Rev B</span></h1><p id=summary></p></div><nav><label><input type=checkbox id=air checked> Airwires</label><label><input type=checkbox id=refs checked> Labels</label><label><input type=checkbox id=boxes> Clearance</label><select id=side aria-label="Board face"><option value=both>Both faces</option><option value=front>Front</option><option value=back>Back</option></select><select id=view aria-label="Projection"><option>Angled</option><option>Top</option></select></nav></div>
-<div id=stage><canvas id=board aria-label="Animated board components"></canvas>
-<div class=rail><span id=pick>Click a part to follow its motion</span><span id=legend><b style="color:#5fe7c9">●</b> Movable &nbsp; <b style="color:#f4cb7f">◆</b> Fixed &nbsp; <b style="color:#ff9176">▨</b> Copper keepout</span></div></div>
+<div id=stage>
+<div class=pair>
+<article><div class=caption>Original <b id=beforeValue></b></div><canvas id=before aria-label="Original placement"></canvas></article>
+<article><div class=caption>Optimized <b id=afterValue></b></div><canvas id=board aria-label="Animated board components"></canvas></article>
+</div>
+<div class=rail><span id=pick>Click a part to follow its motion</span><button id=layout hidden>Enlarge optimized</button><span id=legend><b style="color:#5fe7c9">●</b> Movable &nbsp; <b style="color:#f4cb7f">◆</b> Fixed &nbsp; <b style="color:#ff9176">▨</b> Copper keepout</span></div></div>
 <div class=stats><div><span>Signal airwires</span><b id=wire></b></div><div><span>Overlap incl. clearance</span><b id=overlap></b></div><div><span id=measure>Paired pads</span><b id=near></b></div><div id=finalbox hidden><span>Replay end</span><b id=winner></b></div><div><span>Temperature</span><b id=temp></b></div><div><span>Accepted moves</span><b id=accepted></b></div></div>
 <div class=bar><span id=phase></span><small id=progress></small><small><span style="color:#74ebbe">━ Airwires</span> &nbsp; <span style="color:#ff997e">━ Overlap</span> · separate scales</small></div>
 <div id=timeline><canvas id=chart></canvas><input type=range id=seek min=0 max=10000 step=1 value=0 aria-label="Placement timeline"></div>
 <div class=bar><nav><button id=play>Pause</button><button id=reset>Replay</button><button id=prev title="Previous snapshot">←</button><button id=next title="Next snapshot">→</button><select id=speed aria-label="Speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></nav>
-<nav><button id=start>Start</button><button id=best>Best legal</button><span id=delta></span></nav></div>
+<nav><button id=start>Start</button><button id=best>View result</button><span id=delta></span></nav></div>
 <p id=msg></p><section id=compare>
 <div class=bar><h2>Placement comparison</h2><button id=back>Back to board ↑</button></div>
 <p class=muted>Select a board to replay its lowest modeled airwire result. Fusion checks are for those saved placements only.</p>
 <div class=scroll><table><thead><tr><th>Design</th><th>Free</th><th>Fixed</th><th>Seed</th><th>Input mm</th><th>Best mm</th><th>Saved</th><th>Fusion mm</th><th>DRC</th></tr></thead><tbody id=scores></tbody></table></div>
 <p class=muted>Lengths exclude GND. Fusion columns show original → placed. DRC includes inherited errors. Boards are unrouted.</p>
-<details><summary>Locked references on selected board</summary><p id=locklist></p></details></section><footer id=foot>Simulated annealing · 50.8 × 22.86 mm · Sampled solver states with interpolated motion. Airwires exclude GND. Legality uses placement envelopes, not fabrication DRC. Board by Limor Fried / Adafruit Industries.</footer></main>
+<details><summary>Locked references on selected board</summary><p id=locklist></p></details></section><footer id=foot>Simulated annealing · 50.8 × 22.86 mm · Sampled solver states with interpolated motion. Airwires exclude GND. Clearances use simplified placement envelopes. Board by Limor Fried / Adafruit Industries.</footer></main>
 <script>
 const dataset=/*PLACEMENT_DATA*/, $=id=>document.getElementById(id);
 let data=dataset.boards?.[0]||dataset,parts=data.parts;
 let frames=data.frames||data.runs[0].frames, running=false, playing=true, t=0, selected=-1, last=0, dirty=true, screen=[], currentSeed=data.seed;
-const cv=$('board'),ctx=cv.getContext('2d'),pi=Math.PI,rad=pi/180;
+const cv=$('board'),pi=Math.PI,rad=pi/180;
+let ctx=cv.getContext('2d');
 $('seed').value=data.seed;
 const movable=parts.filter(p=>!p.locked).length;
 $('summary').textContent=movable+' movable parts  ·  '+(parts.length-movable)+' fixed footprints  ·  2 fixed holes  ·  '+data.steps.toLocaleString('en-US')+' trials';
@@ -98,6 +114,11 @@ function setTour(enabled){
 }
 function prepare(){
  if(!collection){$('multi').hidden=true;$('compare').hidden=true;$('side').hidden=true;return}
+ if(!collection.some(d=>d.fusion)){
+  document.body.classList.add('offline');
+  $('compare').querySelector('p').textContent='Click a board to replay its shortest checked placement. Each run starts with the movable parts outside the board.';
+  $('compare').querySelectorAll('p')[1].textContent='Modeled airwire lengths exclude GND. These placements are unrouted and have not been checked in Fusion.';
+ }
  document.body.classList.add('batch');document.title='Steinmetz · Placement trials';
  $('single').hidden=true;$('measure').textContent='Original';$('near').id='original';
  $('finalbox').hidden=false;$('legend').textContent='● Movable   ◆ Fixed   ◇ Underside';
@@ -281,22 +302,78 @@ function body(p,pose,focus){
  else if(n!=='Y1')for(let x of [left,w*.29])rect(x,bottom,w*.21,h,.04,gradient(bottom,h,'#84979b','#eff3f2'));
  ctx.restore()
 }
-function draw(f,g,u){
- const [w,h]=size(cv);ctx.clearRect(0,0,w,h);
+// Reserve time for the off-board start, individual insertions and camera zoom.
+// The remainder still spends more time on the earliest annealing samples.
+function staged(){return frames[0].phase==='Off board'}
+function freeCount(){return data.movable??movable}
+function frameIndex(at){
+ const end=frames.length-1;
+ if(!staged())return at*at*end;
+ const n=freeCount();
+ if(at<=.04)return 0;
+ if(at<=.24)return Math.min(end,n*(at-.04)/.20);
+ if(at<=.28)return Math.min(end,n+(at-.24)/.04);
+ return Math.min(end,n+1+((at-.28)/.72)**2*(end-n-1))
+}
+function frameTime(i){
+ const end=frames.length-1;
+ if(i<=0)return 0;
+ if(i>=end)return 1;
+ if(!staged())return Math.sqrt(i/end);
+ const n=freeCount();
+ if(i<=n)return .04+.20*i/n;
+ return .28+.72*Math.sqrt((i-n-1)/(end-n-1))
+}
+function fitStaging(w,h){
+ const normal=unit,cy=oy;
+ // Include all rotated envelopes, not just the footprint origins.
+ unit=1;ox=oy=0;
+ let rx=0,ry=0;
+ frames[0].poses.forEach(([x,y,r],i)=>{
+  const p=parts[i],[l,b,u,v]=p.bbox;
+  for(const a of [l,u])for(const d of [b,v]){
+   const [px,py]=transform(...point([x,y,p.angle+r],a,d));
+   rx=Math.max(rx,Math.abs(px));ry=Math.max(ry,Math.abs(py))
+  }
+ });
+ const z=Math.max(0,Math.min(1,(t-.24)/.04)),ease=z*z*(3-2*z);
+ const wide=Math.min(normal,(w-52)/(2*rx+2),(h-36)/(2*ry+4));
+ unit=wide+(normal-wide)*ease;ox=w/2;oy=h/2+(cy-h/2)*ease;
+}
+const hits=new Map();
+let split=true;
+function display(f,g,u){
+ const done=!running&&t===1&&f.phase==='Best legal';
+ const both=done&&split;
+ $('stage').classList.toggle('twins',both);
+ $('layout').hidden=!done;
+ $('layout').textContent=both?'Enlarge optimized':'Side by side';
+ if(both){
+  const original={poses:parts.map(p=>[p.x,p.y,0])};
+  $('beforeValue').textContent=data.original.toFixed(2)+' mm';
+  $('afterValue').textContent=f.wire.toFixed(2)+' mm';
+  draw(original,original,0,$('before'));
+ }
+ draw(f,g,u,cv);
+}
+function draw(f,g,u,canvas){
+ ctx=canvas.getContext('2d');
+ const [w,h]=size(canvas);ctx.clearRect(0,0,w,h);
  const angled=$('view').selectedIndex===0;
  tilt=angled ? .78 : 1;angle=angled?-.093:0;unit=Math.min((w-26)/55,(h-10)/(angled?26:25));ox=w/2;oy=h/2+unit*.7;
  if(collection){
   const [x,y,X,Y]=data.bounds,bw=X-x,bh=Y-y;
   unit=Math.min((w-40)/(bw+bh*Math.abs(Math.sin(angle))+2),(h-20)/((bh+bw*Math.abs(Math.sin(angle)))*tilt+3));oy=h/2+unit*.5;
  }
+ if(staged()&&t<.28)fitStaging(w,h);
  const poses=f.poses.map(([x,y,a],i)=>{const [v,z,d]=g.poses[i];return [x+(v-x)*u,y+(z-y)*u,a+((d-a+540)%360-180)*u]});
  base();parts.forEach((p,i)=>pads(p,poses[i],i===selected));
  if($('air').checked)ratsnest(poses);
- if(selected>=0&&!parts[selected].locked){
+ if(t<1&&selected>=0&&!parts[selected].locked){
   const trail=frames.slice(0,frames.indexOf(f)+1).map(k=>transform(...k.poses[selected].slice(0,2)));
   path(trail,'#ffdd8f95',1.4)
  }
- screen=poses.map(([x,y])=>transform(x,y));
+ screen=poses.map(([x,y])=>transform(x,y));hits.set(canvas,screen);
  const order=parts.map((p,i)=>i).sort((i,j)=>screen[i][1]-screen[j][1]);
  if(collection)order.sort((i,j)=>Number(parts[j].bottom)-Number(parts[i].bottom));
  for(let i of order){
@@ -311,28 +388,29 @@ function draw(f,g,u){
   let [x,y]=screen[i];let font=Math.max(10,Math.min(14,unit*.62));ctx.font='600 '+font+'px Consolas,monospace';ctx.textAlign='center';
   let bw=ctx.measureText(n).width+8,bh=font+4;
   y+=collection?unit*.38:n==='X1'?unit*1.25:n==='X3'?0:n==='IC1'?unit*1.55:n.startsWith('JP')?(n==='JP1'?-1:1)*unit*1.15:unit*.73;
+  if(i!==selected&&(x<bw/2||x>w-bw/2||y<bh/2||y>h-bh/2))continue;
   if(i!==selected&&used.some(([a,b,c])=>Math.abs(y-b)<bh&&Math.abs(x-a)<(bw+c)*.5))continue;
   used.push([x,y,bw]);rect(x-bw/2,y-bh/2,bw,bh,4,i===selected?'#f5df90':'#061219cf');
   ctx.fillStyle=i===selected?ink:parts[i].bottom?'#a6d3ff':parts[i].locked?'#f9d485':'#a7f8de';ctx.fillText(n,x,y+font*.32);
  }
  if(selected>=0){
   let p=parts[selected],[x,y,a]=poses[selected];$('pick').textContent=p.name+' · '+p.package+(p.bottom?' · back':'')+' · '+(p.locked?'fixed':'movable')+' · '+x.toFixed(2)+', '+y.toFixed(2)+' mm · '+Math.round((a+p.angle+360)%360)+'°'
- }else $('pick').textContent='Click a part to follow its motion'
+ }else $('pick').textContent=t===1&&split?'Click a part to highlight it in both layouts':'Click a part to follow its motion'
 }
 function chart(){
  const c=$('chart'),[w,h]=size(c),k=c.getContext('2d');k.clearRect(0,0,w,h);
  for(let [key,col] of [['overlap','#ff997e'],['wire','#74ebbe']]){
   const values=frames.map(f=>f[key]),min=Math.min(...values),max=Math.max(...values);
-  k.beginPath();values.forEach((v,i)=>k.lineTo(w*Math.sqrt(i/(frames.length-1)),6+(h-14)*(1-(v-min)/(max-min||1))));
+  k.beginPath();values.forEach((v,i)=>k.lineTo(w*frameTime(i),6+(h-14)*(1-(v-min)/(max-min||1))));
   k.strokeStyle=col;k.lineWidth=1.6;k.stroke()
  }
  k.beginPath();k.moveTo(t*w,0);k.lineTo(t*w,h);k.strokeStyle='#d1dde4';k.stroke()
 }
 function render(){
- const u=t*t*(frames.length-1),i=Math.floor(u+1e-9),f=frames[i],g=frames[Math.min(frames.length-1,i+1)];
- draw(f,g,Math.max(0,u-i));chart();
+ const u=t===1?frames.length-1:frameIndex(t),i=Math.floor(u+1e-9),f=frames[i],g=frames[Math.min(frames.length-1,i+1)];
+ display(f,g,Math.max(0,u-i));chart();
  $('phase').textContent=f.phase+'  /  seed '+currentSeed;
- $('progress').textContent=f.step.toLocaleString('en-US')+' / '+data.steps.toLocaleString('en-US')+' trials';
+ $('progress').textContent=staged()&&i<=freeCount()?i+' / '+freeCount()+' on board':f.step.toLocaleString('en-US')+' / '+data.steps.toLocaleString('en-US')+' trials';
  $('status').textContent=running?'● SOLVING':playing?'▶ REPLAY':t===1?'✓ MODEL CHECKED':'Ⅱ PAUSED';
  $('wire').textContent=f.wire.toFixed(2)+' mm';if(!collection)$('near').textContent=f.near.toFixed(2)+' mm';$('temp').textContent=f.temp.toFixed(3);
  $('overlap').textContent=f.overlap.toFixed(2)+' mm²';$('overlap').style.color=f.overlap>.00001?'#ffa887':'#75ebbe';
@@ -340,14 +418,14 @@ function render(){
  const change=100*(f.wire/data.original-1);$('delta').textContent=(change>0?'+':'')+change.toFixed(1)+'% vs. input';
  $('seek').value=t*10000;$('play').textContent=playing?'Pause':'Play';$('reset').hidden=t===1
 }
-function seek(x,run=false){advance=0;t=Math.max(0,Math.min(1,x));playing=run;dirty=true}
-function step(s){seek(Math.sqrt(Math.max(0,Math.round(t*t*(frames.length-1))+s)/(frames.length-1)))}
+function seek(x,run=false){if(x<1)split=true;advance=0;t=Math.max(0,Math.min(1,x));playing=run;dirty=true}
+function step(s){seek(frameTime(Math.round(frameIndex(t))+s))}
 function loop(now){
  if(tour&&advance&&now>advance&&!document.hidden){
   const k=+$('design').value+1;if(k<collection.length)choose(k,0,true);else setTour(false)
  }
  if(playing&&!document.hidden){
-  t=Math.min(1,t+Math.min(70,now-last)/36000*Number($('speed').value));if(t>=1){playing=false;if(tour)advance=now+1500}dirty=true;
+  t=Math.min(running&&staged()?Math.min(.24,.04+.20*(frames.length-1)/freeCount()):1,t+Math.min(70,now-last)/(staged()?48000:36000)*Number($('speed').value));if(t>=1){playing=false;if(tour)advance=now+9000}dirty=true;
  }
  last=now;if(dirty){render();dirty=false}requestAnimationFrame(loop)
 }
@@ -356,7 +434,8 @@ $('start').onclick=()=>seek(0);$('best').onclick=()=>seek(1);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('seek').oninput=e=>seek(Number(e.target.value)/10000);
 $('chart').onclick=e=>seek(e.offsetX/$('chart').clientWidth);
-cv.onclick=e=>{let index=-1,d=Infinity;screen.forEach(([x,y],i)=>{if(!visible(parts[i]))return;let r=Math.hypot(e.offsetX-x,e.offsetY-y);if(r<d&&r<unit*2.5){index=i;d=r}});selected=selected===index?-1:index;dirty=true};
+$('layout').onclick=()=>{split=!split;dirty=true};
+for(const c of [cv,$('before')])c.onclick=e=>{let index=-1,d=Infinity;hits.get(c).forEach(([x,y],i)=>{if(!visible(parts[i]))return;let r=Math.hypot(e.offsetX-x,e.offsetY-y);if(r<d&&r<unit*2.5){index=i;d=r}});selected=selected===index?-1:index;dirty=true};
 document.onkeydown=e=>{
  if(['INPUT','SELECT'].includes(e.target.tagName))return;
  if(e.code==='Space'){e.preventDefault();$('play').click()}
@@ -378,10 +457,13 @@ $('new').onclick=async()=>{
    let {value,done}=await reader.read();if(done)break;
    let lines=(pending+value).split('\n');pending=lines.pop();
    for(const l of lines){if(!l)continue;let f=JSON.parse(l);if(f.error)throw Error(f.error);received.push(f)}
-   if(received.length>1){frames=received;seek(1)}
+   if(received.length>1){
+    if(frames!==received){frames=received;seek(staged()?0:1,staged())}
+    else dirty=true
+   }
   }
   if(received.at(-1)?.phase!=='Best legal')throw Error('Incomplete search');
-  frames=received;if(collection){$('failed').textContent='Live search · Fusion DRC not run';$('winner').textContent=frames.at(-1).wire.toFixed(2)+' mm';$('runs').selectedIndex=-1}seek(0,true)
+  frames=received;if(collection){$('failed').textContent='Live search · Fusion DRC not run';$('winner').textContent=frames.at(-1).wire.toFixed(2)+' mm';$('runs').selectedIndex=-1}if(!staged())seek(0,true)
  }catch(err){frames=saved;currentSeed=old;$('seed').value=old;$('msg').textContent=err.message;seek(1)}
  finally{if(collection)$('design').disabled=$('runs').disabled=$('tour').disabled=false;running=false;$('new').disabled=false;dirty=true}
 };

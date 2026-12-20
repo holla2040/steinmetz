@@ -193,7 +193,7 @@ def design(key, tree):
                    movable=len(p.movable), gap=p.clearance, restrict=[])
 
 
-def run(key, source, folder, seed, steps, send=None):
+def run(key, source, folder, seed, steps, send=None, *, offboard=True):
     p, data = design(key, ET.parse(source))
     frames = []
 
@@ -206,11 +206,11 @@ def run(key, source, folder, seed, steps, send=None):
             send(frames[-1])
 
     t = time.monotonic()
-    result = dict(key=key, seed=seed, steps=steps, movable=data["movable"],
+    result = dict(key=key, seed=seed, steps=steps, offboard=offboard, movable=data["movable"],
                   fixed=len(data["locks"]), original=data["original"])
     try:
         xy, rot = anneal.anneal(p, steps=steps, seed=seed, observe=capture,
-                                overlap_area=p.overlap_area)
+                                overlap_area=p.overlap_area, offboard=offboard)
     except ValueError as exc:
         if send:
             raise
@@ -354,11 +354,12 @@ def gallery(folder, runs, results):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--output", type=Path, default=ROOT / "output/annealing-comparison")
+    ap.add_argument("--output", type=Path, default=ROOT / "output/annealing-offboard")
+    ap.add_argument("--from-original", action="store_true", help="start from initial component positions")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--serve", action="store_true")
     ap.add_argument("--replay", action="store_true", help="reuse saved trials and any local Fusion measurements")
-    ap.add_argument("--port", type=int, default=8164)
+    ap.add_argument("--port", type=int, default=8166)
     args = ap.parse_args()
     folder = args.output
     folder.mkdir(exist_ok=True, parents=True)
@@ -373,7 +374,8 @@ def main():
             ap.error("Use --replay for measured results or --output to run a fresh comparison elsewhere")
         runs = []
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
-            tasks = [pool.submit(run, key, inputs / (key+".brd"), folder, seed, 40000)
+            tasks = [pool.submit(run, key, inputs / (key+".brd"), folder, seed, 40000,
+                                 offboard=not args.from_original)
                      for seed in SEEDS for key in FIXTURES]
             for future in as_completed(tasks):
                 row = future.result()
@@ -393,7 +395,7 @@ def main():
         def stream(key, seed, send):
             if key not in FIXTURES:
                 raise ValueError("Unknown board")
-            run(key, inputs / (key+".brd"), folder, seed, 40000, send)
+            run(key, inputs / (key+".brd"), folder, seed, 40000, send, offboard=runs[0].get("offboard", False))
 
         serve(page, args.port, stream)
 
