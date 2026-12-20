@@ -100,7 +100,6 @@ function choose(k,trial=0,auto=false){
  $('locklist').textContent=data.locks.join(' · ');
  $('original').textContent=data.original.toFixed(2)+' mm';
  $('winner').textContent=frames.at(-1).wire.toFixed(2)+' mm';
- $('side').value='both';
  const note=data.failed.length?'No legal result for seed '+data.failed.join(', '):'';
  const alt=data.runs.find(r=>r.fusion&&r.fusion.drc<data.runs[0].fusion?.drc);
  $('failed').textContent=alt?'Seed '+alt.seed+' has fewer DRC errors than the shortest run. Select it above to replay.':note;
