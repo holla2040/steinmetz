@@ -22,8 +22,12 @@ The selection is read over the bridge (see ``src/selection.py``): GROUP-select
 the parts in the Board editor (the rubber-band Group tool) and they're captured
 automatically. ``--only`` bypasses that with an explicit ref list.
 
-The objective is airwire length + a small crossing penalty; optional halo
-(spreading) and edge-margin terms are available but **off by default**. Rotation
+By default, airwire length and a small crossing penalty guide placement.
+Use --strategy affinity with --pair C1=U1 for explicit pin proximity,
+congestion for crowded signal corridors or escape for pad obstructions.
+Each adds refinement after the airwire solution. Use --dry-run to preview.
+
+Optional halo and edge-margin terms are **off by default**. Rotation
 is chosen jointly with position in ``--rotate`` steps (default 90° => 0/90/180/270;
 ``--rotate 1`` = free 1°). Placed origins snap to one tenth of Fusion's current
 main grid by default; use ``--grid`` for the full main grid or ``--nogrid`` to
@@ -35,6 +39,9 @@ positions** of every moved part against its prediction — the gate that proves 
 transform matched Fusion. Changes are unsaved until you save in Fusion.
 
     python src/place.py                 # place the current selection (90° steps)
+    python src/place.py --strategy escape --dry-run
+    python src/place.py --strategy congestion --dry-run
+    python src/place.py --strategy affinity --only C1 --pair C1=U1 --dry-run
     python src/place.py --rotate 1      # let parts rotate freely, in 1° steps
     python src/place.py --only R4 R5 R8 # override the selection with these refs
     python src/place.py --refine-only   # quench the current layout, no re-seed
@@ -55,6 +62,7 @@ import time
 
 import boardapi
 import drc as drc_mod
+import strategies
 from board import Board, ContactBox, read_board
 from bridge import (CMD_FAILED, CMD_NOT_EXECUTED, FusionBridge, FusionError,
                     fusion_scratch_path)
@@ -859,6 +867,13 @@ def main():
     started = time.monotonic()
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--strategy", choices=strategies.STRATEGIES, default="airwire",
+                    help="optional refinement after the default airwire placement")
+    ap.add_argument("--pair", action="append", default=[], metavar="PART=ANCHOR",
+                    help="pull shared pads toward a frozen anchor, even on planes "
+                         "(repeatable with affinity, congestion or escape)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="preview moves without writing or running Fusion DRC")
     ap.add_argument("--rotate", type=float, default=90.0, metavar="DEG",
                     help="rotation granularity in degrees (default: 90). Rotation "
                          "is always on; --rotate 1 lets parts rotate freely in 1° "
@@ -923,6 +938,13 @@ def main():
     if args.rotate <= 0:
         ap.error("--rotate step must be a positive number of degrees")
 
+    if args.strategy == "airwire" and args.pair:
+        ap.error("--pair requires --strategy affinity, congestion or escape")
+    if args.strategy == "affinity" and not args.pair:
+        ap.error("--strategy affinity requires at least one --pair PART=ANCHOR")
+    if args.pos_step <= 0 or args.nudge < 0 or args.quench_passes < 0:
+        ap.error("use positive --pos-step, nonnegative --nudge and --quench-passes")
+
     def setting(label: str, value: str) -> None:
         print(f"{label + ':':<15} {value}")
 
@@ -982,18 +1004,27 @@ def main():
     how = ("pours, then names" if placer.poured else
            "names and pin count" + ("" if live is None else "; no pours on the board"))
     setting("Plane nets", f"{', '.join(plane) or 'none'} (by {how})")
-    skipped = {name for name, _ in placer.unscored}
+    try:
+        targets = strategies.pair_targets(placer, args.pair)
+    except ValueError as exc:
+        ap.error(str(exc))
+    paired = {board.elements[e].name for e in targets}
+    if args.strategy != "airwire":
+        setting("Strategy", args.strategy)
+        if paired:
+            setting("Pad pairs", ", ".join(args.pair))
+    skipped = {name for name, _ in placer.unscored} - paired
     placing = sorted(board.elements[e].name for e in placer.movable
                      if board.elements[e].name not in skipped)
     setting("Placing", f"{', '.join(placing) or 'none'} ({len(placer.anchors)} parts frozen)")
     if skipped:
         setting("Not optimized", ", ".join(
-            f"{n} ({', '.join(nets) or 'no nets'})" for n, nets in placer.unscored))
-        if any(nets for _, nets in placer.unscored):
+            f"{n} ({', '.join(nets) or 'no nets'})" for n, nets in placer.unscored if n in skipped))
+        if any(nets for n, nets in placer.unscored if n in skipped):
             print("  These parts are only on power/plane nets, which don't count. "
                   "Use --include-nets to place them.")
     drc_before = None
-    if live is not None and not args.no_drc:
+    if live is not None and not args.no_drc and not args.dry_run:
         try:
             drc_before = drc_mod.check(bridge, board, expect_doc=args.doc)
         except FusionError as exc:
@@ -1002,9 +1033,10 @@ def main():
     before_len = placer.airwire(placer.orig)
     before_cross = placer.crossings(placer.orig)
     progress.log("optimizing placement")
+    md = args.max_displacement
     if args.refine_only:
         # Quench the layout as it sits, bounded so it stays "your placement, tidied".
-        md = args.max_displacement if args.max_displacement is not None else 5.0
+        md = md if md is not None else 5.0
         final = dict(placer.orig)
         rotations = {e: 0.0 for e in placer.movable}
         final, rotations = placer.improve(final, rotations, nudge=args.nudge,
@@ -1020,6 +1052,17 @@ def main():
                                           passes=args.quench_passes,
                                           max_disp=args.max_displacement,
                                           progress=progress)
+    if args.strategy != "airwire":
+        progress.log(f"refining for {args.strategy}")
+        setting("Airwire seed", str(strategies.metrics(placer, final, rotations, targets)))
+        try:
+            final, rotations = strategies.refine(
+                placer, final, rotations, args.strategy, targets, nudge=args.nudge,
+                pos_step=args.pos_step, angle_step=args.rotate, passes=args.quench_passes,
+                max_disp=md, progress=progress)
+        except ValueError as exc:
+            ap.error(str(exc))
+        setting("Refined", str(strategies.metrics(placer, final, rotations, targets)))
     progress.log("scoring final placement")
     after_len = placer.airwire(final, rotations)
     after_cross = placer.crossings(final, rotations)
@@ -1046,6 +1089,10 @@ def main():
     n_move = sum(1 for a in actions if a[3] > 0.01)
     n_rot = sum(1 for a in actions if a[4])
     print(f"\n{n_move} part(s) move, {n_rot} rotate.")
+
+    if args.dry_run:
+        print("Dry run. No placement commands or Fusion DRC issued.")
+        return
 
     # ROTATE (relative, preserves mirror) then MOVE — both pivot on the element
     # origin, so order is immaterial to the final pad positions. The part name

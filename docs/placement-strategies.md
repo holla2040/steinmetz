@@ -1,0 +1,151 @@
+# What should go next to a pin?
+
+Keep the default airwire placer for a first layout. Add **affinity** when you
+know which device a passive serves. Try **escape** when nearby pads block
+routes. Use **congestion** to explore alternative paths for crowded buses.
+The experiments below show why each makes sense in different circumstances.
+
+![Four placements of the same six-channel board](img/placement-strategies.svg)
+
+The upper panels have identical signal length. The pin-aware layout puts
+C1 beside U1 and cuts the sum of their supply and return pad distances
+from 22.33 to 2.01 mm. Neither of those nets participates in the default
+signal objective.
+
+## Preview on a Fusion board
+
+Use the active board and the existing GROUP selection or give an explicit
+list. In these examples U1 stays fixed. Substitute your own references.
+
+```sh
+steinmetz place --dry-run
+steinmetz place --dry-run --strategy affinity --only C1 C2 --pair C1=U1 --pair C2=U1
+steinmetz place --dry-run --strategy congestion --only R1 R2 R3 R4
+steinmetz place --dry-run --strategy escape --only R1 R2 R3 R4
+steinmetz place --dry-run --strategy escape --only C1 R1 R2 --pair C1=U1
+```
+
+Dry runs read the design, report positions and skip Fusion DRC and placement
+commands. Removing `--dry-run` uses the existing write and verification path.
+Check the document, geometry, actual airwires and DRC before saving.
+The new modes have been tested offline. Use an unrouted copy for experiments.
+
+## What changes
+
+[Steinmetz's normal placement](PLACE.md) provides a common starting point.
+It minimizes estimated signal length using a minimum spanning tree (MST),
+with crossing, orientation and optional spacing costs. Each new strategy
+retains these costs and adds its own term during a second search. This
+separates what we reward from how we search for it.
+
+- **Affinity** adds four times the sum of distances from each shared pad on
+  the movable part to the nearest same-net pin on its named anchor. The pair
+  provides explicit local intent even for ignored, hidden or poured nets.
+  The global signal list stays unchanged. The search can jump directly to
+  neighborhoods around anchor pins and the closest package edge for buried
+  pins. Each movable part can have one anchor. Check that the parts share
+  the intended supply as well as ground. A single common net suffices.
+  Multiple capacitors can target the same pin. This estimates proximity.
+  Loop inductance also depends on the actual return path, vias and stackup.
+  See [Analog Devices on decoupling and return paths](https://www.analog.com/en/resources/analog-dialogue/articles/2022/09/02/02/40/what-are-the-basic-guidelines-for-layout-design-of-mixed-signal-pcbs.html).
+- **Congestion** divides the board into 2 mm squares. Each signal airwire
+  contributes its length in each square divided by 2 mm, sampled at intervals
+  of at most 1 mm. The sum of squared tile loads adds one mm of cost per
+  unit. Crowded parallel nets can incur a cost even if they never cross.
+  The tile origin matters. This estimates demand without measuring available
+  tracks. [OpenROAD's routability-driven placement](https://openroad.readthedocs.io/en/latest/main/openroad/gpl/README.html)
+  is a related example of feeding congestion information into placement.
+- **Escape** adds 6 mm for each signal edge where both simple paths hit pad
+  copper. It tries a straight section followed by a 45° diagonal and the
+  reverse order. Each path needs clearance plus half a nominal 0.15 mm
+  trace width. Moving a part can also block routes between two fixed parts,
+  so the score includes those paths. The estimator projects all copper pad
+  boxes onto one layer, exempts boxes containing an endpoint and treats
+  other boxes as obstacles even on the same net. Rotated rectangles are
+  bounded conservatively. Existing traces, vias, pours, copper keepouts and
+  mutual trace conflicts are outside this estimate.
+
+The weights in [strategies.py](../src/strategies.py) are initial heuristics.
+Pairing also works with congestion or escape. These refinements reuse
+Steinmetz's geometry checks and candidate scoring. Each sweep tries
+`--rotate` steps and a local `--nudge` window sampled at `--pos-step`.
+The extra search also uses `--quench-passes` as its sweep limit and stops
+when no candidate improves its cost. The implementation checks the seed
+and result for frozen parts, mirrored rotations, displacement, snapping,
+component spacing and the rectangular board margin. An illegal seed stops
+the refinement. It cannot repair every infeasible board or guarantee a
+global optimum.
+
+## Does it help routing?
+
+The [offline comparison](../scripts/compare_placement.py) runs a separate
+four-direction A* grid search after placement. The placer never sees the
+grid results. Every entry below averages ten routing orders on one layout
+per case. Larger numbers mean more MST edges connected. Every layout passed
+the placement geometry checks.
+
+| Strategy | Six channels / 12 | Reversed bus / 16 | Feather / 48 |
+|---|---:|---:|---:|
+| Airwire | 12.0 | 10.3 | 26.7 |
+| Affinity | 12.0 | 10.3 | 25.5 |
+| Congestion | 12.0 | 10.2 | 25.9 |
+| Escape | 12.0 | 9.9 | 27.2 |
+| Escape with pairs | 12.0 | 9.9 | 25.3 |
+
+The reversed bus shows the danger of picking a winner from a single run.
+Congestion beat airwire in the first three orders, then lost that advantage
+across ten. On the Feather, escape won five orders, tied two and lost three.
+Its average gain of half an edge is weak evidence. The larger effect was
+routing order itself, with the airwire layout ranging from 19 to 32 successes.
+
+### Feather detail
+
+| Strategy | Signal mm | Crossings | Pair mm | Tile pressure | Blocked / 48 |
+|---|---:|---:|---:|---:|---:|
+| Airwire | 418.79 | 54 | 10.24 | 433.59 | 31 |
+| Affinity | 418.79 | 54 | 7.44 | 433.59 | 32 |
+| Congestion | 422.24 | 53 | 10.24 | 421.34 | 30 |
+| Escape | 418.48 | 55 | 10.24 | 444.21 | 27 |
+| Escape with pairs | 418.69 | 57 | 7.53 | 434.16 | 26 |
+
+The combination cleared the most simple paths but had the lowest grid mean.
+A pad-clear path can still compete with another trace. A good next experiment
+would compare multiple candidate placements with Fusion's checked routing on
+disposable board copies, tracking new DRC errors, connected nets, actual copper
+length and vias. Keep required component relationships as acceptance criteria.
+
+## Reproduce
+
+From the checkout with the project installed, run the two synthetic cases and
+tests with no Fusion session.
+
+```sh
+python scripts/compare_placement.py --shuffles 7
+python -m unittest discover -s tests -t .
+```
+
+For the third case, download [Adafruit's Feather 32u4 Basic rev B board](https://github.com/adafruit/Adafruit-Feather-32u4-Basic-Proto-PCB/blob/42d06b39d8afeb23881364d3a9fabe1cc80b6dd5/Adafruit%20Feather%2032u4%20Basic%20rev%20B.brd)
+by Limor Fried / Adafruit Industries. The benchmark reads a local copy.
+The board is not redistributed here.
+
+```sh
+python scripts/compare_placement.py --shuffles 7 --feather "Adafruit Feather 32u4 Basic rev B.brd"
+```
+
+- Both synthetic boards have fixed U1, J1 and J2, one movable series resistor
+  per channel and C1 paired to U1. The second reverses eight channels.
+- The Feather experiment moves 11 parts (`R*`, C7, C9, Y1) with 19 fixed.
+  C7=U2 and C9=IC1 are experimental assignments. The reader is specific to
+  this fixture. It takes pad geometry and net connectivity, approximates
+  packages by padded copper envelopes, omits artwork and uses a rectangular
+  50.8 × 22.86 mm boundary. It discards original routing. These scores do
+  not evaluate Adafruit's finished layout.
+- All runs use 90° steps, 0.05 mm placement grid, 0.1 mm clearance, 1 mm
+  edge margin and six sweeps per stage. Pair distances are measured for all
+  strategies and optimized only in the two paired runs.
+- The grid uses one layer, 0.15 mm pitch and nominal width, pad obstacles,
+  and a one-cell buffer around occupied tracks. Order is input, shortest
+  first, longest first, then seven shuffles with seed 2040. There are no
+  vias or retries. Tests share a netlist, placement and pad model. The ten
+  orders measure sensitivity on the same board. Real manufacturability
+  and electrical performance require separate checks.

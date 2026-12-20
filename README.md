@@ -74,6 +74,11 @@ including the IC, as frozen context. Selected parts that are only on power or
 plane nets are listed as not optimized; `--include-nets VCC VSS` makes the
 placer count such nets.
 
+[Compare placement strategies](docs/placement-strategies.md) for pin proximity,
+routing congestion and pad escape. Preview with `steinmetz place --dry-run`.
+For a bypass capacitor, `steinmetz place --dry-run --strategy affinity --only C1 --pair C1=U1`
+targets the supply and return pads shared with a fixed U1.
+
 ## The path
 
 ```mermaid

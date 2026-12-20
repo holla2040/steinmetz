@@ -18,7 +18,7 @@ steinmetz = "steinmetz_cli:main"
 # Flat source layout: the modules live in src/ (steinmetz is only the project name)
 # and import each other by bare name, so every module the CLI reaches is listed.
 [tool.setuptools]
-py-modules = ["bridge", "scr", "board", "boardapi", "placevec", "selection", "place",
+py-modules = ["bridge", "scr", "board", "boardapi", "placevec", "strategies", "selection", "place",
               "screenshot", "drc", "airwires", "route", "report", "schematic",
               "libsearch", "export", "migrate", "steinmetz_cli"]
 

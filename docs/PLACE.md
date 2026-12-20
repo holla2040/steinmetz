@@ -9,6 +9,10 @@ connectivity-driven: it puts each selected part where *its own* nets are shortes
 against the fixed board, chooses its rotation jointly, spreads out overlaps, and
 lets the parts settle — rather than nudging an existing layout.
 
+Use `steinmetz place --dry-run` to preview the proposed moves. See
+[placement strategies](placement-strategies.md) for optional pin affinity,
+congestion and pad escape refinement and their offline comparison.
+
 ## Iterative tightening loop
 
 To tighten a GROUP-selected set of parts until it converges, run the ready-made
