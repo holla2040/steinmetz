@@ -210,9 +210,8 @@ Thirteen nets remained open in every trial, including GND, +3V3, VBUS
 and USB D−. None of these test boards is ready for fabrication.
 
 This is a single trial per mode on one board with three unique placements.
-For the next experiment, preserve ground connectivity and prioritize the
-USB pair and supply nets before optimizing length. Compare checked results
-after every refill.
+The [routing feedback experiment](routing-feedback.md) starts from escape
+and records the changes needed to close the remaining connections in Fusion.
 
 ## Reproduce
 
