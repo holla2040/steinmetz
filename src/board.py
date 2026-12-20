@@ -204,7 +204,20 @@ def pad_boxes(geometry: dict) -> list[ContactBox]:
         if dia <= 0:
             dia = (d.get("drill") or 0.0) + 2 * AUTO_PAD_RING
         r = dia / 2
-        boxes.append(ContactBox(d["x"] - r, d["y"] - r, d["x"] + r, d["y"] + r))
+        # Long pads grow symmetrically. Offset pads grow from the drill
+        # along the pad's local +X axis before the footprint rotation.
+        left, right = -r, r
+        if d.get("shape") in ("long", "offset"):
+            extra = dia * d.get("elongation", 100) / 100
+            if d["shape"] == "offset":
+                right += extra
+            else:
+                left -= extra / 2
+                right += extra / 2
+        box = _rotated_box([(left, -r), (right, -r), (right, r), (left, r)],
+                           float(d.get("angle") or 0))
+        boxes.append(ContactBox(d["x"] + box.x1, d["y"] + box.y1,
+                                d["x"] + box.x2, d["y"] + box.y2))
     return boxes
 
 
@@ -239,14 +252,19 @@ def read_board(bridge: FusionBridge, api_geometry: bool = True) -> Board:
     fails, they are estimated from the connected SMD rows as before.
     """
     bridge.ensure_board()
+    # MCP geometry follows the document unit. The object API pad boxes,
+    # grid, clearances and the placement solver already use millimetres.
     els = bridge.electronics_read(
         "electronics.Element",
-        fields=["object_id", "name", "value", "x", "y", "angle", "package_object_id"])
+        fields=["object_id", "name", "value", "x", "y", "angle", "package_object_id"],
+        mm_fields=("x", "y"))
     mirror_by_id = _read_mirror_flags(bridge)
     pkgs = bridge.electronics_read(
-        "electronics.Package", fields=["object_id", "name", "x1", "y1", "x2", "y2"])
+        "electronics.Package", fields=["object_id", "name", "x1", "y1", "x2", "y2"],
+        mm_fields=("x1", "y1", "x2", "y2"))
     contacts = bridge.electronics_read(
-        "electronics.Contact", fields=["object_id", "name", "x", "y", "package_object_id"])
+        "electronics.Contact", fields=["object_id", "name", "x", "y", "package_object_id"],
+        mm_fields=("x", "y"))
     layers = bridge.electronics_read(
         "electronics.Layer", fields=["name", "number"])
     sigs = bridge.electronics_read("electronics.Signal", fields=["object_id", "name"])
@@ -254,18 +272,23 @@ def read_board(bridge: FusionBridge, api_geometry: bool = True) -> Board:
         "electronics.ContactRef",
         fields=["element_object_id", "contact_object_id", "signal_object_id"])
     smds = bridge.electronics_read(
-        "electronics.Smd", fields=["object_id", "name", "contact_object_id", "x", "y", "dx", "dy"])
+        "electronics.Smd", fields=["object_id", "name", "contact_object_id", "x", "y", "dx", "dy"],
+        mm_fields=("x", "y", "dx", "dy"))
     pads_th = bridge.electronics_read(
-        "electronics.Pad", fields=["object_id", "contact_object_id", "x", "y"])
+        "electronics.Pad", fields=["object_id", "contact_object_id", "x", "y"],
+        mm_fields=("x", "y"))
     wires = bridge.electronics_read(
         "electronics.Wire",
-        fields=["x1", "y1", "x2", "y2", "width", "layer", "package_object_id", "board_object_id"])
+        fields=["x1", "y1", "x2", "y2", "width", "layer", "package_object_id", "board_object_id"],
+        mm_fields=("x1", "y1", "x2", "y2", "width"))
     rects = bridge.electronics_read(
         "electronics.Rectangle",
-        fields=["x1", "y1", "x2", "y2", "angle", "layer", "package_object_id", "board_object_id"])
+        fields=["x1", "y1", "x2", "y2", "angle", "layer", "package_object_id", "board_object_id"],
+        mm_fields=("x1", "y1", "x2", "y2"))
     circles = bridge.electronics_read(
         "electronics.Circle",
-        fields=["x", "y", "radius", "width", "layer", "package_object_id", "board_object_id"])
+        fields=["x", "y", "radius", "width", "layer", "package_object_id", "board_object_id"],
+        mm_fields=("x", "y", "radius", "width"))
 
     elements = {e["object_id"]: Element(
         object_id=e["object_id"], name=e["name"], value=e.get("value") or "",
@@ -368,7 +391,10 @@ def read_board(bridge: FusionBridge, api_geometry: bool = True) -> Board:
             continue
         exclude_boxes[eid] = boxes
 
-    outline_wires = [w for w in wires if w.get("layer") == OUTLINE_LAYER]
+    # Package-local cutouts also live on Dimension. Their coordinates are
+    # relative to footprint origins and must never enlarge the board.
+    outline_wires = [w for w in wires if w.get("layer") == OUTLINE_LAYER
+                     and not w.get("package_object_id")]
     if outline_wires:
         xs = [w["x1"] for w in outline_wires] + [w["x2"] for w in outline_wires]
         ys = [w["y1"] for w in outline_wires] + [w["y2"] for w in outline_wires]

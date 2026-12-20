@@ -72,8 +72,8 @@ class FusionReport(unittest.TestCase):
     def test_airwire_lines_and_clean_drc(self):
         from tests.fakes import make_live
         after = make_live()
-        out = self.run_report([after, {"doc": {}, "checked": True, "seconds": 0.03,
-                                       "errors": []}])
+        out = self.run_report([{"doc": {}, "checked": True, "seconds": 0.03,
+                                "errors": []}, after])
         self.assertIn("Fusion airwires, signal nets: 15.5 mm  ->  15.5 mm", out)
         self.assertIn("(5 -> 5 airwires)", out)
         self.assertIn("0 -> 0 active error(s); 0 new, 0 of them within 3 mm", out)
@@ -83,12 +83,26 @@ class FusionReport(unittest.TestCase):
         from tests.fakes import err, make_live
         before = {"errors": [err(x=19.0, y=19.0)], "active": [err(x=19.0, y=19.0)]}
         after_errs = [err(x=19.0, y=19.0), err(x=5.4, y=10.0, desc="Clearance")]
-        out = self.run_report([make_live(), {"doc": {}, "checked": True, "seconds": 0.03,
-                                             "errors": after_errs}], drc_before=before)
+        out = self.run_report([{"doc": {}, "checked": True, "seconds": 0.03,
+                                "errors": after_errs}, make_live()], drc_before=before)
         self.assertIn("1 -> 2 active error(s); 1 new, 1 of them within 3 mm", out)
         self.assertIn("Clearance", out)
         self.assertIn("near R1", out)
         self.assertIn("nothing was rolled back", out)
+
+    def test_drc_failure_does_not_hide_airwire_measurements(self):
+        from bridge import FusionError
+        from tests.fakes import make_live
+        out = self.run_report([FusionError("check failed"), make_live()])
+        self.assertIn("DRC after the write failed", out)
+        self.assertIn("Fusion airwires, signal nets", out)
+
+    def test_airwire_read_failure_does_not_hide_drc(self):
+        from bridge import FusionError
+        out = self.run_report([{"doc": {}, "checked": True, "seconds": 0.03,
+                                "errors": []}, FusionError("no Board.airWires")])
+        self.assertIn("Could not re-read", out)
+        self.assertIn("0 -> 0 active error(s)", out)
 
     def test_no_drc_skips_the_check(self):
         from tests.fakes import make_live

@@ -1206,11 +1206,26 @@ def _read_live(bridge: FusionBridge, expect_doc: str | None) -> dict | None:
 def _report_fusion(bridge, args, live, plane_names, model_after, after_board,
                    moved, drc_before) -> None:
     """Print Fusion's airwire totals before/after and the DRC result."""
+    # On an imported board Fusion's incremental ratsnest after MOVE can
+    # change during runDrc. Report the same state the check evaluated.
+    res = None
+    if not args.no_drc:
+        try:
+            res = drc_mod.check(bridge, after_board, expect_doc=args.doc)
+        except FusionError as exc:
+            print(f"DRC after the write failed: {exc}")
     try:
         after_live = boardapi.read_live(bridge, args.doc)
     except FusionError as exc:
         print(f"Could not re-read Fusion's airwires: {exc}")
+    else:
+        _report_airwires(live, after_live, plane_names, model_after)
+    if res is None:
         return
+    _report_drc(res, drc_before, after_board, moved)
+
+
+def _report_airwires(live, after_live, plane_names, model_after):
     b_sig = boardapi.airwire_total(live, plane_names)
     a_sig = boardapi.airwire_total(after_live, plane_names)
     b_all, a_all = boardapi.airwire_total(live), boardapi.airwire_total(after_live)
@@ -1225,13 +1240,9 @@ def _report_fusion(bridge, args, live, plane_names, model_after, after_board,
               + (f": {', '.join(routed)} already have copper, which the MST model "
                  "does not see." if routed else
                  " on an unrouted board - run `steinmetz airwires` to see which net."))
-    if args.no_drc:
-        return
-    try:
-        res = drc_mod.check(bridge, after_board, expect_doc=args.doc)
-    except FusionError as exc:
-        print(f"DRC after the write failed: {exc}")
-        return
+
+
+def _report_drc(res, drc_before, after_board, moved):
     new = drc_mod.attribute(drc_mod.new_errors(drc_before["errors"] if drc_before else [],
                                                res["errors"]),
                             drc_mod.part_points(after_board))

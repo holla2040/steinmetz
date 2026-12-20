@@ -349,12 +349,15 @@ class FusionBridge:
 
     def electronics_read(self, entity_type: str, fields: list[str] | None = None,
                          filters: list[dict] | None = None,
-                         page: int = 1000) -> list[dict]:
+                         page: int = 1000, *, mm_fields: tuple[str, ...] = ()) -> list[dict]:
         """Read all rows of an ``electronics.<Class>`` entity.
 
         Auto-paginates (the server caps a page at 100 by default / 1000 max),
         so the result is never silently truncated. ``filters`` is a list of
         ``{"property", "op", "value"}``; ``fields`` selects columns (omit = all).
+        By default values are raw. For the named length fields, convert each
+        page from its coordinate_unit to mm. Older replies without a unit
+        retain the historical assumption of mm.
         """
         obj: dict[str, Any] = {}
         if fields:
@@ -368,6 +371,16 @@ class FusionBridge:
             payload = self._tool("fusion_mcp_electronics_read",
                                  {"entity_type": entity_type, "object": obj})
             batch = payload.get("items", [])
+            if mm_fields and batch:
+                unit = str(payload.get("coordinate_unit", "mm")).lower()
+                scale = {"mm": 1.0, "inch": 25.4, "mil": 0.0254, "mic": 0.001}.get(unit)
+                if scale is None:
+                    raise FusionError(f"unknown coordinate unit {unit!r} for {entity_type}")
+                if scale != 1.0:
+                    for row in batch:
+                        for key in mm_fields:
+                            if row.get(key) is not None:
+                                row[key] *= scale
             items.extend(batch)
             if not batch or not (payload.get("pagination") or {}).get("hasMore"):
                 break

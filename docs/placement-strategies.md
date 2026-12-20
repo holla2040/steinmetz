@@ -28,7 +28,7 @@ steinmetz place --dry-run --strategy escape --only C1 R1 R2 --pair C1=U1
 Dry runs read the design, report positions and skip Fusion DRC and placement
 commands. Removing `--dry-run` uses the existing write and verification path.
 Check the document, geometry, actual airwires and DRC before saving.
-The new modes have been tested offline. Use an unrouted copy for experiments.
+Use an unrouted copy for experiments. See the live Fusion check below.
 
 ## What changes
 
@@ -113,6 +113,46 @@ A pad-clear path can still compete with another trace. A good next experiment
 would compare multiple candidate placements with Fusion's checked routing on
 disposable board copies, tracking new DRC errors, connected nets, actual copper
 length and vias. Keep required component relationships as acceptance criteria.
+
+## Live Fusion check
+
+Fusion Insider 2707.1.23 on Windows ran four separate placements of the
+Feather rev B board. For each run I removed the original signal wires and
+vias from a local EAGLE copy, deduplicated contact references, retained
+pours and imported a fresh unsaved document. I ran `RATSNEST;` to initialize
+Fusion's airwires after import. Each run used `--only "R*" C7 C9 Y1`, with
+`--pair C7=U2 --pair C9=IC1` for affinity. The board supplied 0.2032 mm
+clearance and a 0.0635 mm main grid. Placement used one tenth of that grid.
+These results differ from the offline grid experiment in both geometry
+and measurement.
+
+| Mode | Fusion signal mm | Fusion all nets mm | Model signal mm | Estimated blocked paths |
+|---|---:|---:|---:|---:|
+| Original | 432.91 | 516.80 | 431.6 | — |
+| Airwire | 420.44 | 513.18 | 418.9 | 32/48 |
+| Affinity | 420.44 | 513.18 | 418.9 | 32/48 |
+| Congestion | 422.53 | 505.85 | 420.5 | 32/48 |
+| Escape | 421.84 | 514.12 | 420.3 | 31/48 |
+
+The signal column excludes +3V3, VBAT and GND. Fusion's readings were
+taken after DRC because the check refreshed the incremental airwires.
+The model and Fusion still differed slightly, including on VBUS.
+These lengths describe unrouted connections. They cannot establish final
+trace length or routing completion.
+
+All four runs verified 11/11 part origins within 0.05 mm, passed the
+pad-position check and left the 23 other elements unchanged. The paired
+parts already had a combined distance of 7.75 mm after the airwire stage.
+Affinity found no better legal move. Selected parts excluded from signal
+scoring can still shift during legalization.
+
+Each run went from 34 active errors to 30, with zero new errors. The
+remaining errors were board outline clearance violations. The test board
+is unsuitable for fabrication. An earlier run had added an overlap near
+R7 because the USB connector mounting pad was offset. The reader now
+accounts for the board's long and offset pad elongation rules, converts
+inch coordinates to mm and excludes package cutouts from the board bounds.
+When the elongation rules are unavailable, the model assumes 100% extension.
 
 ## Reproduce
 

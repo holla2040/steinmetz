@@ -18,9 +18,9 @@ never loads a rules file (``runDrc(file)`` replaces the board's rules).
 
 Facts measured on 2707.1.23 that the code relies on:
 
-* Airwires are current after every move, route and pour - no ``RATSNEST``.
-  On an unrouted board their total equals the Euclidean MST over each net's
-  pads (2352.71 mm both ways over 205 nets).
+* On a native unrouted board, airwires matched the Euclidean MST over
+  each net's pads (2352.71 mm both ways over 205 nets). An imported EAGLE
+  board needed RATSNEST to initialize, and DRC refreshed totals after MOVE.
 * ``Error.errorType`` is 1 warning, 2 error, 4 airwire - one above the
   ``ErrorTypes`` enum. DRC errors carry position and layer but no net or part
   names, so they are attributed by position (``drc.attribute``).
@@ -34,6 +34,7 @@ Facts measured on 2707.1.23 that the code relies on:
 from __future__ import annotations
 
 import re
+import uuid
 
 from bridge import FusionBridge, fusion_scratch_path
 
@@ -125,17 +126,14 @@ def rule_mm(text: str | None) -> float | None:
     return float(m[1]) * _UNIT_MM[m[2]] if m else None
 
 
-def read_clearance(bridge: FusionBridge, expect_doc: str | None = None) -> dict:
-    """The copper clearance two parts' pads need on this board, in mm.
+def _read_rules(bridge: FusionBridge, expect_doc: str | None = None) -> dict:
+    """Read pad clearance and elongation settings from the board.
 
-    Returns ``{"net_class", "pad_pad", "clearance"}``: the largest clearance of
-    the net classes in use, the design rules' different-net pad to pad clearance
-    (``mdPadPad``), and the larger of the two. A value that cannot be read is
-    None. The API has no design rules object, so the board is exported to the
+    The API has no design rules object, so the board is exported to the
     Fusion scratch dir, its ``<designrules>`` are read, and the file is deleted.
     The board itself is not changed.
     """
-    path = fusion_scratch_path("steinmetz_rules.brd")
+    path = fusion_scratch_path(f"steinmetz_rules_{uuid.uuid4().hex}.brd")
     body = "\n".join([
         "import os",
         "import xml.etree.ElementTree as _ET",
@@ -143,23 +141,28 @@ def read_clearance(bridge: FusionBridge, expect_doc: str | None = None) -> dict:
         "    b = _board()",
         "    ncs = [s.netClass for s in _items(b.signals)]",
         "    cls = max([_mm(n.clearance) for n in ncs if n] or [0.0])",
-        f"    path, rule = {path!r}, None",
+        f"    path, rules = {path!r}, {{}}",
         "    try:",
         "        os.makedirs(os.path.dirname(path), exist_ok=True)",
         "        em = b.exportManager",
         "        if em.execute(em.createEagleBrdExportOptions(path)):",
-        "            for p in _ET.parse(path).getroot().iter('param'):",
-        "                if p.get('name') == 'mdPadPad':",
-        "                    rule = p.get('value')",
+        "            for p in _ET.parse(path).findall('.//designrules/param'):",
+        "                if p.get('name') in ('mdPadPad', 'psElongationLong', 'psElongationOffset'):",
+        "                    rules[p.get('name')] = p.get('value')",
         "    except Exception:",
-        "        rule = None",
+        "        rules = {}",
         "    finally:",
         "        if os.path.exists(path):",
         "            os.remove(path)",
-        "    _emit({'net_class': cls, 'pad_pad': rule})",
+        "    _emit(dict(rules, net_class=cls))",
     ])
-    r = bridge.run_json(body, expect_doc)
-    cls, rule = r["net_class"] or None, rule_mm(r["pad_pad"])
+    return bridge.run_json(body, expect_doc)
+
+
+def read_clearance(bridge: FusionBridge, expect_doc: str | None = None) -> dict:
+    """Maximum net-class and design-rule pad clearance in mm, where available."""
+    r = _read_rules(bridge, expect_doc)
+    cls, rule = r["net_class"] or None, rule_mm(r.get("mdPadPad"))
     return {"net_class": cls, "pad_pad": rule,
             "clearance": max([v for v in (cls, rule) if v is not None], default=None)}
 
@@ -197,7 +200,8 @@ def read_pad_geometry(bridge: FusionBridge, expect_doc: str | None = None) -> di
 
     Returns ``{element name: {"package": str, "smds": [{"name", "x", "y",
     "dx", "dy", "angle", "layer"}], "pads": [{"name", "x", "y", "diameter",
-    "drill"}]}}``. Unlike the MCP ``Smd`` rows joined through ``ContactRef``,
+    "drill", "shape", "angle", "elongation" (percent for long/offset)}]}}``.
+    Unlike the MCP ``Smd`` rows joined through ``ContactRef``,
     this covers unconnected pads and through-hole pads. A through-hole pad
     with an automatic diameter reads ``diameter`` 0.
     """
@@ -214,13 +218,24 @@ def read_pad_geometry(bridge: FusionBridge, expect_doc: str | None = None) -> di
         "                           'dx': _mm(s.dx), 'dy': _mm(s.dy), 'angle': s.angle,",
         "                           'layer': s.layer} for s in _items(p.smds)],",
         "                 'pads': [{'name': d.name, 'x': _mm(d.x), 'y': _mm(d.y),",
-        "                           'diameter': _mm(d.diameter), 'drill': _mm(d.drill)}",
+        "                           'diameter': _mm(d.diameter), 'drill': _mm(d.drill),",
+        "                           'angle': d.angle, 'shape': {3: 'long', 4: 'offset'}.get(d.shape)}",
         "                          for d in _items(p.pads)]}",
         "            by_pkg[p.name] = g",
         "        out[e.name] = g",
         "    _emit(out)",
     ])
-    return bridge.run_json(body, expect_doc)
+    geometry = bridge.run_json(body, expect_doc)
+    # Pad.elongation is an alias for drill slot length. The copper extension
+    # is a board rule expressed as a percentage of the pad diameter.
+    elongated = [pad for g in geometry.values() for pad in g.get("pads", [])
+                 if pad.get("shape") in ("long", "offset")]
+    if elongated:
+        rules = _read_rules(bridge, expect_doc)
+        for pad in elongated:
+            key = "psElongation" + pad["shape"].capitalize()
+            pad["elongation"] = float(rules.get(key, 100))
+    return geometry
 
 
 def poured_nets(live: dict) -> set[str]:

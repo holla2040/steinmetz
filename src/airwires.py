@@ -6,12 +6,12 @@
 
 The placer scores a placement with a Euclidean minimum spanning tree over each
 net's pads (``place.mst_len``). Fusion draws its own ratsnest, readable as
-``Board.airWires`` (current after every edit, no ``RATSNEST`` needed). This
-check puts the two side by side, per net:
+``Board.airWires``. A newly imported board may need RATSNEST to initialize
+and DRC to refresh totals after moves. This compares both values per net.
 
-* On an **unrouted** net they should agree to rounding (measured on Fusion
-  Insider 2707.1.23: identical totals over 205 nets). A difference there means
-  the model's pad positions are wrong.
+* On an **unrouted** net a mismatch warrants checking pad positions and
+  whether Fusion has refreshed the ratsnest. Imported boards can show
+  discrepancies even after the placement pad-position check passes.
 * On a **partly routed** net, or one connected through a pour, Fusion's
   airwires are shorter than the MST: the MST treats every net as unrouted.
   Those nets are listed as ``routed`` and left out of the verdict.

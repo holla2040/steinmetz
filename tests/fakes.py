@@ -45,7 +45,7 @@ class FakeBridge(bridge_mod.FusionBridge):
             reply = bridge_mod._JSON_START + json.dumps(reply) + bridge_mod._JSON_END
         return {"success": True, "message": reply}
 
-    def electronics_read(self, entity_type, fields=None, filters=None, page=1000):
+    def electronics_read(self, entity_type, fields=None, filters=None, page=1000, *, mm_fields=()):
         return list(self.rows.get(entity_type, []))
 
 

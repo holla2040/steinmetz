@@ -59,6 +59,7 @@ def feather(path):
                 for pkg in lib.findall("packages/package")}
     b = Board({}, {}, {}, [], {}, {}, (0, 0, 50.8, 22.86))
     contacts = {}
+    rules = {p.get("name"): p.get("value") for p in xml.findall("designrules/param")}
     for eid, el in enumerate(xml.findall("elements/element"), 1):
         pkg = packages[el.get("library"), el.get("package")]
         pads = [p for p in pkg if p.tag in ("smd", "pad")]
@@ -73,6 +74,10 @@ def feather(path):
         for pad in pads:
             data = {k: float(pad.get(k, 0)) for k in ("x", "y", "dx", "dy", "drill", "diameter")}
             data["angle"] = float(pad.get("rot", "R0").removeprefix("R"))
+            if pad.get("shape") in ("long", "offset"):
+                data["shape"] = pad.get("shape")
+                key = "psElongation" + data["shape"].capitalize()
+                data["elongation"] = float(rules.get(key, 100))
             geometry[pad.tag+"s"].append(data)
             dx, dy = Placer._rot(data["x"], data["y"], angle)
             contacts[name, pad.get("name")] = (eid, x+dx, y+dy)

@@ -263,7 +263,9 @@ n = b.run_json("def run(_context):\n    _emit(_board().airWires.count)\n",
   integer in internal units, **320,000 per mm** (`bridge.IU_PER_MM`). Inputs
   must be `int`; a float raises `TypeError`, and so does `Units.u2mm(float)`.
   The prelude's `_mm(u)`, `_iu(mm)` and `_pt(x_mm, y_mm)` convert. The MCP read
-  tool returns the document unit (mm) instead. Never mix the two.
+  tool returns the document unit, which can be inches on an imported board.
+  The board reader converts coordinate fields to mm using the response's
+  `coordinate_unit` before combining the two sources.
 - **Wrong-design trap.** With a design (`.fprj`) tab active and several designs
   open, the read tool silently returns another design's rows. Reads and
   commands still follow the active tab. `expect_doc` makes a script check the
