@@ -1,5 +1,7 @@
 # Ten EAGLE placement tests
 
+[Watch all ten full-board runs and compare Fusion results](anneal-boards.md).
+
 Run `python scripts/fetch_eagle.py --smoke` from the project root to
 download the boards and exercise the [annealer](annealing.md). Omit `--smoke`
 to fetch and validate only. The [manifest](../examples/eagle-boards.json)
@@ -35,4 +37,4 @@ OpenLog runs without a legal result under these approximations. Both sides
 share a rectangular placement model based on pad envelopes and outline wire
 endpoints. Cutouts, rounded corners, full package geometry and existing copper
 are outside this test. The trial operates in memory and leaves routed sources
-unchanged. No Fusion routing or DRC was run on these ten designs.
+unchanged. This four-passive smoke test skips Fusion. The full-board study above includes DRC.

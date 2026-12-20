@@ -57,12 +57,14 @@ def _overlap(a, b, gap):
 
 
 def anneal(p, *, steps=40000, seed=2040, angle_step=90, max_disp=None,
-           targets=None, observe=None, progress=None, keepouts=()):
+           targets=None, observe=None, progress=None, keepouts=(), overlap_area=None):
     """Search by changing a part, swapping origins or translating a pair.
 
     The score is the exact non-plane pad MST, twice the paired pad distances
     and a rising penalty for overlapping clearance envelopes. Keepouts are
-    fixed board-coordinate boxes independent of the netlist.
+    fixed board-coordinate boxes independent of the netlist. For fixtures
+    with different obstacles per board face, overlap_area(boxes, changed)
+    can supply the overlap involving at least one changed part, counted once.
     """
     from place import mst_len
 
@@ -131,7 +133,12 @@ def anneal(p, *, steps=40000, seed=2040, angle_step=90, max_disp=None,
             length += min(math.dist(point, p._pad_global(q, xy, rot)) for q in pins)
         return length
 
+    if overlap_area and keepouts:
+        raise ValueError("include keepouts in the supplied overlap model")
+
     def area(ids):
+        if overlap_area:
+            return overlap_area(boxes, ids)
         total = 0.
         for i in ids:
             a = boxes[i]

@@ -1,5 +1,7 @@
 # Watch the Feather placement search
 
+[Watch all ten full-board runs and compare Fusion results](anneal-boards.md).
+
 With the project installed, run these commands from the checkout.
 
 ```sh

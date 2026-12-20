@@ -8,7 +8,10 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 import xml.etree.ElementTree as ET
 
-from compare_placement import Placer, feather
+if __package__:
+    from .compare_placement import Placer, feather
+else:
+    from compare_placement import Placer, feather
 import anneal
 from board import ContactBox
 
@@ -78,7 +81,7 @@ def export_board(source, path, p, centers, rotation):
     tree.write(path, encoding='utf-8', xml_declaration=True)
 
 
-def serve(page, p, keep, port):
+def serve(page, port, stream):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             route = urlsplit(self.path)
@@ -109,7 +112,7 @@ def serve(page, p, keep, port):
                 self.wfile.flush()
 
             try:
-                solve(p, keep, seed, send)
+                stream(parse_qs(route.query).get('board', [''])[0], seed, send)
             except ValueError as exc:
                 send({'error': str(exc)})
             except (ConnectionError, OSError):
@@ -148,7 +151,7 @@ def main():
     page = template.replace('/*PLACEMENT_DATA*/', packed).encode()
     (args.output/'index.html').write_bytes(page)
     if args.serve:
-        serve(page, p, keep, args.port)
+        serve(page, args.port, lambda _, seed, send: solve(p, keep, seed, send))
 
 
 if __name__ == '__main__':
