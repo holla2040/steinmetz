@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steinmetz · Feather placement</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161c;color:#e8efee;font:15px/1.45 "Segoe UI",sans-serif}
+main{max-width:1440px;padding:22px 4vw;margin:auto}header,nav,.bar,.rail,.name{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar{justify-content:space-between}h1,h2,p{margin:0}
+.name{font-size:21px;font-weight:650;letter-spacing:-.6px}.logo{color:#4ce2b2;width:34px;height:34px}
+.muted,small{color:#a3b4c2}small,.mono,#status{font:13px Consolas,monospace}#status{color:#7beac1}
+header{padding-bottom:15px;border-bottom:1px solid #34404a}h1{font-size:clamp(20px,2.25vw,33px);letter-spacing:-1px} .title{margin:18px 0 14px}
+button,select,input{background:#1e2933;color:#ecf4f8;border:1px solid #3a4752;padding:8px 12px;border-radius:7px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#71caaa}button:disabled{opacity:.5}#play,#new{background:#74ebbe;color:#102825;font-weight:650;border-color:transparent}
+#play{min-width:100px}input[type=number]{width:101px;cursor:text}canvas{display:block;width:100%}#board{height:clamp(320px,53vh,690px);cursor:crosshair;background:radial-gradient(ellipse at center,#263842,#111a23 75%)}
+#stage{border-radius:13px;overflow:hidden;border:1px solid #3c4a55;background:#17212b}
+.rail{padding:10px 15px;justify-content:space-between;color:#bbcbd6;font-size:13px}label{cursor:pointer}input[type=checkbox],input[type=range]{accent-color:#74ebbe;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0;gap:14px}.stats div{padding:0 14px;border-left:2px solid #3b4b58}.stats div:first-child{border-color:#75eac2}.stats span{display:block;color:#adc0c9;font-size:13px}.stats b{font:600 clamp(16px,1.75vw,24px) "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#timeline{position:relative;height:66px;margin-bottom:12px;cursor:pointer}#chart{height:100%}#seek{position:absolute;left:0;bottom:-8px;padding:0;width:100%;margin:0}
+#pick{min-height:21px;color:#97e3d3}#summary{color:#b3c6d0;font-size:14px}footer{color:#91a5b5;font-size:13px;margin:14px 0}#progress{min-width:120px}#msg{color:#ffc68c}#phase{color:#86eec6;font-weight:600}
+@media(max-width:760px){.stats{grid-template-columns:repeat(3,1fr)}main{padding:12px 3vw}#board{height:320px}.rail,nav,.bar{gap:7px}button,input,select{padding:6px 9px}.stats div{padding-left:7px}}
+</style>
+<main><header><div class=name><svg class=logo viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 25V8h20l7 7H14l-3-3m21-1v17H12l-7-7h17l3 3"/><circle cx="4" cy="28" r="2"/><circle cx="32" cy="8" r="2"/></svg>Steinmetz <small> / PLACEMENT</small></div>
+<nav><span id=status></span><label for=seed>Seed</label><input type=number id=seed min=0 max=999999><button id=new>Run annealing</button></nav></header>
+<div class="bar title"><div><h1>Feather 32u4 Basic <span class=muted>Rev B</span></h1><p id=summary></p></div><nav><label><input type=checkbox id=air checked> Airwires</label><label><input type=checkbox id=refs checked> Labels</label><label><input type=checkbox id=boxes> Clearance</label><select id=view aria-label="Projection"><option>Angled</option><option>Top</option></select></nav></div>
+<div id=stage><canvas id=board aria-label="Animated Feather components"></canvas>
+<div class=rail><span id=pick>Click a part to follow its motion</span><span><b style="color:#5fe7c9">●</b> Movable &nbsp; <b style="color:#f4cb7f">◆</b> Fixed &nbsp; <b style="color:#ff9176">▨</b> Copper keepout</span></div></div>
+<div class=stats><div><span>Signal airwires</span><b id=wire></b></div><div><span>Overlap incl. clearance</span><b id=overlap></b></div><div><span>Paired pads</span><b id=near></b></div><div><span>Temperature</span><b id=temp></b></div><div><span>Accepted moves</span><b id=accepted></b></div></div>
+<div class=bar><span id=phase></span><small id=progress></small><small><span style="color:#74ebbe">━ Airwires</span> &nbsp; <span style="color:#ff997e">━ Overlap</span> · separate scales</small></div>
+<div id=timeline><canvas id=chart></canvas><input type=range id=seek min=0 max=10000 step=1 value=0 aria-label="Placement timeline"></div>
+<div class=bar><nav><button id=play>Pause</button><button id=reset>Replay</button><button id=prev title="Previous snapshot">←</button><button id=next title="Next snapshot">→</button><select id=speed aria-label="Speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></nav>
+<nav><button id=start>Start</button><button id=best>Best legal</button><span id=delta></span></nav></div>
+<p id=msg></p><footer>Simulated annealing · 50.8 × 22.86 mm · Sampled solver states with interpolated motion. Airwires exclude GND. Legality uses placement envelopes, not fabrication DRC. Board by Limor Fried / Adafruit Industries.</footer></main>
+<script>
+const data=/*PLACEMENT_DATA*/, $=id=>document.getElementById(id),parts=data.parts;
+let frames=data.frames, running=false, playing=true, t=0, selected=-1, last=0, dirty=true, screen=[], currentSeed=data.seed;
+const cv=$('board'),ctx=cv.getContext('2d'),pi=Math.PI,rad=pi/180;
+$('seed').value=data.seed;
+const movable=parts.filter(p=>!p.locked).length;
+$('summary').textContent=movable+' movable parts  ·  '+(parts.length-movable)+' fixed footprints  ·  2 fixed holes  ·  '+data.steps.toLocaleString('en-US')+' trials';
+const online=location.protocol==='http:';
+if(!online){$('new').hidden=true;$('seed').disabled=true}
+function size(c){
+ const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ c.getContext('2d').setTransform(d,0,0,d,0,0);return [w,h]
+}
+function fill(col){ctx.fillStyle=col;ctx.fill()}
+function stroke(col,w=.05){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
+function rect(x,y,w,h,r,col,line){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(col)fill(col);if(line)stroke(line)
+}
+function circle(x,y,r,col,line){ctx.beginPath();ctx.arc(x,y,r,0,2*pi);if(col)fill(col);if(line)stroke(line)}
+function path(coords,col,w){ctx.beginPath();for(let pt of coords)ctx.lineTo(...pt);stroke(col,w)}
+function gradient(y,h,a,b){let g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+const ink='#0c1118',gold='#eeaf57',metal='#d7e4e9',green='#55ffca';
+let angle,tilt,unit,ox,oy;
+function transform(x,y,z=0){
+ let u=x-25.4,v=11.43-y;
+ return [ox+unit*(u*Math.cos(angle)-v*Math.sin(angle)),oy+unit*((u*Math.sin(angle)+v*Math.cos(angle))*tilt-z*Math.sqrt(1-tilt*tilt))]
+}
+function local(x,y,deg,z=0){
+ ctx.save();ctx.translate(...transform(x,y,z));ctx.scale(unit,unit*tilt);ctx.rotate(angle-deg*rad);ctx.scale(1,-1)
+}
+function point(p,dx,dy){let a=p[2]*rad;return [p[0]+dx*Math.cos(a)-dy*Math.sin(a),p[1]+dx*Math.sin(a)+dy*Math.cos(a)]}
+function edge(a,b,col,w=.8){path([a,b],col,w)}
+function ratsnest(poses){
+ for(const net of data.nets){
+  const points=net.map(([i,x,y])=>point(poses[i],x,y)), used=new Set([0]);
+  const active=net.some(v=>v[0]===selected);
+  if(selected>=0&&!active)continue;
+  while(used.size<net.length){
+   let cost=Infinity,a,b;
+   for(let i of used)for(let j=0;j<net.length;j++)if(!used.has(j)){
+    let d=(points[i][0]-points[j][0])**2+(points[i][1]-points[j][1])**2;
+    if(d<cost){a=i;b=j;cost=d}
+   }
+   edge(transform(...points[a]),transform(...points[b]),active?'#f9ed8a':'#bceafa85',active?1.55:.9);used.add(b)
+  }
+ }
+}
+function plated(x,y,r,h){circle(x,y,r,gold,'#f9d385');circle(x,y,h,ink,'#936c3f')}
+function base(){
+ local(0,0,0,-1.25);rect(0,0,50.8,22.86,2.54,'#062822','#507b65');ctx.restore();
+ local(0,0,0);rect(0,0,50.8,22.86,2.54,gradient(0,22.86,'#104e42','#1b7059'),'#72b494');
+ for(let [x,y] of data.holes){circle(x,y,1.86,null,'#a4c1ad');circle(x,y,1.27,ink)}
+ for(let [x,y,u,v] of data.restrict)rect(x,y,u-x,v-y,0,'#fc88568f','#f99371');
+ ctx.restore()
+}
+function pads(part,pose,focus){
+ local(pose[0],pose[1],part.angle+pose[2]);let [x,y,u,v]=part.bbox;
+ if($('boxes').checked||focus)rect(x-.105,y-.105,u-x+.21,v-y+.21,.06,focus?'#62ffdd30':'#86fbfa12',focus?'white':part.locked?'#ffc060':'#7ee4c5');
+ for(let [a,b,c,d] of part.pads){
+  if(part.name.startsWith('JP'))plated((a+c)/2,(b+d)/2,.835,.5);
+  else if(part.package.startsWith('MOUNT'))plated(0,0,1.67,1.25);
+  else if(part.package.startsWith('FID'))circle(0,0,.51,gold);
+  else rect(a,b,c-a,d-b,.055,part.locked?'#f1be6d':'#ddb373','#f4d490')
+ }
+ ctx.restore()
+}
+function body(p,pose,focus){
+ let n=p.name,deg=p.angle+pose[2],x=pose[0],y=pose[1],a=p.bbox;
+ if(n.startsWith('JP')||n.startsWith('U$'))return;
+ let w=(a[2]-a[0])*.68,h=(a[3]-a[1])*.78,z=.49,cy=0,col='#252e35';
+ if(n==='IC1'){w=h=7;z=1}
+ else if(n.startsWith('U')){w=2.84;h=1.61;z=1.05}
+ else if(n==='X1'){w=7.9;h=5.18;cy=.6;z=4.3;col='#eee6d1'}
+ else if(n==='X3'){w=7.55;h=5.3;cy=-1.46;z=2.2;col='#9caab2'}
+ else if(n==='SW1'){w=4.1;h=2.9;z=1.25;col='#a5b0b2'}
+ else if(n==='L'||n==='CHG'){w=1.3;h=2.25;col='#dfe1bc'}
+ else if(n==='Y1'){w=3.1;h=1.45;col='#a4b4c4';z=.86}
+ else if(n.startsWith('C')){col='#c89963';z=.8}
+ const left=-w/2,bottom=cy-h/2;
+ local(x,y,deg);rect(left-.12,bottom-.18,w+.32,h+.3,.15,'#02181280');ctx.restore();
+ const levels=tilt===1?0:Math.ceil(z*unit*.55);
+ for(let k=0;k<levels;k++){
+  local(x,y,deg,z*k/levels);rect(left,bottom,w,h,.12,n==='X1'?'#b0ac9e':n==='X3'?'#6f818c':'#0c1116');ctx.restore()
+ }
+ local(x,y,deg,z);
+ rect(left,bottom,w,h,.12,gradient(bottom,h,col,({X1:'#fffefa',X3:'#d9e2e6',SW1:'#e0e3e6',Y1:'#e5ebef'})[n]|| (n.startsWith('C')?'#f2cd93':'#41484f')),focus?'#fbef94':'#111c20');
+ if(n==='X3'){
+  rect(-3.5,-3.85,7,1.1,.15,ink);rect(-2.65,-3.65,5.3,.21,.06,metal);
+  for(let i of [-1,1])rect(i*2.35-.4,-1.9,.8,1.4,.11,'#42525f')
+ }else if(n==='X1'){
+  rect(-3.33,-1.42,6.66,3.97,.18,'#a29e8c');
+  for(let i of [-1,1]){rect(i*1-.22,-.8,.44,2.55,.05,gold);rect(i*3.5-.36,-1.5,.72,4.3,.08,'#fffcf0')}
+ }else if(n==='SW1'){circle(0,0,1.05,ink);circle(0,.06,.8,'#444e54')}
+ else if(n==='IC1'||n.startsWith('U')){
+  circle(left+.36,cy+h/2-.36,.14,'#b8c4ce');
+  if(n==='IC1'){ctx.scale(1,-1);ctx.fillStyle='#a7b7bb';ctx.font='bold .85px monospace';ctx.textAlign='center';ctx.fillText('32U4',0,.25)}
+ }else if(n==='L'||n==='CHG')rect(-.44,-.55,.88,1.1,.1,n==='L'?'#8bffb4':'#ffc24b');
+ else if(n!=='Y1')for(let x of [left,w*.29])rect(x,bottom,w*.21,h,.04,gradient(bottom,h,'#84979b','#eff3f2'));
+ ctx.restore()
+}
+function draw(f,g,u){
+ const [w,h]=size(cv);ctx.clearRect(0,0,w,h);
+ const angled=$('view').selectedIndex===0;
+ tilt=angled ? .78 : 1;angle=angled?-.093:0;unit=Math.min((w-26)/55,(h-10)/(angled?26:25));ox=w/2;oy=h/2+unit*.7;
+ const poses=f.poses.map(([x,y,a],i)=>{const [v,z,d]=g.poses[i];return [x+(v-x)*u,y+(z-y)*u,a+((d-a+540)%360-180)*u]});
+ base();parts.forEach((p,i)=>pads(p,poses[i],i===selected));
+ if($('air').checked)ratsnest(poses);
+ if(selected>=0&&!parts[selected].locked){
+  const trail=frames.slice(0,frames.indexOf(f)+1).map(k=>transform(...k.poses[selected].slice(0,2)));
+  path(trail,'#ffdd8f95',1.4)
+ }
+ screen=poses.map(([x,y])=>transform(x,y));
+ const order=parts.map((p,i)=>i).sort((i,j)=>screen[i][1]-screen[j][1]);
+ for(let i of order)body(parts[i],poses[i],i===selected);
+ const used=[];
+ for(let i of [selected,...order].filter((x,k,a)=>x>=0&&a.indexOf(x)===k)){
+  let n=parts[i].name;
+  if(i!==selected&&(!$('refs').checked||n.startsWith('U$')))continue;
+  let [x,y]=screen[i];let font=Math.max(10,Math.min(14,unit*.62));ctx.font='600 '+font+'px Consolas,monospace';ctx.textAlign='center';
+  let bw=ctx.measureText(n).width+8,bh=font+4;
+  y+=n==='X1'?unit*1.25:n==='X3'?0:n==='IC1'?unit*1.55:n.startsWith('JP')?(n==='JP1'?-1:1)*unit*1.15:unit*.73;
+  if(i!==selected&&used.some(([a,b,c])=>Math.abs(y-b)<bh&&Math.abs(x-a)<(bw+c)*.5))continue;
+  used.push([x,y,bw]);rect(x-bw/2,y-bh/2,bw,bh,4,i===selected?'#f5df90':'#061219cf');
+  ctx.fillStyle=i===selected?ink:parts[i].locked?'#f9d485':'#a7f8de';ctx.fillText(n,x,y+font*.32);
+ }
+ if(selected>=0){
+  let p=parts[selected],[x,y,a]=poses[selected];$('pick').textContent=p.name+' · '+p.package+' · '+(p.locked?'fixed':'movable')+' · '+x.toFixed(2)+', '+y.toFixed(2)+' mm · '+Math.round((a+p.angle+360)%360)+'°'
+ }else $('pick').textContent='Click a part to follow its motion'
+}
+function chart(){
+ const c=$('chart'),[w,h]=size(c),k=c.getContext('2d');k.clearRect(0,0,w,h);
+ for(let [key,col] of [['overlap','#ff997e'],['wire','#74ebbe']]){
+  const values=frames.map(f=>f[key]),min=Math.min(...values),max=Math.max(...values);
+  k.beginPath();values.forEach((v,i)=>k.lineTo(w*Math.sqrt(i/(frames.length-1)),6+(h-14)*(1-(v-min)/(max-min||1))));
+  k.strokeStyle=col;k.lineWidth=1.6;k.stroke()
+ }
+ k.beginPath();k.moveTo(t*w,0);k.lineTo(t*w,h);k.strokeStyle='#d1dde4';k.stroke()
+}
+function render(){
+ const u=t*t*(frames.length-1),i=Math.floor(u+1e-9),f=frames[i],g=frames[Math.min(frames.length-1,i+1)];
+ draw(f,g,Math.max(0,u-i));chart();
+ $('phase').textContent=f.phase+'  /  seed '+currentSeed;
+ $('progress').textContent=f.step.toLocaleString('en-US')+' / '+data.steps.toLocaleString('en-US')+' trials';
+ $('status').textContent=running?'● SOLVING':playing?'▶ REPLAY':t===1?'✓ MODEL CHECKED':'Ⅱ PAUSED';
+ $('wire').textContent=f.wire.toFixed(2)+' mm';$('near').textContent=f.near.toFixed(2)+' mm';$('temp').textContent=f.temp.toFixed(3);
+ $('overlap').textContent=f.overlap.toFixed(2)+' mm²';$('overlap').style.color=f.overlap>.00001?'#ffa887':'#75ebbe';
+ $('accepted').textContent=f.accepted.toLocaleString('en-US');
+ const change=100*(f.wire/data.original-1);$('delta').textContent=(change>0?'+':'')+change.toFixed(1)+'% vs. input';
+ $('seek').value=t*10000;$('play').textContent=playing?'Pause':'Play';$('reset').hidden=t===1
+}
+function seek(x,run=false){t=Math.max(0,Math.min(1,x));playing=run;dirty=true}
+function step(s){seek(Math.sqrt(Math.max(0,Math.round(t*t*(frames.length-1))+s)/(frames.length-1)))}
+function loop(now){
+ if(playing&&!document.hidden){
+  t=Math.min(1,t+Math.min(70,now-last)/36000*Number($('speed').value));if(t>=1)playing=false;dirty=true;
+ }
+ last=now;if(dirty){render();dirty=false}requestAnimationFrame(loop)
+}
+$('play').onclick=()=>seek(t===1?0:t,!playing);$('reset').onclick=()=>seek(0,true);
+$('start').onclick=()=>seek(0);$('best').onclick=()=>seek(1);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('seek').oninput=e=>seek(Number(e.target.value)/10000);
+$('chart').onclick=e=>seek(e.offsetX/$('chart').clientWidth);
+cv.onclick=e=>{let index=-1,d=Infinity;screen.forEach(([x,y],i)=>{let r=Math.hypot(e.offsetX-x,e.offsetY-y);if(r<d&&r<unit*2.5){index=i;d=r}});selected=selected===index?-1:index;dirty=true};
+document.onkeydown=e=>{
+ if(['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.code==='Space'){e.preventDefault();$('play').click()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+};
+for(let id of ['air','refs','boxes','view'])$(id).onchange=()=>dirty=true;
+window.onresize=()=>dirty=true;
+$('new').onclick=async()=>{
+ if(running||!$('seed').reportValidity()||!$('seed').value)return;
+ const seed=Number($('seed').value);
+ const saved=frames,old=currentSeed;
+ currentSeed=seed;$('seed').value=seed;running=true;$('new').disabled=true;$('msg').textContent='';seek(0);
+ try{
+  const response=await fetch('/run?seed='+seed);if(!response.ok)throw Error('Solver unavailable');
+  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let pending='',received=[];
+  while(true){
+   let {value,done}=await reader.read();if(done)break;
+   let lines=(pending+value).split('\n');pending=lines.pop();
+   for(const l of lines){if(!l)continue;let f=JSON.parse(l);if(f.error)throw Error(f.error);received.push(f)}
+   if(received.length>1){frames=received;seek(1)}
+  }
+  if(received.at(-1)?.phase!=='Best legal')throw Error('Incomplete search');
+  frames=received;seek(0,true)
+ }catch(err){frames=saved;currentSeed=old;$('seed').value=old;$('msg').textContent=err.message;seek(1)}
+ finally{running=false;$('new').disabled=false;dirty=true}
+};
+requestAnimationFrame(loop);
+</script></html>

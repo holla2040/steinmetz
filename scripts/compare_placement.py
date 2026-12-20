@@ -1,7 +1,8 @@
 """Offline placement comparison. Run without Fusion or any file arguments.
 
 Optional --feather takes the Adafruit Feather 32u4 Basic rev B EAGLE board
-described in docs/placement-strategies.md. The importer is fixture-specific.
+described in docs/placement-strategies.md. The importer uses rectangular
+outline and package approximations.
 """
 from __future__ import annotations
 
@@ -51,13 +52,15 @@ def fanout(channels=6, reverse=False):
     return b, ["R*", "C1"], ["C1=U1"]
 
 
-def feather(path):
-    """Extract bare pads and conservative rectangular envelopes from rev B."""
-    xml = ET.parse(path).find("drawing/board")
+def eagle_model(xml):
+    """Pad model for offline smoke tests. Both sides share a rectangular envelope."""
+    wires = xml.findall("plain/wire[@layer='20']")
+    xs = [float(w.get(k)) for w in wires for k in ("x1", "x2")]
+    ys = [float(w.get(k)) for w in wires for k in ("y1", "y2")]
     packages = {(lib.get("name"), pkg.get("name")): pkg
                 for lib in xml.findall("libraries/library")
                 for pkg in lib.findall("packages/package")}
-    b = Board({}, {}, {}, [], {}, {}, (0, 0, 50.8, 22.86))
+    b = Board({}, {}, {}, [], {}, {}, (min(xs), min(ys), max(xs), max(ys)))
     contacts = {}
     rules = {p.get("name"): p.get("value") for p in xml.findall("designrules/param")}
     for eid, el in enumerate(xml.findall("elements/element"), 1):
@@ -66,9 +69,11 @@ def feather(path):
         if not pads:    # artwork
             continue
         name = el.get("name")
-        angle = float(el.get("rot", "R0").removeprefix("R"))
+        rotation = el.get("rot", "R0")
+        mirror = "M" in rotation
+        angle = float(rotation.split("R")[-1]) * (-1 if mirror else 1)
         x, y = float(el.get("x")), float(el.get("y"))
-        b.elements[eid] = Element(eid, name, x, y, angle, eid)
+        b.elements[eid] = Element(eid, name, x, y, angle, eid, mirror=mirror)
         b.packages[eid] = {"name": el.get("package")}
         geometry = {"smds": [], "pads": []}
         for pad in pads:
@@ -79,9 +84,12 @@ def feather(path):
                 key = "psElongation" + data["shape"].capitalize()
                 data["elongation"] = float(rules.get(key, 100))
             geometry[pad.tag+"s"].append(data)
-            dx, dy = Placer._rot(data["x"], data["y"], angle)
+            dx, dy = Placer._rot(-data["x"] if mirror else data["x"], data["y"], angle)
             contacts[name, pad.get("name")] = (eid, x+dx, y+dy)
-        b.contact_boxes[eid] = pad_boxes(geometry)
+        boxes = pad_boxes(geometry)
+        if mirror:
+            boxes = [ContactBox(-a.x2, a.y1, -a.x1, a.y2) for a in boxes]
+        b.contact_boxes[eid] = boxes
         b.exclude_boxes[eid] = [ContactBox(*b.copper_bbox(eid, pad=0.08))]
     for sid, net in enumerate(xml.findall("signals/signal"), 1):
         b.signals[sid] = net.get("name")
@@ -89,6 +97,11 @@ def feather(path):
         for key in refs:
             eid, x, y = contacts[key]
             b.pads.append(Pad(eid, sid, x, y))
+    return b
+
+
+def feather(path):
+    b = eagle_model(ET.parse(path).find("drawing/board"))
     return b, ["R*", "C7", "C9", "Y1"], ["C7=U2", "C9=IC1"]
 
 

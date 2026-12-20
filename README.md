@@ -70,7 +70,7 @@ The intended placement workflow is anchor-first: manually put the IC or other
 reference part where it belongs, leave that anchor **unselected**, then
 GROUP-select only the surrounding parts you want Steinmetz to place toward it.
 The placer moves exactly the selected parts and treats every unselected part,
-including the IC, as frozen context. Selected parts that are only on power or
+including the IC, as frozen context. By default, selected parts that are only on power or
 plane nets are listed as not optimized; `--include-nets VCC VSS` makes the
 placer count such nets.
 
@@ -78,6 +78,11 @@ placer count such nets.
 routing congestion and pad escape. Preview with `steinmetz place --dry-run`.
 For a bypass capacitor, `steinmetz place --dry-run --strategy affinity --only C1 --pair C1=U1`
 targets the supply and return pads shared with a fixed U1.
+
+[Watch the Feather placement search](docs/annealing.md) to see simulated
+annealing move and rotate 21 parts around fixed mechanical features.
+Try `steinmetz place --strategy anneal --dry-run` on a selection, or
+[fetch ten more EAGLE test boards](docs/eagle-tests.md).
 
 ## The path
 

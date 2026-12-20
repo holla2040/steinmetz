@@ -25,7 +25,9 @@ automatically. ``--only`` bypasses that with an explicit ref list.
 By default, airwire length and a small crossing penalty guide placement.
 Use --strategy affinity with --pair C1=U1 for explicit pin proximity,
 congestion for crowded signal corridors or escape for pad obstructions.
-Each adds refinement after the airwire solution. Use --dry-run to preview.
+Each adds refinement after the airwire solution. Alternatively use --strategy
+anneal to search from the current board with temporary overlaps in memory.
+Annealing scores airwires, pairs and overlap only. Use --dry-run to preview.
 
 Optional halo and edge-margin terms are **off by default**. Rotation
 is chosen jointly with position in ``--rotate`` steps (default 90° => 0/90/180/270;
@@ -62,6 +64,7 @@ import time
 
 import boardapi
 import drc as drc_mod
+import anneal
 import strategies
 from board import Board, ContactBox, read_board
 from bridge import (CMD_FAILED, CMD_NOT_EXECUTED, FusionBridge, FusionError,
@@ -867,11 +870,13 @@ def main():
     started = time.monotonic()
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--strategy", choices=strategies.STRATEGIES, default="airwire",
-                    help="optional refinement after the default airwire placement")
+    ap.add_argument("--strategy", choices=(*strategies.STRATEGIES, "anneal"), default="airwire",
+                    help="placement strategy (default: airwire)")
+    ap.add_argument("--steps", type=int, default=40000, help="annealing trials (default: 40000)")
+    ap.add_argument("--seed", type=int, default=2040, help="annealing random seed (default: 2040)")
     ap.add_argument("--pair", action="append", default=[], metavar="PART=ANCHOR",
-                    help="pull shared pads toward a frozen anchor, even on planes "
-                         "(repeatable with affinity, congestion or escape)")
+                    help="pull shared pads together, even on planes "
+                         "(anchor must be frozen unless annealing)")
     ap.add_argument("--dry-run", action="store_true",
                     help="preview moves without writing or running Fusion DRC")
     ap.add_argument("--rotate", type=float, default=90.0, metavar="DEG",
@@ -938,8 +943,10 @@ def main():
     if args.rotate <= 0:
         ap.error("--rotate step must be a positive number of degrees")
 
+    if args.steps < 1:
+        ap.error("--steps must be positive")
     if args.strategy == "airwire" and args.pair:
-        ap.error("--pair requires --strategy affinity, congestion or escape")
+        ap.error("--pair requires --strategy affinity, congestion, escape or anneal")
     if args.strategy == "affinity" and not args.pair:
         ap.error("--strategy affinity requires at least one --pair PART=ANCHOR")
     if args.pos_step <= 0 or args.nudge < 0 or args.quench_passes < 0:
@@ -1005,7 +1012,8 @@ def main():
            "names and pin count" + ("" if live is None else "; no pours on the board"))
     setting("Plane nets", f"{', '.join(plane) or 'none'} (by {how})")
     try:
-        targets = strategies.pair_targets(placer, args.pair)
+        targets = (anneal.pairs(placer, args.pair) if args.strategy == "anneal"
+                   else strategies.pair_targets(placer, args.pair))
     except ValueError as exc:
         ap.error(str(exc))
     paired = {board.elements[e].name for e in targets}
@@ -1013,7 +1021,7 @@ def main():
         setting("Strategy", args.strategy)
         if paired:
             setting("Pad pairs", ", ".join(args.pair))
-    skipped = {name for name, _ in placer.unscored} - paired
+    skipped = set() if args.strategy == "anneal" else {name for name, _ in placer.unscored} - paired
     placing = sorted(board.elements[e].name for e in placer.movable
                      if board.elements[e].name not in skipped)
     setting("Placing", f"{', '.join(placing) or 'none'} ({len(placer.anchors)} parts frozen)")
@@ -1034,7 +1042,17 @@ def main():
     before_cross = placer.crossings(placer.orig)
     progress.log("optimizing placement")
     md = args.max_displacement
-    if args.refine_only:
+    if args.strategy == "anneal":
+        if args.refine_only and md is None:
+            md = 5.0
+        setting("Annealing", f"{args.steps} trials, seed {args.seed}")
+        try:
+            final, rotations = anneal.anneal(
+                placer, steps=args.steps, seed=args.seed, angle_step=args.rotate,
+                max_disp=md, targets=targets, progress=progress)
+        except ValueError as exc:
+            ap.error(str(exc))
+    elif args.refine_only:
         # Quench the layout as it sits, bounded so it stays "your placement, tidied".
         md = md if md is not None else 5.0
         final = dict(placer.orig)
@@ -1052,7 +1070,7 @@ def main():
                                           passes=args.quench_passes,
                                           max_disp=args.max_displacement,
                                           progress=progress)
-    if args.strategy != "airwire":
+    if args.strategy not in ("airwire", "anneal"):
         progress.log(f"refining for {args.strategy}")
         setting("Airwire seed", str(strategies.metrics(placer, final, rotations, targets)))
         try:
@@ -1074,19 +1092,20 @@ def main():
     # Each action: (name, nx, ny, |d|, delta_deg, eid). A part appears if it
     # would move or rotate.
     actions = []
+    move_threshold = 1e-6 if args.strategy == "anneal" else 0.01
     for eid in placer.movable:
         ox, oy = placer.orig[eid]
         nx, ny = final[eid]
         d = math.hypot(nx - ox, ny - oy)
         rot = rotations.get(eid, 0) % 360
-        if d > 0.01 or rot:
+        if d > move_threshold or rot:
             actions.append((board.elements[eid].name, round(nx, 4), round(ny, 4),
                             d, rot, eid))
     actions.sort(key=lambda m: m[0])
     for name, nx, ny, d, rot, _ in actions:
         tag = f"  R{rot:g}" if rot else ""
         print(f"  {name:<5} -> ({nx:>8.2f}, {ny:>8.2f})   |d|={d:6.1f}{tag}")
-    n_move = sum(1 for a in actions if a[3] > 0.01)
+    n_move = sum(1 for a in actions if a[3] > move_threshold)
     n_rot = sum(1 for a in actions if a[4])
     print(f"\n{n_move} part(s) move, {n_rot} rotate.")
 
@@ -1102,7 +1121,7 @@ def main():
     for name, nx, ny, d, rot, _ in actions:
         if rot:
             cmds.append(f"ROTATE R{rot:g} '{name}'")
-        if d > 0.01:
+        if d > move_threshold:
             cmds.append(f"MOVE {name} ({nx} {ny})")
     # Live DRC's violation mode decides where a MOVE lands. In Push mode (what
     # Fusion 2707.1.23 came up in after a restart) a move that passes through

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "pca9685",
+    "repo": "adafruit/Adafruit-16-Channel-PWM-Servo-Driver-PCB",
+    "commit": "32578c83a5ba2946249b80b1aa1fb18ae4e61e7d",
+    "path": "Adafruit PCA9685 rev C.brd",
+    "sha256": "803e6388dd025d2ef9312a7fbe731b7fd5edbd495ca3e93b6ade830a58212da0",
+    "elements": 40,
+    "with_pads": 38,
+    "nets": 46
+  },
+  {
+    "id": "metro328",
+    "repo": "adafruit/Adafruit-METRO-328-PCB",
+    "commit": "1d635d70533c446c925ec77240370cfee4fba7ad",
+    "path": "Metro THM+LDO Rev C - CP2104.brd",
+    "sha256": "683ec429334c86c8da5ffd1286872cacc77376bec9f9b9a67cf85158740fcd84",
+    "elements": 65,
+    "with_pads": 60,
+    "nets": 53
+  },
+  {
+    "id": "bno055",
+    "repo": "adafruit/Adafruit-BNO055-Breakout-PCB",
+    "commit": "64c5a387aa807edb01eff440d1cd07ce4b608642",
+    "path": "Adafruit BNO055 STEMMA QT.brd",
+    "sha256": "f3beeaba3b9b8b36b72486bb36e5402a7707927164a0961747fd45bdb1ec0404",
+    "elements": 30,
+    "with_pads": 26,
+    "nets": 17
+  },
+  {
+    "id": "feather-rp2040",
+    "repo": "adafruit/Adafruit-Feather-RP2040-PCB",
+    "commit": "ea88166891ee0a1697a3899a5d55ab3722a2f125",
+    "path": "Adafruit Feather RP2040 rev B.brd",
+    "sha256": "865cb25ea525635adc16c8729de98b208f8de4e0a5dc83341e6157f052828d02",
+    "elements": 59,
+    "with_pads": 55,
+    "nets": 53
+  },
+  {
+    "id": "powerboost",
+    "repo": "adafruit/Adafruit-PowerBoost-500-Charger-PCB",
+    "commit": "68258d7d14932951b72911ef3be3c1138dce2d6c",
+    "path": "Adafruit PowerBoost 500C.brd",
+    "sha256": "1c7ebdaa8168ddcdbd16c8bc7363d5dc77b9001cd671e5d0048d99fcababbfb5",
+    "elements": 42,
+    "with_pads": 37,
+    "nets": 18
+  },
+  {
+    "id": "motor-shield",
+    "repo": "adafruit/Adafruit-Motor-Shield-V2-PCB",
+    "commit": "ff0173e93d24c1c93d48a2427d4642259dd8ec45",
+    "path": "Adafruit Motor Shield v2.3.brd",
+    "sha256": "f4857ea288f022d48d4b91baca10aa388cab2063eed16279fe70e7ac6c277534",
+    "elements": 52,
+    "with_pads": 50,
+    "nets": 61
+  },
+  {
+    "id": "max31865",
+    "repo": "adafruit/Adafruit-MAX31865-PCB",
+    "commit": "456676008584923c0892454c5a9b0b33346f05f2",
+    "path": "Adafruit MAX31865.brd",
+    "sha256": "d7a818eea5034ef4332b614f41007e14caf73e8c58410d963cfa389bc30e966d",
+    "elements": 29,
+    "with_pads": 25,
+    "nets": 19
+  },
+  {
+    "id": "joystick",
+    "repo": "sparkfun/Qwiic_Joystick",
+    "commit": "872ce30c7db70375220e67d78398a19f7c60b9ab",
+    "path": "Hardware/Qwiic Joystick_Eagle/Qwiic Joystick.brd",
+    "sha256": "a17846c831faea482de2bebfd5a4d39b4f0905b54de5b96ee6fe6fb053b44f38",
+    "elements": 43,
+    "with_pads": 17,
+    "nets": 11
+  },
+  {
+    "id": "openlog",
+    "repo": "sparkfun/Qwiic_OpenLog",
+    "commit": "f3f6a3ec3f70fe4c14612b38fac360f26ee79a4c",
+    "path": "Hardware/Qwiic-OpenLog.brd",
+    "sha256": "eef0112c12bc691637164a21dc202afd789bf97938f3c4305f4cfe324585f287",
+    "elements": 49,
+    "with_pads": 25,
+    "nets": 20
+  },
+  {
+    "id": "gps-rtk2",
+    "repo": "sparkfun/Qwiic_GPS-RTK2",
+    "commit": "898a676f3136b68118331e3683299951df3e7133",
+    "path": "Hardware/Qwiic GPS-RTK2 - ublox ZED-F9P.brd",
+    "sha256": "1cb88be8984942835f81bb83f78aab4d97c9b51927139990c6632aa20d75f259",
+    "elements": 143,
+    "with_pads": 62,
+    "nets": 52
+  }
+]

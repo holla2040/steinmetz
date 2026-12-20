@@ -3,7 +3,8 @@
 Keep the default airwire placer for a first layout. Add **affinity** when you
 know which device a passive serves. Try **escape** when nearby pads block
 routes. Use **congestion** to explore alternative paths for crowded buses.
-The experiments below show why each makes sense in different circumstances.
+To watch parts move, try [simulated annealing on the Feather](annealing.md).
+There are also [ten additional EAGLE test boards](eagle-tests.md).
 
 ![Four placements of the same six-channel board](img/placement-strategies.svg)
 
