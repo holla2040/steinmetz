@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "filename": "atlas48.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "meta": {
+      "version": 3
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.65,
+        "via_drill": 0.3
+      },
+      {
+        "name": "POWER",
+        "clearance": 0.15,
+        "track_width": 0.45,
+        "via_diameter": 0.65,
+        "via_drill": 0.3
+      },
+      {
+        "name": "USB",
+        "clearance": 0.15,
+        "track_width": 0.25,
+        "via_diameter": 0.65,
+        "via_drill": 0.3
+      },
+      {
+        "name": "ANALOG",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.65,
+        "via_drill": 0.3
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "POWER",
+        "pattern": "V3V3"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "AVDD"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "ADC1"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "ADC2"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "ADC3"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "ADC4"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "V12"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "V5"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "DP"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "AIN1"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "AIN2"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "AIN3"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "AIN4"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "OUT1"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "OUT2"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "OUT3"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "OUT4"
+      }
+    ]
+  }
+}

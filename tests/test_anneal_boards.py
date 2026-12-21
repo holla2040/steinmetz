@@ -8,6 +8,25 @@ import anneal
 
 
 class BoardTrials(unittest.TestCase):
+    def test_atlas_native_placement(self):
+        from scripts.anneal_boards import atlas_design
+
+        p, data = atlas_design()
+        self.assertEqual(data["key"], "atlas48")
+        self.assertEqual(set(data["locks"]), {f"J{i}" for i in range(1, 18)})
+        self.assertEqual(len(p.movable), 68)
+        self.assertEqual(len(p.b.pads), 277)
+        self.assertEqual(len(p.targets), 12)
+        self.assertEqual(len(data["holes"]), 4)
+        self.assertAlmostEqual(data["original"], 2440.29757, places=4)
+        refs = p.b.by_name()
+        for name, expect in (("C16", True), ("U1", False)):
+            i = refs[name].object_id
+            def clear(box):
+                return all(anneal._overlap(box, other, p.clearance) == 0 for other in p.fixed[i])
+            self.assertEqual(clear((35, 59, 38, 61)), expect)
+            self.assertFalse(clear((10, 45, 12, 46)))
+
     def test_every_fixture_has_an_explicit_lock_list(self):
         self.assertEqual(set(FIXTURES), {r["id"] for r in MANIFEST})
         for title, locks in FIXTURES.values():

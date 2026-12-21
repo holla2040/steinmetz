@@ -1,0 +1,38 @@
+{
+  "project": "Atlas-48",
+  "design": "Atlas-48",
+  "version": 3,
+  "format": "fdsn",
+  "modified": false,
+  "parts": 85,
+  "schematic_nets": 69,
+  "pin_refs": 277,
+  "attributes_checked": 52,
+  "board_components": 85,
+  "locked": 17,
+  "signals": 69,
+  "tracks_mm": 2113.988,
+  "vias": 104,
+  "signal_layers": [
+    1,
+    304
+  ],
+  "planes": [
+    [
+      "GND",
+      2
+    ],
+    [
+      "V12",
+      303
+    ],
+    [
+      "V3V3",
+      303
+    ]
+  ],
+  "airwires": 0,
+  "mismatches": [],
+  "checked": true,
+  "active_drc": []
+}

@@ -91,6 +91,7 @@ const collection=dataset.boards;
 function choose(k,trial=0,auto=false){
  if(running)return;
  data=collection[k];parts=data.parts;
+ $('legend').textContent=data.analog?'● Movable   ◆ Fixed   ▧ Analog area   ▨ Keepout':'● Movable   ◆ Fixed   ◇ Underside';
  const run=data.runs[trial];
  frames=run.frames;currentSeed=run.seed;selected=-1;advance=0;
  $('seed').value=currentSeed;$('design').value=k;$('msg').textContent='';
@@ -165,6 +166,11 @@ function boardBase(){
  local(0,0,0);boardShape();
  fill(gradient(data.bounds[1],data.bounds[3]-data.bounds[1],red?'#752836':'#104e42',red?'#b64041':'#1b7059'));
  stroke(red?'#fa9391':'#72b494');
+ if(data.analog){
+  const [x,y,u,v]=data.analog;
+  rect(x,y,u-x,v-y,0,'#51cdd72b','#72d6e0');
+  for(const [a,b,c,d] of data.restrict)rect(a,b,c-a,d-b,0,'#fc88568f','#f99371')
+ }
  for(const [x,y,r] of data.holes){circle(x,y,r+.23,null,'#a4c1ad');circle(x,y,r,ink)}
  ctx.restore()
 }
@@ -175,7 +181,7 @@ function packaging(p,pose,focus){
  const {name:n,package:q,bbox:[a,b,c,d]}=p;
  if(!visible(p)||p.distributed||(/FIDUCIAL|MOUNTINGHOLE|TESTPOINT|SOLDERJUMPER|JUMPER_|^SJ|B1,27|^[123]X\d+(_|$|-CLEAN)/.test(q)&&!q.includes('_RA')&&!q.includes('BOX_POSTS')))return;
  if(p.through&&$('side').value!=='both'&&p.bottom!==($('side').value==='back'))return;
- const passive=/^(0[468]|1206|_0805|RESPACK)/.test(q);
+ const passive=/^([RC]0805|0[468]|1206|_0805|RESPACK)/.test(q);
  const cap=passive&&n.startsWith('C'),led=/LED/.test(q),sw=/^SW|RESET/.test(n);
  const connector=p.locked,joy=q==='JOYSTICK',module=q==='ZED-F9P';
  const w=(c-a)*(passive?.65:connector?.91:.8),h=(d-b)*(passive?.75:connector?.87:.8);

@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="9.6.2">
+  <drawing>
+    <settings />
+    <grid distance="0.05" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.025" altunitdist="inch" altunit="inch" />
+    <layers>
+      <layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes" />
+      <layer number="2" name="Route2" color="7" fill="1" visible="no" active="no" />
+      <layer number="3" name="Route3" color="7" fill="1" visible="no" active="no" />
+      <layer number="4" name="Route4" color="7" fill="1" visible="no" active="no" />
+      <layer number="5" name="Route5" color="7" fill="1" visible="no" active="no" />
+      <layer number="6" name="Route6" color="7" fill="1" visible="no" active="no" />
+      <layer number="7" name="Route7" color="7" fill="1" visible="no" active="no" />
+      <layer number="8" name="Route8" color="7" fill="1" visible="no" active="no" />
+      <layer number="9" name="Route9" color="7" fill="1" visible="no" active="no" />
+      <layer number="10" name="Route10" color="7" fill="1" visible="no" active="no" />
+      <layer number="11" name="Route11" color="7" fill="1" visible="no" active="no" />
+      <layer number="12" name="Route12" color="7" fill="1" visible="no" active="no" />
+      <layer number="13" name="Route13" color="7" fill="1" visible="no" active="no" />
+      <layer number="14" name="Route14" color="7" fill="1" visible="no" active="no" />
+      <layer number="15" name="Route15" color="7" fill="1" visible="no" active="no" />
+      <layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes" />
+      <layer number="17" name="Pads" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="18" name="Vias" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="19" name="Unrouted" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="20" name="Dimension" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="21" name="tPlace" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="22" name="bPlace" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="23" name="tOrigins" color="7" fill="1" visible="no" active="yes" />
+      <layer number="24" name="bOrigins" color="7" fill="1" visible="no" active="yes" />
+      <layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="26" name="bNames" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="27" name="tValues" color="7" fill="1" visible="no" active="yes" />
+      <layer number="28" name="bValues" color="7" fill="1" visible="no" active="yes" />
+      <layer number="29" name="tStop" color="7" fill="1" visible="no" active="yes" />
+      <layer number="30" name="bStop" color="7" fill="1" visible="no" active="yes" />
+      <layer number="31" name="tCream" color="7" fill="1" visible="no" active="yes" />
+      <layer number="32" name="bCream" color="7" fill="1" visible="no" active="yes" />
+      <layer number="33" name="tFinish" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="34" name="bFinish" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="35" name="tGlue" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="36" name="bGlue" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="37" name="tTest" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="38" name="bTest" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="39" name="tKeepout" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="40" name="bKeepout" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="41" name="tRestrict" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="42" name="bRestrict" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="43" name="vRestrict" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="44" name="Drills" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="45" name="Holes" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="46" name="Milling" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="47" name="Measures" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="49" name="Reference" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="50" name="dxf" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="51" name="tDocu" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="52" name="bDocu" color="7" fill="1" visible="yes" active="yes" />
+      <layer number="91" name="Nets" color="2" fill="1" />
+      <layer number="92" name="Busses" color="7" fill="1" />
+      <layer number="93" name="Pins" color="7" fill="1" />
+      <layer number="94" name="Symbols" color="4" fill="1" />
+      <layer number="95" name="Names" color="7" fill="1" />
+      <layer number="96" name="Values" color="7" fill="1" />
+      <layer number="97" name="Info" color="7" fill="1" />
+      <layer number="98" name="Guide" color="7" fill="1" />
+    </layers>
+    <board>
+      <plain>
+        <wire x1="0" y1="0" x2="130" y2="0" width="0" layer="20" />
+        <wire x1="130" y1="0" x2="130" y2="108" width="0" layer="20" />
+        <wire x1="130" y1="108" x2="0" y2="108" width="0" layer="20" />
+        <wire x1="0" y1="108" x2="0" y2="0" width="0" layer="20" />
+        <hole x="4" y="104" drill="3.2" />
+        <hole x="126" y="104" drill="3.2" />
+        <hole x="4" y="4" drill="3.2" />
+        <hole x="126" y="4" drill="3.2" />
+        <wire x1="9" y1="51" x2="44" y2="51" width="0.1524" layer="51" />
+        <wire x1="44" y1="51" x2="44" y2="71" width="0.1524" layer="51" />
+        <wire x1="44" y1="71" x2="9" y2="71" width="0.1524" layer="51" />
+        <wire x1="9" y1="71" x2="9" y2="51" width="0.1524" layer="51" />
+        <text x="9" y="71.5" size="1" layer="51">AFE / NO DIGITAL CROSSINGS</text>
+        <rectangle x1="7" y1="44" x2="24" y2="49" layer="39" />
+        <rectangle x1="7" y1="44" x2="24" y2="49" layer="40" />
+        <rectangle x1="7" y1="44" x2="24" y2="49" layer="41" />
+        <rectangle x1="7" y1="44" x2="24" y2="49" layer="42" />
+        <rectangle x1="7" y1="44" x2="24" y2="49" layer="43" />
+      </plain>
+      <libraries>
+        <library name="Atlas48">
+          <packages>
+            <package name="LQFP48">
+              <wire x1="-5.3" y1="-5.3" x2="5.3" y2="-5.3" width="0.1524" layer="51" />
+              <wire x1="5.3" y1="-5.3" x2="5.3" y2="5.3" width="0.1524" layer="51" />
+              <wire x1="5.3" y1="5.3" x2="-5.3" y2="5.3" width="0.1524" layer="51" />
+              <wire x1="-5.3" y1="5.3" x2="-5.3" y2="-5.3" width="0.1524" layer="51" />
+              <text x="-5.3" y="5.45" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-4.25" y="2.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="2" x="-4.25" y="2.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="3" x="-4.25" y="1.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="4" x="-4.25" y="1.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="5" x="-4.25" y="0.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="6" x="-4.25" y="0.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="7" x="-4.25" y="-0.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="8" x="-4.25" y="-0.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="9" x="-4.25" y="-1.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="10" x="-4.25" y="-1.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="11" x="-4.25" y="-2.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="12" x="-4.25" y="-2.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="13" x="2.75" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="14" x="2.25" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="15" x="1.75" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="16" x="1.25" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="17" x="0.75" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="18" x="0.25" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="19" x="-0.25" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="20" x="-0.75" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="21" x="-1.25" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="22" x="-1.75" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="23" x="-2.25" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="24" x="-2.75" y="-4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="25" x="4.25" y="-2.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="26" x="4.25" y="-2.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="27" x="4.25" y="-1.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="28" x="4.25" y="-1.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="29" x="4.25" y="-0.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="30" x="4.25" y="-0.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="31" x="4.25" y="0.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="32" x="4.25" y="0.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="33" x="4.25" y="1.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="34" x="4.25" y="1.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="35" x="4.25" y="2.25" dx="1.5" dy="0.28" layer="1" />
+              <smd name="36" x="4.25" y="2.75" dx="1.5" dy="0.28" layer="1" />
+              <smd name="37" x="-2.75" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="38" x="-2.25" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="39" x="-1.75" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="40" x="-1.25" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="41" x="-0.75" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="42" x="-0.25" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="43" x="0.25" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="44" x="0.75" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="45" x="1.25" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="46" x="1.75" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="47" x="2.25" y="4.25" dx="0.28" dy="1.5" layer="1" />
+              <smd name="48" x="2.75" y="4.25" dx="0.28" dy="1.5" layer="1" />
+            </package>
+            <package name="XTAL">
+              <wire x1="-2.55" y1="-0.95" x2="2.55" y2="-0.95" width="0.1524" layer="51" />
+              <wire x1="2.55" y1="-0.95" x2="2.55" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="2.55" y1="0.95" x2="-2.55" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="-2.55" y1="0.95" x2="-2.55" y2="-0.95" width="0.1524" layer="51" />
+              <text x="-2.55" y="1.1" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-1.75" y="0" dx="1" dy="1.3" layer="1" />
+              <smd name="2" x="1.75" y="0" dx="1" dy="1.3" layer="1" />
+            </package>
+            <package name="C0805">
+              <wire x1="-1.8" y1="-0.95" x2="1.8" y2="-0.95" width="0.1524" layer="51" />
+              <wire x1="1.8" y1="-0.95" x2="1.8" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="1.8" y1="0.95" x2="-1.8" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="-1.8" y1="0.95" x2="-1.8" y2="-0.95" width="0.1524" layer="51" />
+              <text x="-1.8" y="1.1" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-1" y="0" dx="1" dy="1.3" layer="1" />
+              <smd name="2" x="1" y="0" dx="1" dy="1.3" layer="1" />
+            </package>
+            <package name="R0805">
+              <wire x1="-1.8" y1="-0.95" x2="1.8" y2="-0.95" width="0.1524" layer="51" />
+              <wire x1="1.8" y1="-0.95" x2="1.8" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="1.8" y1="0.95" x2="-1.8" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="-1.8" y1="0.95" x2="-1.8" y2="-0.95" width="0.1524" layer="51" />
+              <text x="-1.8" y="1.1" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-1" y="0" dx="1" dy="1.3" layer="1" />
+              <smd name="2" x="1" y="0" dx="1" dy="1.3" layer="1" />
+            </package>
+            <package name="HDR4">
+              <wire x1="-5.01" y1="-1.2" x2="5.01" y2="-1.2" width="0.1524" layer="51" />
+              <wire x1="5.01" y1="-1.2" x2="5.01" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="5.01" y1="1.2" x2="-5.01" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="-5.01" y1="1.2" x2="-5.01" y2="-1.2" width="0.1524" layer="51" />
+              <text x="-5.01" y="1.35" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-3.81" y="0" drill="1" diameter="1.8" shape="square" />
+              <pad name="2" x="-1.27" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="3" x="1.27" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="4" x="3.81" y="0" drill="1" diameter="1.8" shape="round" />
+            </package>
+            <package name="HDR2">
+              <wire x1="-2.47" y1="-1.2" x2="2.47" y2="-1.2" width="0.1524" layer="51" />
+              <wire x1="2.47" y1="-1.2" x2="2.47" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="2.47" y1="1.2" x2="-2.47" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="-2.47" y1="1.2" x2="-2.47" y2="-1.2" width="0.1524" layer="51" />
+              <text x="-2.47" y="1.35" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-1.27" y="0" drill="1" diameter="1.8" shape="square" />
+              <pad name="2" x="1.27" y="0" drill="1" diameter="1.8" shape="round" />
+            </package>
+            <package name="REG3">
+              <wire x1="-3.74" y1="-1.2" x2="3.74" y2="-1.2" width="0.1524" layer="51" />
+              <wire x1="3.74" y1="-1.2" x2="3.74" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="3.74" y1="1.2" x2="-3.74" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="-3.74" y1="1.2" x2="-3.74" y2="-1.2" width="0.1524" layer="51" />
+              <text x="-3.74" y="1.35" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-2.54" y="0" drill="1" diameter="1.8" shape="square" />
+              <pad name="2" x="0.0" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="3" x="2.54" y="0" drill="1" diameter="1.8" shape="round" />
+            </package>
+            <package name="BEAD">
+              <wire x1="-1.8" y1="-0.95" x2="1.8" y2="-0.95" width="0.1524" layer="51" />
+              <wire x1="1.8" y1="-0.95" x2="1.8" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="1.8" y1="0.95" x2="-1.8" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="-1.8" y1="0.95" x2="-1.8" y2="-0.95" width="0.1524" layer="51" />
+              <text x="-1.8" y="1.1" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-1" y="0" dx="1" dy="1.3" layer="1" />
+              <smd name="2" x="1" y="0" dx="1" dy="1.3" layer="1" />
+            </package>
+            <package name="VSSOP10">
+              <wire x1="-3.0" y1="-1.44" x2="3.0" y2="-1.44" width="0.1524" layer="51" />
+              <wire x1="3.0" y1="-1.44" x2="3.0" y2="1.44" width="0.1524" layer="51" />
+              <wire x1="3.0" y1="1.44" x2="-3.0" y2="1.44" width="0.1524" layer="51" />
+              <wire x1="-3.0" y1="1.44" x2="-3.0" y2="-1.44" width="0.1524" layer="51" />
+              <text x="-3.0" y="1.59" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-2.1" y="1.0" dx="1.2" dy="0.28" layer="1" />
+              <smd name="2" x="-2.1" y="0.5" dx="1.2" dy="0.28" layer="1" />
+              <smd name="3" x="-2.1" y="-0.0" dx="1.2" dy="0.28" layer="1" />
+              <smd name="4" x="-2.1" y="-0.5" dx="1.2" dy="0.28" layer="1" />
+              <smd name="5" x="-2.1" y="-1.0" dx="1.2" dy="0.28" layer="1" />
+              <smd name="6" x="2.1" y="-1.0" dx="1.2" dy="0.28" layer="1" />
+              <smd name="7" x="2.1" y="-0.5" dx="1.2" dy="0.28" layer="1" />
+              <smd name="8" x="2.1" y="-0.0" dx="1.2" dy="0.28" layer="1" />
+              <smd name="9" x="2.1" y="0.5" dx="1.2" dy="0.28" layer="1" />
+              <smd name="10" x="2.1" y="1.0" dx="1.2" dy="0.28" layer="1" />
+            </package>
+            <package name="HDR5">
+              <wire x1="-6.28" y1="-1.2" x2="6.28" y2="-1.2" width="0.1524" layer="51" />
+              <wire x1="6.28" y1="-1.2" x2="6.28" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="6.28" y1="1.2" x2="-6.28" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="-6.28" y1="1.2" x2="-6.28" y2="-1.2" width="0.1524" layer="51" />
+              <text x="-6.28" y="1.35" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-5.08" y="0" drill="1" diameter="1.8" shape="square" />
+              <pad name="2" x="-2.54" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="3" x="0.0" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="4" x="2.54" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="5" x="5.08" y="0" drill="1" diameter="1.8" shape="round" />
+            </package>
+            <package name="SO8">
+              <wire x1="-3.8" y1="-2.505" x2="3.8" y2="-2.505" width="0.1524" layer="51" />
+              <wire x1="3.8" y1="-2.505" x2="3.8" y2="2.505" width="0.1524" layer="51" />
+              <wire x1="3.8" y1="2.505" x2="-3.8" y2="2.505" width="0.1524" layer="51" />
+              <wire x1="-3.8" y1="2.505" x2="-3.8" y2="-2.505" width="0.1524" layer="51" />
+              <text x="-3.8" y="2.655" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-2.7" y="1.905" dx="1.6" dy="0.6" layer="1" />
+              <smd name="2" x="-2.7" y="0.635" dx="1.6" dy="0.6" layer="1" />
+              <smd name="3" x="-2.7" y="-0.635" dx="1.6" dy="0.6" layer="1" />
+              <smd name="4" x="-2.7" y="-1.905" dx="1.6" dy="0.6" layer="1" />
+              <smd name="5" x="2.7" y="-1.905" dx="1.6" dy="0.6" layer="1" />
+              <smd name="6" x="2.7" y="-0.635" dx="1.6" dy="0.6" layer="1" />
+              <smd name="7" x="2.7" y="0.635" dx="1.6" dy="0.6" layer="1" />
+              <smd name="8" x="2.7" y="1.905" dx="1.6" dy="0.6" layer="1" />
+            </package>
+            <package name="HDR3">
+              <wire x1="-3.74" y1="-1.2" x2="3.74" y2="-1.2" width="0.1524" layer="51" />
+              <wire x1="3.74" y1="-1.2" x2="3.74" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="3.74" y1="1.2" x2="-3.74" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="-3.74" y1="1.2" x2="-3.74" y2="-1.2" width="0.1524" layer="51" />
+              <text x="-3.74" y="1.35" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-2.54" y="0" drill="1" diameter="1.8" shape="square" />
+              <pad name="2" x="0.0" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="3" x="2.54" y="0" drill="1" diameter="1.8" shape="round" />
+            </package>
+            <package name="HDR6">
+              <wire x1="-7.55" y1="-1.2" x2="7.55" y2="-1.2" width="0.1524" layer="51" />
+              <wire x1="7.55" y1="-1.2" x2="7.55" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="7.55" y1="1.2" x2="-7.55" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="-7.55" y1="1.2" x2="-7.55" y2="-1.2" width="0.1524" layer="51" />
+              <text x="-7.55" y="1.35" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-6.35" y="0" drill="1" diameter="1.8" shape="square" />
+              <pad name="2" x="-3.81" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="3" x="-1.27" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="4" x="1.27" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="5" x="3.81" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="6" x="6.35" y="0" drill="1" diameter="1.8" shape="round" />
+            </package>
+            <package name="HDR9">
+              <wire x1="-11.36" y1="-1.2" x2="11.36" y2="-1.2" width="0.1524" layer="51" />
+              <wire x1="11.36" y1="-1.2" x2="11.36" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="11.36" y1="1.2" x2="-11.36" y2="1.2" width="0.1524" layer="51" />
+              <wire x1="-11.36" y1="1.2" x2="-11.36" y2="-1.2" width="0.1524" layer="51" />
+              <text x="-11.36" y="1.35" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-10.16" y="0" drill="1" diameter="1.8" shape="square" />
+              <pad name="2" x="-7.62" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="3" x="-5.08" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="4" x="-2.54" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="5" x="0.0" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="6" x="2.54" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="7" x="5.08" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="8" x="7.62" y="0" drill="1" diameter="1.8" shape="round" />
+              <pad name="9" x="10.16" y="0" drill="1" diameter="1.8" shape="round" />
+            </package>
+            <package name="DIODE">
+              <wire x1="-2.55" y1="-0.95" x2="2.55" y2="-0.95" width="0.1524" layer="51" />
+              <wire x1="2.55" y1="-0.95" x2="2.55" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="2.55" y1="0.95" x2="-2.55" y2="0.95" width="0.1524" layer="51" />
+              <wire x1="-2.55" y1="0.95" x2="-2.55" y2="-0.95" width="0.1524" layer="51" />
+              <text x="-2.55" y="1.1" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-1.75" y="0" dx="1" dy="1.3" layer="1" />
+              <smd name="2" x="1.75" y="0" dx="1" dy="1.3" layer="1" />
+            </package>
+            <package name="SOT23">
+              <wire x1="-1.65" y1="-1.8" x2="1.65" y2="-1.8" width="0.1524" layer="51" />
+              <wire x1="1.65" y1="-1.8" x2="1.65" y2="1.8" width="0.1524" layer="51" />
+              <wire x1="1.65" y1="1.8" x2="-1.65" y2="1.8" width="0.1524" layer="51" />
+              <wire x1="-1.65" y1="1.8" x2="-1.65" y2="-1.8" width="0.1524" layer="51" />
+              <text x="-1.65" y="1.95" size="0.7" layer="25">&gt;NAME</text>
+              <smd name="1" x="-0.95" y="-1" dx="0.8" dy="1" layer="1" />
+              <smd name="2" x="0.95" y="-1" dx="0.8" dy="1" layer="1" />
+              <smd name="3" x="0" y="1" dx="0.8" dy="1" layer="1" />
+            </package>
+            <package name="RELAY">
+              <wire x1="-7.4" y1="-5.4" x2="7.4" y2="-5.4" width="0.1524" layer="51" />
+              <wire x1="7.4" y1="-5.4" x2="7.4" y2="5.4" width="0.1524" layer="51" />
+              <wire x1="7.4" y1="5.4" x2="-7.4" y2="5.4" width="0.1524" layer="51" />
+              <wire x1="-7.4" y1="5.4" x2="-7.4" y2="-5.4" width="0.1524" layer="51" />
+              <text x="-7.4" y="5.55" size="0.7" layer="25">&gt;NAME</text>
+              <pad name="1" x="-6" y="4" drill="1.1" diameter="2.2" shape="square" />
+              <pad name="2" x="6" y="4" drill="1.1" diameter="2.2" shape="round" />
+              <pad name="3" x="0" y="-4" drill="1.1" diameter="2.2" shape="round" />
+              <pad name="4" x="6" y="-4" drill="1.1" diameter="2.2" shape="round" />
+              <pad name="5" x="-6" y="-4" drill="1.1" diameter="2.2" shape="round" />
+            </package>
+          </packages>
+        </library>
+      </libraries>
+      <attributes />
+      <variantdefs />
+      <classes>
+        <class number="0" name="default" width="0.2" drill="0.3" />
+        <class number="1" name="POWER" width="0.45" drill="0.3" />
+        <class number="2" name="USB" width="0.25" drill="0.3" />
+        <class number="3" name="ANALOG" width="0.2" drill="0.3" />
+      </classes>
+      <designrules name="Atlas48">
+        <param name="layerSetup" value="(1*16)" />
+        <param name="msWidth" value="0.15mm" />
+        <param name="msDrill" value="0.3mm" />
+        <param name="mdWireWire" value="0.15mm" />
+      </designrules>
+      <autorouter />
+      <elements>
+        <element name="U1" library="Atlas48" package="LQFP48" value="STM32F103C8T6" x="65" y="64" locked="no">
+          <attribute name="CURRENT_CORE_A" value="0.120" display="off" />
+          <attribute name="SUPPLY_CORE" value="VDD1,VDD2,VDD3" display="off" />
+          <attribute name="RETURN_CORE" value="VSS1,VSS2,VSS3" display="off" />
+          <attribute name="SHARE_CORE" value="EQUAL" display="off" />
+          <attribute name="CURRENT_ANALOG_A" value="0.010" display="off" />
+          <attribute name="SUPPLY_ANALOG" value="VDDA" display="off" />
+          <attribute name="RETURN_ANALOG" value="VSSA" display="off" />
+        </element>
+        <element name="Y1" library="Atlas48" package="XTAL" value="8MHz" x="55" y="65" locked="no" />
+        <element name="C1" library="Atlas48" package="C0805" value="18p" x="55" y="69" locked="no" />
+        <element name="C2" library="Atlas48" package="C0805" value="18p" x="55" y="62" locked="no" />
+        <element name="R1" library="Atlas48" package="R0805" value="10k" x="57" y="56" locked="no" />
+        <element name="C3" library="Atlas48" package="C0805" value="100n" x="52" y="55" locked="no" />
+        <element name="R2" library="Atlas48" package="R0805" value="10k" x="65" y="73" locked="no" />
+        <element name="R3" library="Atlas48" package="R0805" value="10k" x="74" y="57" locked="no" />
+        <element name="J1" library="Atlas48" package="HDR4" value="BOOT / RESET" x="65" y="102" locked="yes" />
+        <element name="J2" library="Atlas48" package="HDR2" value="12V IN" x="13" y="102" locked="yes" />
+        <element name="U2" library="Atlas48" package="REG3" value="12V to 5V" x="16" y="86" locked="no">
+          <attribute name="SOURCE" value="OUT" display="off" />
+          <attribute name="INPUT" value="IN" display="off" />
+          <attribute name="RETURN" value="GND" display="off" />
+        </element>
+        <element name="U3" library="Atlas48" package="REG3" value="5V to 3V3" x="35" y="86" locked="no">
+          <attribute name="SOURCE" value="OUT" display="off" />
+          <attribute name="INPUT" value="IN" display="off" />
+          <attribute name="RETURN" value="GND" display="off" />
+        </element>
+        <element name="C4" library="Atlas48" package="C0805" value="10u" x="11" y="80" locked="no">
+          <attribute name="BYPASS_FOR" value="U2.IN" display="off" />
+        </element>
+        <element name="C5" library="Atlas48" package="C0805" value="10u" x="21" y="80" locked="no">
+          <attribute name="BYPASS_FOR" value="U2.OUT" display="off" />
+        </element>
+        <element name="C6" library="Atlas48" package="C0805" value="10u" x="30" y="80" locked="no">
+          <attribute name="BYPASS_FOR" value="U3.IN" display="off" />
+        </element>
+        <element name="C7" library="Atlas48" package="C0805" value="10u" x="40" y="80" locked="no">
+          <attribute name="BYPASS_FOR" value="U3.OUT" display="off" />
+        </element>
+        <element name="L1" library="Atlas48" package="BEAD" value="600R@100M" x="57" y="52" locked="no" />
+        <element name="C8" library="Atlas48" package="C0805" value="100n" x="61" y="71" locked="no">
+          <attribute name="BYPASS_FOR" value="U1.VDD1" display="off" />
+        </element>
+        <element name="C9" library="Atlas48" package="C0805" value="100n" x="69" y="57" locked="no">
+          <attribute name="BYPASS_FOR" value="U1.VDD2" display="off" />
+        </element>
+        <element name="C10" library="Atlas48" package="C0805" value="100n" x="69" y="71" locked="no">
+          <attribute name="BYPASS_FOR" value="U1.VDD3" display="off" />
+        </element>
+        <element name="C11" library="Atlas48" package="C0805" value="100n" x="61" y="57" locked="no">
+          <attribute name="BYPASS_FOR" value="U1.VDDA" display="off" />
+        </element>
+        <element name="C12" library="Atlas48" package="C0805" value="100n" x="57" y="73" locked="no">
+          <attribute name="BYPASS_FOR" value="U1.VBAT" display="off" />
+        </element>
+        <element name="C13" library="Atlas48" package="C0805" value="1u" x="61" y="54" locked="no">
+          <attribute name="BYPASS_FOR" value="U1.VDDA" display="off" />
+        </element>
+        <element name="C14" library="Atlas48" package="C0805" value="4u7" x="73" y="71" locked="no" />
+        <element name="U5" library="Atlas48" package="VSSOP10" value="ADS1115 16-bit" x="48" y="60" locked="no">
+          <attribute name="REGION" value="AFE" display="off" />
+          <attribute name="BITS" value="16" display="off" />
+          <attribute name="SUPPLY_ANALOG" value="VDD" display="off" />
+          <attribute name="RETURN_ANALOG" value="GND" display="off" />
+        </element>
+        <element name="C24" library="Atlas48" package="C0805" value="100n" x="52.8" y="59" locked="no">
+          <attribute name="BYPASS_FOR" value="U5.VDD" display="off" />
+        </element>
+        <element name="R26" library="Atlas48" package="R0805" value="10k" x="48" y="67" locked="no" />
+        <element name="J3" library="Atlas48" package="HDR5" value="RAIL TEST" x="33" y="102" locked="yes" />
+        <element name="J4" library="Atlas48" package="HDR4" value="USB DEVICE" x="114" y="102" locked="yes" />
+        <element name="R4" library="Atlas48" package="R0805" value="22R" x="78" y="65" locked="no" />
+        <element name="R5" library="Atlas48" package="R0805" value="22R" x="78" y="68" locked="no" />
+        <element name="R6" library="Atlas48" package="R0805" value="1k5" x="84" y="68" locked="no" />
+        <element name="R7" library="Atlas48" package="R0805" value="100k" x="109" y="93" locked="no" />
+        <element name="R8" library="Atlas48" package="R0805" value="100k" x="114" y="93" locked="no" />
+        <element name="J5" library="Atlas48" package="HDR5" value="SWD" x="87" y="102" locked="yes" />
+        <element name="J6" library="Atlas48" package="HDR2" value="VBUS TEST" x="103" y="102" locked="yes" />
+        <element name="U4" library="Atlas48" package="SO8" value="3V3 RS485" x="102" y="66" locked="no">
+          <attribute name="CURRENT_BUS_A" value="0.060" display="off" />
+          <attribute name="SUPPLY_BUS" value="VCC" display="off" />
+          <attribute name="RETURN_BUS" value="GND" display="off" />
+        </element>
+        <element name="C15" library="Atlas48" package="C0805" value="100n" x="105" y="71" locked="no">
+          <attribute name="BYPASS_FOR" value="U4.VCC" display="off" />
+        </element>
+        <element name="R9" library="Atlas48" package="R0805" value="120R" x="110" y="66" locked="no" />
+        <element name="R10" library="Atlas48" package="R0805" value="10k" x="95" y="68" locked="no" />
+        <element name="J7" library="Atlas48" package="HDR3" value="RS485" x="117" y="66" locked="yes" />
+        <element name="J8" library="Atlas48" package="HDR4" value="UART TEST" x="95" y="33" locked="yes" />
+        <element name="J9" library="Atlas48" package="HDR5" value="0-3V INPUTS" x="18" y="60" locked="yes" />
+        <element name="R11" library="Atlas48" package="R0805" value="1k" x="34" y="66" locked="no" />
+        <element name="C16" library="Atlas48" package="C0805" value="10n" x="42" y="66" locked="no" />
+        <element name="R12" library="Atlas48" package="R0805" value="1k" x="34" y="62" locked="no" />
+        <element name="C17" library="Atlas48" package="C0805" value="10n" x="42" y="62" locked="no" />
+        <element name="R13" library="Atlas48" package="R0805" value="1k" x="34" y="58" locked="no" />
+        <element name="C18" library="Atlas48" package="C0805" value="10n" x="42" y="58" locked="no" />
+        <element name="R14" library="Atlas48" package="R0805" value="1k" x="34" y="54" locked="no" />
+        <element name="C19" library="Atlas48" package="C0805" value="10n" x="42" y="54" locked="no" />
+        <element name="J10" library="Atlas48" package="HDR6" value="SPI1" x="39" y="47" locked="yes" />
+        <element name="J11" library="Atlas48" package="HDR6" value="SPI2" x="76" y="47" locked="yes" />
+        <element name="J12" library="Atlas48" package="HDR4" value="I2C" x="49" y="102" locked="yes" />
+        <element name="J13" library="Atlas48" package="HDR9" value="GPIO" x="104" y="84" locked="yes" />
+        <element name="R15" library="Atlas48" package="R0805" value="4k7" x="73" y="78" locked="no" />
+        <element name="R16" library="Atlas48" package="R0805" value="4k7" x="78" y="78" locked="no" />
+        <element name="R17" library="Atlas48" package="R0805" value="1k" x="46" y="79" locked="no" />
+        <element name="D1" library="Atlas48" package="DIODE" value="RED LED" x="39" y="75" locked="no" />
+        <element name="R18" library="Atlas48" package="R0805" value="100R" x="14" y="37" locked="no" />
+        <element name="R19" library="Atlas48" package="R0805" value="100k" x="20" y="37" locked="no" />
+        <element name="Q1" library="Atlas48" package="SOT23" value="NMOS" x="19" y="31" locked="no">
+          <attribute name="SWITCH_PATH" value="D&gt;S" display="off" />
+          <attribute name="MAX_DRAIN_A" value="0.080" display="off" />
+        </element>
+        <element name="D2" library="Atlas48" package="DIODE" value="FLYBACK" x="25" y="29" locked="no" />
+        <element name="K1" library="Atlas48" package="RELAY" value="SPDT 12V" x="19" y="19" locked="no">
+          <attribute name="CURRENT_COIL_A" value="0.080" display="off" />
+          <attribute name="SUPPLY_COIL" value="A1" display="off" />
+          <attribute name="RETURN_COIL" value="A2" display="off" />
+        </element>
+        <element name="J14" library="Atlas48" package="HDR3" value="CONTACTS" x="19" y="6" locked="yes" />
+        <element name="C20" library="Atlas48" package="C0805" value="1u" x="13" y="29" locked="no" />
+        <element name="R20" library="Atlas48" package="R0805" value="100R" x="44" y="37" locked="no" />
+        <element name="R21" library="Atlas48" package="R0805" value="100k" x="50" y="37" locked="no" />
+        <element name="Q2" library="Atlas48" package="SOT23" value="NMOS" x="49" y="31" locked="no">
+          <attribute name="SWITCH_PATH" value="D&gt;S" display="off" />
+          <attribute name="MAX_DRAIN_A" value="0.120" display="off" />
+        </element>
+        <element name="D3" library="Atlas48" package="DIODE" value="FLYBACK" x="55" y="29" locked="no" />
+        <element name="K2" library="Atlas48" package="RELAY" value="SPDT 12V" x="49" y="19" locked="no">
+          <attribute name="CURRENT_COIL_A" value="0.120" display="off" />
+          <attribute name="SUPPLY_COIL" value="A1" display="off" />
+          <attribute name="RETURN_COIL" value="A2" display="off" />
+        </element>
+        <element name="J15" library="Atlas48" package="HDR3" value="CONTACTS" x="49" y="6" locked="yes" />
+        <element name="C21" library="Atlas48" package="C0805" value="1u" x="43" y="29" locked="no" />
+        <element name="R22" library="Atlas48" package="R0805" value="100R" x="74" y="37" locked="no" />
+        <element name="R23" library="Atlas48" package="R0805" value="100k" x="80" y="37" locked="no" />
+        <element name="Q3" library="Atlas48" package="SOT23" value="NMOS" x="79" y="31" locked="no">
+          <attribute name="SWITCH_PATH" value="D&gt;S" display="off" />
+          <attribute name="MAX_DRAIN_A" value="0.500" display="off" />
+        </element>
+        <element name="D4" library="Atlas48" package="DIODE" value="FLYBACK" x="85" y="29" locked="no" />
+        <element name="J16" library="Atlas48" package="HDR2" value="INDUCTIVE LOAD" x="79" y="6" locked="yes">
+          <attribute name="CURRENT_LOAD_A" value="0.500" display="off" />
+          <attribute name="SUPPLY_LOAD" value="1" display="off" />
+          <attribute name="RETURN_LOAD" value="2" display="off" />
+        </element>
+        <element name="C22" library="Atlas48" package="C0805" value="1u" x="73" y="29" locked="no" />
+        <element name="R24" library="Atlas48" package="R0805" value="100R" x="104" y="37" locked="no" />
+        <element name="R25" library="Atlas48" package="R0805" value="100k" x="110" y="37" locked="no" />
+        <element name="Q4" library="Atlas48" package="SOT23" value="NMOS" x="109" y="31" locked="no">
+          <attribute name="SWITCH_PATH" value="D&gt;S" display="off" />
+          <attribute name="MAX_DRAIN_A" value="1.000" display="off" />
+        </element>
+        <element name="D5" library="Atlas48" package="DIODE" value="FLYBACK" x="115" y="29" locked="no" />
+        <element name="J17" library="Atlas48" package="HDR2" value="INDUCTIVE LOAD" x="109" y="6" locked="yes">
+          <attribute name="CURRENT_LOAD_A" value="1.000" display="off" />
+          <attribute name="SUPPLY_LOAD" value="1" display="off" />
+          <attribute name="RETURN_LOAD" value="2" display="off" />
+        </element>
+        <element name="C23" library="Atlas48" package="C0805" value="1u" x="103" y="29" locked="no" />
+      </elements>
+      <signals>
+        <signal name="V3V3" class="1">
+          <contactref element="U1" pad="1" />
+          <contactref element="U1" pad="24" />
+          <contactref element="U1" pad="36" />
+          <contactref element="U1" pad="48" />
+          <contactref element="R1" pad="1" />
+          <contactref element="J1" pad="1" />
+          <contactref element="U3" pad="3" />
+          <contactref element="C7" pad="1" />
+          <contactref element="L1" pad="1" />
+          <contactref element="C8" pad="1" />
+          <contactref element="C9" pad="1" />
+          <contactref element="C10" pad="1" />
+          <contactref element="C12" pad="1" />
+          <contactref element="C14" pad="1" />
+          <contactref element="R26" pad="1" />
+          <contactref element="J3" pad="3" />
+          <contactref element="R6" pad="1" />
+          <contactref element="J5" pad="1" />
+          <contactref element="U4" pad="8" />
+          <contactref element="C15" pad="1" />
+          <contactref element="J10" pad="1" />
+          <contactref element="J11" pad="1" />
+          <contactref element="J12" pad="1" />
+          <contactref element="R15" pad="1" />
+          <contactref element="R16" pad="1" />
+          <contactref element="R17" pad="1" />
+        </signal>
+        <signal name="STATUS" class="0">
+          <contactref element="U1" pad="2" />
+          <contactref element="D1" pad="1" />
+        </signal>
+        <signal name="IN1" class="0">
+          <contactref element="U1" pad="3" />
+          <contactref element="J13" pad="1" />
+        </signal>
+        <signal name="IN2" class="0">
+          <contactref element="U1" pad="4" />
+          <contactref element="J13" pad="2" />
+        </signal>
+        <signal name="OSC_IN" class="0">
+          <contactref element="U1" pad="5" />
+          <contactref element="Y1" pad="1" />
+          <contactref element="C1" pad="1" />
+        </signal>
+        <signal name="OSC_OUT" class="0">
+          <contactref element="U1" pad="6" />
+          <contactref element="Y1" pad="2" />
+          <contactref element="C2" pad="1" />
+        </signal>
+        <signal name="RESET" class="0">
+          <contactref element="U1" pad="7" />
+          <contactref element="R1" pad="2" />
+          <contactref element="C3" pad="1" />
+          <contactref element="J1" pad="3" />
+          <contactref element="J5" pad="4" />
+        </signal>
+        <signal name="GND" class="1">
+          <contactref element="U1" pad="8" />
+          <contactref element="U1" pad="23" />
+          <contactref element="U1" pad="35" />
+          <contactref element="U1" pad="47" />
+          <contactref element="C1" pad="2" />
+          <contactref element="C2" pad="2" />
+          <contactref element="C3" pad="2" />
+          <contactref element="R2" pad="2" />
+          <contactref element="R3" pad="2" />
+          <contactref element="J1" pad="4" />
+          <contactref element="J2" pad="2" />
+          <contactref element="U2" pad="2" />
+          <contactref element="U3" pad="2" />
+          <contactref element="C4" pad="2" />
+          <contactref element="C5" pad="2" />
+          <contactref element="C6" pad="2" />
+          <contactref element="C7" pad="2" />
+          <contactref element="C8" pad="2" />
+          <contactref element="C9" pad="2" />
+          <contactref element="C10" pad="2" />
+          <contactref element="C11" pad="2" />
+          <contactref element="C12" pad="2" />
+          <contactref element="C13" pad="2" />
+          <contactref element="C14" pad="2" />
+          <contactref element="U5" pad="1" />
+          <contactref element="U5" pad="3" />
+          <contactref element="C24" pad="2" />
+          <contactref element="J3" pad="5" />
+          <contactref element="J4" pad="4" />
+          <contactref element="R8" pad="2" />
+          <contactref element="J5" pad="5" />
+          <contactref element="J6" pad="2" />
+          <contactref element="U4" pad="5" />
+          <contactref element="C15" pad="2" />
+          <contactref element="R10" pad="2" />
+          <contactref element="J7" pad="3" />
+          <contactref element="J8" pad="4" />
+          <contactref element="J9" pad="5" />
+          <contactref element="C16" pad="2" />
+          <contactref element="C17" pad="2" />
+          <contactref element="C18" pad="2" />
+          <contactref element="C19" pad="2" />
+          <contactref element="J10" pad="6" />
+          <contactref element="J11" pad="6" />
+          <contactref element="J12" pad="4" />
+          <contactref element="J13" pad="9" />
+          <contactref element="R19" pad="2" />
+          <contactref element="Q1" pad="2" />
+          <contactref element="C20" pad="2" />
+          <contactref element="R21" pad="2" />
+          <contactref element="Q2" pad="2" />
+          <contactref element="C21" pad="2" />
+          <contactref element="R23" pad="2" />
+          <contactref element="Q3" pad="2" />
+          <contactref element="C22" pad="2" />
+          <contactref element="R25" pad="2" />
+          <contactref element="Q4" pad="2" />
+          <contactref element="C23" pad="2" />
+        </signal>
+        <signal name="AVDD" class="1">
+          <contactref element="U1" pad="9" />
+          <contactref element="L1" pad="2" />
+          <contactref element="C11" pad="1" />
+          <contactref element="C13" pad="1" />
+          <contactref element="U5" pad="8" />
+          <contactref element="C24" pad="1" />
+          <contactref element="J3" pad="4" />
+        </signal>
+        <signal name="ADC1" class="3">
+          <contactref element="U1" pad="10" />
+          <contactref element="U5" pad="4" />
+          <contactref element="R11" pad="2" />
+          <contactref element="C16" pad="1" />
+        </signal>
+        <signal name="ADC2" class="3">
+          <contactref element="U1" pad="11" />
+          <contactref element="U5" pad="5" />
+          <contactref element="R12" pad="2" />
+          <contactref element="C17" pad="1" />
+        </signal>
+        <signal name="ADC3" class="3">
+          <contactref element="U1" pad="12" />
+          <contactref element="U5" pad="6" />
+          <contactref element="R13" pad="2" />
+          <contactref element="C18" pad="1" />
+        </signal>
+        <signal name="ADC4" class="3">
+          <contactref element="U1" pad="13" />
+          <contactref element="U5" pad="7" />
+          <contactref element="R14" pad="2" />
+          <contactref element="C19" pad="1" />
+        </signal>
+        <signal name="CS1" class="0">
+          <contactref element="U1" pad="14" />
+          <contactref element="J10" pad="2" />
+        </signal>
+        <signal name="SCK1" class="0">
+          <contactref element="U1" pad="15" />
+          <contactref element="J10" pad="3" />
+        </signal>
+        <signal name="MISO1" class="0">
+          <contactref element="U1" pad="16" />
+          <contactref element="J10" pad="4" />
+        </signal>
+        <signal name="MOSI1" class="0">
+          <contactref element="U1" pad="17" />
+          <contactref element="J10" pad="5" />
+        </signal>
+        <signal name="DRIVE1" class="0">
+          <contactref element="U1" pad="18" />
+          <contactref element="R18" pad="1" />
+        </signal>
+        <signal name="DRIVE2" class="0">
+          <contactref element="U1" pad="19" />
+          <contactref element="R20" pad="1" />
+        </signal>
+        <signal name="BOOT1" class="0">
+          <contactref element="U1" pad="20" />
+          <contactref element="R3" pad="1" />
+        </signal>
+        <signal name="DRIVE3" class="0">
+          <contactref element="U1" pad="21" />
+          <contactref element="R22" pad="1" />
+        </signal>
+        <signal name="DRIVE4" class="0">
+          <contactref element="U1" pad="22" />
+          <contactref element="R24" pad="1" />
+        </signal>
+        <signal name="CS2" class="0">
+          <contactref element="U1" pad="25" />
+          <contactref element="J11" pad="2" />
+        </signal>
+        <signal name="SCK2" class="0">
+          <contactref element="U1" pad="26" />
+          <contactref element="J11" pad="3" />
+        </signal>
+        <signal name="MISO2" class="0">
+          <contactref element="U1" pad="27" />
+          <contactref element="J11" pad="4" />
+        </signal>
+        <signal name="MOSI2" class="0">
+          <contactref element="U1" pad="28" />
+          <contactref element="J11" pad="5" />
+        </signal>
+        <signal name="DE" class="0">
+          <contactref element="U1" pad="29" />
+          <contactref element="U4" pad="2" />
+          <contactref element="U4" pad="3" />
+          <contactref element="R10" pad="1" />
+          <contactref element="J8" pad="3" />
+        </signal>
+        <signal name="TX" class="0">
+          <contactref element="U1" pad="30" />
+          <contactref element="U4" pad="4" />
+          <contactref element="J8" pad="1" />
+        </signal>
+        <signal name="RX" class="0">
+          <contactref element="U1" pad="31" />
+          <contactref element="U4" pad="1" />
+          <contactref element="J8" pad="2" />
+        </signal>
+        <signal name="USB_DM" class="2">
+          <contactref element="U1" pad="32" />
+          <contactref element="R4" pad="2" />
+        </signal>
+        <signal name="USB_DP" class="2">
+          <contactref element="U1" pad="33" />
+          <contactref element="R5" pad="2" />
+          <contactref element="R6" pad="2" />
+        </signal>
+        <signal name="SWDIO" class="0">
+          <contactref element="U1" pad="34" />
+          <contactref element="J5" pad="2" />
+        </signal>
+        <signal name="SWCLK" class="0">
+          <contactref element="U1" pad="37" />
+          <contactref element="J5" pad="3" />
+        </signal>
+        <signal name="ADC_RDY" class="0">
+          <contactref element="U1" pad="38" />
+          <contactref element="U5" pad="2" />
+          <contactref element="R26" pad="2" />
+          <contactref element="J13" pad="3" />
+        </signal>
+        <signal name="AUX2" class="0">
+          <contactref element="U1" pad="39" />
+          <contactref element="J13" pad="4" />
+        </signal>
+        <signal name="AUX3" class="0">
+          <contactref element="U1" pad="40" />
+          <contactref element="J13" pad="5" />
+        </signal>
+        <signal name="AUX4" class="0">
+          <contactref element="U1" pad="41" />
+          <contactref element="J13" pad="6" />
+        </signal>
+        <signal name="SCL" class="0">
+          <contactref element="U1" pad="42" />
+          <contactref element="U5" pad="10" />
+          <contactref element="J12" pad="2" />
+          <contactref element="R15" pad="2" />
+        </signal>
+        <signal name="SDA" class="0">
+          <contactref element="U1" pad="43" />
+          <contactref element="U5" pad="9" />
+          <contactref element="J12" pad="3" />
+          <contactref element="R16" pad="2" />
+        </signal>
+        <signal name="BOOT0" class="0">
+          <contactref element="U1" pad="44" />
+          <contactref element="R2" pad="1" />
+          <contactref element="J1" pad="2" />
+        </signal>
+        <signal name="AUX5" class="0">
+          <contactref element="U1" pad="45" />
+          <contactref element="J13" pad="7" />
+        </signal>
+        <signal name="AUX6" class="0">
+          <contactref element="U1" pad="46" />
+          <contactref element="J13" pad="8" />
+        </signal>
+        <signal name="V12" class="1">
+          <contactref element="J2" pad="1" />
+          <contactref element="U2" pad="1" />
+          <contactref element="C4" pad="1" />
+          <contactref element="J3" pad="1" />
+          <contactref element="D2" pad="1" />
+          <contactref element="K1" pad="1" />
+          <contactref element="C20" pad="1" />
+          <contactref element="D3" pad="1" />
+          <contactref element="K2" pad="1" />
+          <contactref element="C21" pad="1" />
+          <contactref element="D4" pad="1" />
+          <contactref element="J16" pad="1" />
+          <contactref element="C22" pad="1" />
+          <contactref element="D5" pad="1" />
+          <contactref element="J17" pad="1" />
+          <contactref element="C23" pad="1" />
+        </signal>
+        <signal name="V5" class="1">
+          <contactref element="U2" pad="3" />
+          <contactref element="U3" pad="1" />
+          <contactref element="C5" pad="1" />
+          <contactref element="C6" pad="1" />
+          <contactref element="J3" pad="2" />
+        </signal>
+        <signal name="VBUS" class="0">
+          <contactref element="J4" pad="1" />
+          <contactref element="R7" pad="1" />
+        </signal>
+        <signal name="DM" class="2">
+          <contactref element="J4" pad="2" />
+          <contactref element="R4" pad="1" />
+        </signal>
+        <signal name="DP" class="2">
+          <contactref element="J4" pad="3" />
+          <contactref element="R5" pad="1" />
+        </signal>
+        <signal name="SENSE" class="0">
+          <contactref element="R7" pad="2" />
+          <contactref element="R8" pad="1" />
+          <contactref element="J6" pad="1" />
+        </signal>
+        <signal name="A485" class="0">
+          <contactref element="U4" pad="6" />
+          <contactref element="R9" pad="1" />
+          <contactref element="J7" pad="1" />
+        </signal>
+        <signal name="B485" class="0">
+          <contactref element="U4" pad="7" />
+          <contactref element="R9" pad="2" />
+          <contactref element="J7" pad="2" />
+        </signal>
+        <signal name="AIN1" class="3">
+          <contactref element="J9" pad="1" />
+          <contactref element="R11" pad="1" />
+        </signal>
+        <signal name="AIN2" class="3">
+          <contactref element="J9" pad="2" />
+          <contactref element="R12" pad="1" />
+        </signal>
+        <signal name="AIN3" class="3">
+          <contactref element="J9" pad="3" />
+          <contactref element="R13" pad="1" />
+        </signal>
+        <signal name="AIN4" class="3">
+          <contactref element="J9" pad="4" />
+          <contactref element="R14" pad="1" />
+        </signal>
+        <signal name="LED_A" class="0">
+          <contactref element="R17" pad="2" />
+          <contactref element="D1" pad="2" />
+        </signal>
+        <signal name="GATE1" class="0">
+          <contactref element="R18" pad="2" />
+          <contactref element="R19" pad="1" />
+          <contactref element="Q1" pad="1" />
+        </signal>
+        <signal name="OUT1" class="1">
+          <contactref element="Q1" pad="3" />
+          <contactref element="D2" pad="2" />
+          <contactref element="K1" pad="2" />
+        </signal>
+        <signal name="COM1" class="0">
+          <contactref element="K1" pad="3" />
+          <contactref element="J14" pad="1" />
+        </signal>
+        <signal name="NO1" class="0">
+          <contactref element="K1" pad="4" />
+          <contactref element="J14" pad="2" />
+        </signal>
+        <signal name="NC1" class="0">
+          <contactref element="K1" pad="5" />
+          <contactref element="J14" pad="3" />
+        </signal>
+        <signal name="GATE2" class="0">
+          <contactref element="R20" pad="2" />
+          <contactref element="R21" pad="1" />
+          <contactref element="Q2" pad="1" />
+        </signal>
+        <signal name="OUT2" class="1">
+          <contactref element="Q2" pad="3" />
+          <contactref element="D3" pad="2" />
+          <contactref element="K2" pad="2" />
+        </signal>
+        <signal name="COM2" class="0">
+          <contactref element="K2" pad="3" />
+          <contactref element="J15" pad="1" />
+        </signal>
+        <signal name="NO2" class="0">
+          <contactref element="K2" pad="4" />
+          <contactref element="J15" pad="2" />
+        </signal>
+        <signal name="NC2" class="0">
+          <contactref element="K2" pad="5" />
+          <contactref element="J15" pad="3" />
+        </signal>
+        <signal name="GATE3" class="0">
+          <contactref element="R22" pad="2" />
+          <contactref element="R23" pad="1" />
+          <contactref element="Q3" pad="1" />
+        </signal>
+        <signal name="OUT3" class="1">
+          <contactref element="Q3" pad="3" />
+          <contactref element="D4" pad="2" />
+          <contactref element="J16" pad="2" />
+        </signal>
+        <signal name="GATE4" class="0">
+          <contactref element="R24" pad="2" />
+          <contactref element="R25" pad="1" />
+          <contactref element="Q4" pad="1" />
+        </signal>
+        <signal name="OUT4" class="1">
+          <contactref element="Q4" pad="3" />
+          <contactref element="D5" pad="2" />
+          <contactref element="J17" pad="2" />
+        </signal>
+      </signals>
+    </board>
+  </drawing>
+</eagle>

@@ -1,4 +1,20 @@
-# Full placement trials on ten EAGLE designs
+# Placement trials on 11 boards
+
+[Watch Atlas-48 start off board](http://127.0.0.1:8166/#atlas48) or
+[anneal from the original layout](http://127.0.0.1:8164/#atlas48).
+Atlas-48 is the last board in Play all. Its model comes directly from
+`scripts/atlas48.py`. The 17 connectors remain fixed, the four mounting
+holes and the orange keepout stay clear, and the blue region is reserved
+for the eight analog filter parts. The search includes 12 bypass pairs.
+
+Each start mode has six seeds and 40,000 trials per seed. Seed 2040 won
+both sets. Estimated non-ground airwires went from 2440.30 mm to
+2096.66 mm with off-board starts and 1984.76 mm with original starts.
+These are fresh placement experiments. They do not change the saved
+four-layer board or measure routed trace length. The historical comparisons
+below cover the original ten designs.
+
+## Gallery controls
 
 [Watch the randomized runs](http://127.0.0.1:8166/) or open
 `output/annealing-offboard/index.html` offline. Use **Play all** for a tour
@@ -20,7 +36,8 @@ The original panel uses the source file coordinates and rotations.
 In the first off-board batch, 59 of 60 searches passed the placement model.
 Feather RP2040 seed 42 retained 0.075 mm² of conflict. The best of six seeds
 per design reduced the combined non-ground airwire estimate from 5602.88 to
-4543.32 mm (18.9%). Fusion checks for these new starts are pending.
+4543.32 mm (18.9%). See the [Fusion routing comparison](routing-offboard.md) for all ten pairs.
+The optimized layouts used less copper but left more nets open overall.
 
 The earlier [original-start gallery](http://127.0.0.1:8164/) and
 `output/annealing-comparison/` retain the prior measurements below.

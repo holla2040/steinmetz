@@ -81,7 +81,7 @@ def export_board(source, path, p, centers, rotation):
     tree.write(path, encoding='utf-8', xml_declaration=True)
 
 
-def serve(page, port, stream):
+def serve(page, port, stream, *, host='127.0.0.1'):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             route = urlsplit(self.path)
@@ -118,8 +118,8 @@ def serve(page, port, stream):
             except (ConnectionError, OSError):
                 pass
 
-    with ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
-        print(f'http://127.0.0.1:{server.server_port}/', flush=True)
+    with ThreadingHTTPServer((host, port), Handler) as server:
+        print(f'http://{host}:{server.server_port}/', flush=True)
         server.serve_forever()
 
 

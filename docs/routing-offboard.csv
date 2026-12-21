@@ -1,0 +1,21 @@
+label,trace_mm,vias,open_nets,airwires,airwire_mm,drc,before_drc,new_drc,warnings,open_signals,grid,layers,reported_pct,passes,same_job_settings,shared_nets,shared_mm,shared_vias
+pca9685-input,1115.3715,24,0,0,0,0,0,0,0,,8 mil,2,100.0,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,42,873.1457,20
+pca9685-placed,940.4396,40,4,6,33.9282,0,0,0,0,GND N$12 PWM13 SCL,8 mil,2,97.6,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,42,768.3778,35
+metro328-input,1504.1163,46,4,23,156.7797,221,84,137,0,+5V GND PWRIN USBVCC,4 mil,2,96.7,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,46,1334.9402,40
+metro328-placed,1329.0395,36,6,20,138.6252,243,84,159,0,D+ D- GND PWRIN TXLED USBVCC,4 mil,2,95.3,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,46,1139.7514,36
+bno055-input,346.2596,23,2,13,47.0001,73,2,71,0,GND INT_3V,4 mil,2,98.6,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,13,324.4696,21
+bno055-placed,363.9429,23,3,16,37.6061,70,0,70,1,GND N$3 NRESET_3V,4 mil,2,97.3,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,13,306.4857,20
+feather-rp2040-input,533.149,28,25,39,300.9399,11,11,0,0,1.2V A2 A3 D+ D- D13 D24 D25 D4 D5 D6 D9 GND MISO MOSI N$7 NEOPIX QSPI_DATA[1] QSPI_DATA[2] QSPI_DATA[3] QSPI_SCK SDA SWCLK SWDIO TX,3.75 mil,2,84.4,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,21,338.9633,13
+feather-rp2040-placed,649.2221,39,25,50,281.4307,5,5,0,0,1.2V A0 A1 A2 D+ D- D12 D24 D4 D5 D9 GND MOSI N$5 N$7 NEOPIX QSPI_DATA[1] QSPI_DATA[3] QSPI_SCK RX SDA SWCLK SWDIO USB_D- VBUS,3.75 mil,2,83.8,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,21,410.4998,25
+powerboost-input,272.8094,9,2,2,6.0714,120,26,94,0,GND VBAT,12.5 mil,2,100.0,Busses Route Optimize1 Optimize2 Optimize3 Optimize4,False,14,146.0103,8
+powerboost-placed,335.1454,15,3,5,18.4598,135,27,108,0,ENABLE GND N$5,8 mil,2,97.6,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,False,14,156.7984,11
+motor-shield-input,1360.641,36,6,14,44.2073,185,5,180,0,A0 A1 A2 A3 A4 GND,9 mil,2,97.0,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,52,1101.4817,31
+motor-shield-placed,1224.3264,42,5,13,81.0328,198,0,198,1,A2 GND PWM11 PWM14 VCC,9 mil,2,97.6,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,52,1081.8597,33
+max31865-input,209.833,6,1,5,21.3721,61,0,61,0,GND,8 mil,2,100.0,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,15,175.7314,4
+max31865-placed,148.9743,6,4,7,38.3835,74,0,74,0,DRDY GND N$11 SDO,8 mil,2,94.0,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,15,143.2092,6
+joystick-input,351.471,5,1,4,27.6617,4,4,0,0,GND,25 mil,2,100.0,Busses Route Optimize1 Optimize2 Optimize3 Optimize4,False,10,351.471,5
+joystick-placed,266.6887,5,1,2,10.4376,33,4,29,0,GND,12.5 mil,2,100.0,Route Optimize1 Optimize2 Optimize3 Optimize4,False,10,266.6887,5
+openlog-input,327.8129,9,1,9,38.2163,35,4,31,2,GND,12.5 mil,2,100.0,Busses Route Optimize1 Optimize2 Optimize3 Optimize4,False,19,327.8129,9
+openlog-placed,280.8187,11,1,8,23.2506,73,4,69,2,GND,3 mil,2,100.0,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,False,19,280.8187,11
+gps-rtk2-input,849.8284,23,2,14,39.7587,93,17,76,0,GND PPS,2 mil,2,99.5,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,50,838.6571,23
+gps-rtk2-placed,662.9622,51,2,11,31.145,163,17,146,0,GND PPS,2 mil,2,99.5,TopRouter Route Optimize1 Optimize2 Optimize3 Optimize4,True,50,639.5749,51

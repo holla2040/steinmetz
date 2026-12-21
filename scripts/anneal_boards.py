@@ -1,4 +1,4 @@
-"""Full, offline annealing trials on the ten pinned EAGLE designs."""
+"""Placement trials on the ten pinned designs and the native Atlas-48 model."""
 from __future__ import annotations
 
 import argparse
@@ -193,8 +193,64 @@ def design(key, tree):
                    movable=len(p.movable), gap=p.clearance, restrict=[])
 
 
+def atlas_design():
+    """Build a placement model directly from the shared Atlas-48 design data."""
+    if __package__:
+        from . import atlas48 as a
+    else:
+        import atlas48 as a
+    from board import Board, Element, Pad
+
+    signals = dict(enumerate(a.NETS, 1))
+    ids = {name: sid for sid, name in signals.items()}
+    b = Board({}, {}, signals, [], {}, {}, (0, 0, 130, 108))
+    holes = [(x, 108-y, 1.6) for x, y in a.HOLES]
+    restrict = [(7, 44, 24, 49)]
+    static = [(3, restrict[0])] + [(3, (x-2.6, y-2.6, x+2.6, y+2.6)) for x,y,_ in holes]
+    parts, locks, masks, targets = [], [], {}, []
+    filters = {f"R{i}" for i in range(11, 15)} | {f"C{i}" for i in range(16, 20)}
+    for i, (name, (model, value, (x, top), _, nets, attrs)) in enumerate(a.PARTS.items(), 1):
+        y = 108-top
+        e = b.elements[i] = Element(i, name, x, y, 0, i, value)
+        b.packages[i] = {"name": model}
+        w, h = a.bounds(model)
+        box = (-w, -h, w, h)
+        b.exclude_boxes[i] = [ContactBox(*box)]
+        contacts = b.contact_boxes[i] = []
+        pads = list(a.pads(model))
+        for net, (dx, dy, width, height, _) in zip(nets, pads, strict=True):
+            b.pads.append(Pad(i, ids[net], x+dx, y-dy))
+            contacts.append(ContactBox(dx-width/2, -dy-height/2, dx+width/2, -dy+height/2))
+        locked = name.startswith("J")
+        if locked:
+            locks.append(name)
+            static.append((3, placed_rect(e, box)))
+        if "BYPASS_FOR" in attrs:
+            targets.append(name+"="+attrs["BYPASS_FOR"].split(".")[0])
+        masks[i] = 1
+        parts.append(dict(name=name, package=model, locked=locked, bbox=box, angle=0, x=x, y=y,
+                          pads=pad_rects(b, i), bottom=False, through=any(p[-1] for p in pads), distributed=False))
+    p = FixturePlacer(b, [], .12, .35, only=["*"], locked=locks, grid_step=.05,
+                      include_nets=["*"], poured={"GND"})
+    p.ignore = {ids["GND"]}
+    p.configure(masks, static)
+    # Reserve the input region for the eight RC filter components.
+    analog = (9,51,44,71)
+    outside = [(0,0,9,108),(44,0,130,108),(9,0,44,51),(9,71,44,108)]
+    for i in p.movable:
+        p.fixed[i].extend(outside if b.elements[i].name in filters else [analog])
+    p.targets = anneal.pairs(p, targets)
+    nets = [[[q.element_id-1, round(q.x-p.orig[q.element_id][0],6),
+              round(q.y-p.orig[q.element_id][1],6)] for q in pins]
+            for sid,pins in p.net_pads.items() if sid not in p.ignore and len(pins)>1]
+    outline = [[0,0,130,0,0],[130,0,130,108,0],[130,108,0,108,0],[0,108,0,0,0]]
+    return p, dict(key="atlas48", title="Atlas-48", locks=locks, parts=parts, holes=holes,
+                   outline=outline, bounds=b.outline, nets=nets, original=p.airwire(p.orig),
+                   movable=len(p.movable), gap=p.clearance, restrict=restrict, analog=analog)
+
+
 def run(key, source, folder, seed, steps, send=None, *, offboard=True):
-    p, data = design(key, ET.parse(source))
+    p, data = atlas_design() if key == "atlas48" else design(key, ET.parse(source))
     frames = []
 
     def capture(f):
@@ -209,7 +265,7 @@ def run(key, source, folder, seed, steps, send=None, *, offboard=True):
     result = dict(key=key, seed=seed, steps=steps, offboard=offboard, movable=data["movable"],
                   fixed=len(data["locks"]), original=data["original"])
     try:
-        xy, rot = anneal.anneal(p, steps=steps, seed=seed, observe=capture,
+        xy, rot = anneal.anneal(p, steps=steps, seed=seed, observe=capture, targets=getattr(p, "targets", None),
                                 overlap_area=p.overlap_area, offboard=offboard)
     except ValueError as exc:
         if send:
@@ -275,7 +331,7 @@ def export(key, source, folder, data):
 
 def report(folder, runs, *, replay=False):
     results = []
-    for key in FIXTURES:
+    for key in dict.fromkeys(r["key"] for r in runs):
         ok = [r for r in runs if r["key"] == key and "final" in r]
         if not ok:
             raise ValueError(f"No checked result for {key}")
@@ -283,7 +339,10 @@ def report(folder, runs, *, replay=False):
         best = ok[0]
         source = ROOT / "output/eagle-tests" / (key+".brd")
         data = json.loads((folder / f"{key}-{best['seed']}.json").read_text())
-        if not replay:
+        if key == "atlas48":
+            if data["frames"][-1]["phase"] != "Best legal":
+                raise ValueError("Incomplete Atlas-48 search")
+        elif not replay:
             export(key, source, folder, data)
         results.append(dict(**best, improvement=round(100*(1-best["final"]/best["original"]), 2),
                             successes=len(ok), worst=max(x["final"] for x in ok)))
@@ -359,14 +418,16 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--serve", action="store_true")
     ap.add_argument("--replay", action="store_true", help="reuse saved trials and any local Fusion measurements")
+    ap.add_argument("--host", default="127.0.0.1", help="Bind address for the demo and live solver")
     ap.add_argument("--port", type=int, default=8166)
     args = ap.parse_args()
     folder = args.output
     folder.mkdir(exist_ok=True, parents=True)
     inputs = ROOT / "output/eagle-tests"
     inputs.mkdir(exist_ok=True, parents=True)
-    for row in MANIFEST:
-        fetch(row, inputs)
+    if not args.replay:
+        for row in MANIFEST:
+            fetch(row, inputs)
     if args.replay:
         runs = json.loads((folder / "runs.json").read_text())
     else:
@@ -383,6 +444,21 @@ def main():
                 runs.append(row)
         runs.sort(key=lambda r: (list(FIXTURES).index(r["key"]), SEEDS.index(r["seed"])))
         (folder / "runs.json").write_text(json.dumps(runs, indent=2))
+    # Keep the original ten-board routing benchmark intact. Older gallery
+    # caches need only the extra six native Atlas trials on first replay.
+    cache = folder / "atlas48-trials.json"
+    offboard = runs[0].get("offboard", False)
+    if args.replay and cache.exists():
+        atlas = json.loads(cache.read_text())
+        if any(r["offboard"] != offboard for r in atlas):
+            ap.error("Atlas-48 start mode does not match the gallery")
+    else:
+        with ProcessPoolExecutor(max_workers=args.workers) as pool:
+            jobs = [pool.submit(run, "atlas48", None, folder, seed, 40000, offboard=offboard)
+                    for seed in SEEDS]
+            atlas = [job.result() for job in jobs]
+        cache.write_text(json.dumps(atlas, indent=2))
+    runs.extend(atlas)
     results = report(folder, runs, replay=args.replay)
     page = gallery(folder, runs, results)
     print(folder / "index.html")
@@ -393,11 +469,11 @@ def main():
             from anneal_feather import serve
 
         def stream(key, seed, send):
-            if key not in FIXTURES:
+            if key not in FIXTURES and key != "atlas48":
                 raise ValueError("Unknown board")
             run(key, inputs / (key+".brd"), folder, seed, 40000, send, offboard=runs[0].get("offboard", False))
 
-        serve(page, args.port, stream)
+        serve(page, args.port, stream, host=args.host)
 
 
 if __name__ == "__main__":
