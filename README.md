@@ -11,6 +11,11 @@ command line that hides underneath Fusion Electronics. Read the board, compute
 something useful, write it back, verify. That whole loop is functional today;
 everything else is a tool built on top of it.
 
+![Atlas-48, a 70 × 60 mm test board with a 48-pin processor, two relays and pin headers on all four edges](img/atlas48-board.jpg)
+
+*Atlas-48, the project's test board: 89 parts on 70 × 60 mm, placed and routed over the
+bridge. Exported from Fusion and rendered in Blender.*
+
 ## The name
 
 **Charles Proteus Steinmetz** (1865–1923) was the "Wizard of Schenectady" — the
