@@ -182,6 +182,13 @@ in `docs/fusion-bridge.md` → "The command API (Insider builds)".
   Fusion restart. Turn it on from a script with the `IgnoreViolatorsCommand`
   command definition; toggle-off behavior is unverified. See "The command API
   (Insider builds)" in `docs/fusion-bridge.md`.
+- **Finish a placement by making the part names readable, if there's room.**
+  Once every part is placed and legal, put each name just outside its part
+  (0.6096 mm text, ratio 21) and nudge parts apart a little where names would
+  collide. Keep the grouping, the spacing rules and the bypass-cap distances.
+  This is optional: on a dense board, leave names overlapping or skip the step.
+  Never fail a placement, spread the parts out or grow the board for it. Craig
+  may turn names off on boards like that.
 - **Schematic auto-routing: `NETROUTE` (Insider builds).** Connect pins by
   ref+pin name (`NETROUTE N 2 D1 C Q9 D;`) instead of drawing coordinate `NET`
   wires; run `SET CONFIRM YES;` first so prompts don't block the channel.

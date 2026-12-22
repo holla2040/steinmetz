@@ -50,7 +50,10 @@ details{cursor:pointer}#locklist{color:#fece90}
 .twins canvas{height:clamp(265px,41vh,620px)!important;background:radial-gradient(ellipse at center,#263842,#111a23 75%);cursor:crosshair}
 #layout{padding:5px 10px;color:#78ebc5}
 @media(max-width:650px){.twins .caption{font-size:13px;padding:8px}.caption b{font-size:12px}.twins canvas{height:235px!important}}
-.offline #compare tr>*:nth-child(n+8){display:none}
+.offline .fus,.unrouted .rt{display:none}
+#banner{display:grid;gap:3px;padding:11px 15px;background:#1c2934;font-size:16px;border-bottom:1px solid #34404a}
+#banner b{color:#79edc9;font-weight:650}#banner span{font:600 14px Consolas,monospace;color:#dfebf2}#banner .warn{color:#ffc68c}#banner p{margin:0;min-height:20px}#banner b{margin-right:12px}
+.routing #banner b{color:#ffd27a}.routing article:last-child .caption b{color:#dfebf2}
 </style>
 <main><header><div class=name><svg class=logo viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 25V8h20l7 7H14l-3-3m21-1v17H12l-7-7h17l3 3"/><circle cx="4" cy="28" r="2"/><circle cx="32" cy="8" r="2"/></svg>Steinmetz <small> / PLACEMENT</small></div>
 <nav><span id=status></span><label for=seed>Seed</label><input type=number id=seed min=0 max=999999><button id=new>Run annealing</button></nav></header>
@@ -59,25 +62,27 @@ details{cursor:pointer}#locklist{color:#fece90}
 <nav><button id=tour>Play all</button><button id=compareBtn>Compare ↓</button></nav></div>
 <small id=failed></small></div><div class="bar title"><div><h1 id=single>Feather 32u4 Basic <span class=muted>Rev B</span></h1><p id=summary></p></div><nav><label><input type=checkbox id=air checked> Airwires</label><label><input type=checkbox id=refs checked> Labels</label><label><input type=checkbox id=boxes> Clearance</label><select id=side aria-label="Board face"><option value=both>Both faces</option><option value=front>Front</option><option value=back>Back</option></select><select id=view aria-label="Projection"><option>Angled</option><option>Top</option></select></nav></div>
 <div id=stage>
+<div id=banner hidden></div>
 <div class=pair>
-<article><div class=caption>Original <b id=beforeValue></b></div><canvas id=before aria-label="Original placement"></canvas></article>
-<article><div class=caption>Optimized <b id=afterValue></b></div><canvas id=board aria-label="Animated board components"></canvas></article>
+<article><div class=caption><span id=beforeName>Original</span> <b id=beforeValue></b></div><canvas id=before aria-label="Original placement"></canvas></article>
+<article><div class=caption><span id=afterName>Optimized</span> <b id=afterValue></b></div><canvas id=board aria-label="Animated board components"></canvas></article>
 </div>
 <div class=rail><span id=pick>Click a part to follow its motion</span><button id=layout hidden>Enlarge optimized</button><span id=legend><b style="color:#5fe7c9">●</b> Movable &nbsp; <b style="color:#f4cb7f">◆</b> Fixed &nbsp; <b style="color:#ff9176">▨</b> Copper keepout</span></div></div>
-<div class=stats><div><span>Signal airwires</span><b id=wire></b></div><div><span>Overlap incl. clearance</span><b id=overlap></b></div><div><span id=measure>Paired pads</span><b id=near></b></div><div id=finalbox hidden><span>Replay end</span><b id=winner></b></div><div><span>Temperature</span><b id=temp></b></div><div><span>Accepted moves</span><b id=accepted></b></div></div>
-<div class=bar><span id=phase></span><small id=progress></small><small><span style="color:#74ebbe">━ Airwires</span> &nbsp; <span style="color:#ff997e">━ Overlap</span> · separate scales</small></div>
+<div class=stats id=routeStats hidden><div><span>Connections made</span><b id=rMade></b></div><div><span>Track length</span><b id=rMm></b></div><div><span>Vias</span><b id=rVias></b></div><div><span>Nets that clash</span><b id=rClash></b></div><div><span>Nets ripped up</span><b id=rRip></b></div><div><span>Still open</span><b id=rOpen></b></div></div>
+<div class=stats id=placeStats><div><span>Signal airwires</span><b id=wire></b></div><div><span>Overlap incl. clearance</span><b id=overlap></b></div><div><span id=measure>Paired pads</span><b id=near></b></div><div id=finalbox hidden><span>Replay end</span><b id=winner></b></div><div><span>Temperature</span><b id=temp></b></div><div><span>Accepted moves</span><b id=accepted></b></div></div>
+<div class=bar><span id=phase></span><small id=progress></small><small id=scale><span style="color:#74ebbe">━ Airwires</span> &nbsp; <span style="color:#ff997e">━ Overlap</span> · separate scales</small></div>
 <div id=timeline><canvas id=chart></canvas><input type=range id=seek min=0 max=10000 step=1 value=0 aria-label="Placement timeline"></div>
 <div class=bar><nav><button id=play>Pause</button><button id=reset>Replay</button><button id=prev title="Previous snapshot">←</button><button id=next title="Next snapshot">→</button><select id=speed aria-label="Speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></nav>
 <nav><button id=start>Start</button><button id=best>View result</button><span id=delta></span></nav></div>
 <p id=msg></p><section id=compare>
 <div class=bar><h2>Placement comparison</h2><button id=back>Back to board ↑</button></div>
 <p class=muted>Select a board to replay its lowest modeled airwire result. Fusion checks are for those saved placements only.</p>
-<div class=scroll><table><thead><tr><th>Design</th><th>Free</th><th>Fixed</th><th>Seed</th><th>Input mm</th><th>Best mm</th><th>Saved</th><th>Fusion mm</th><th>DRC</th></tr></thead><tbody id=scores></tbody></table></div>
+<div class=scroll><table><thead><tr><th>Design</th><th>Free</th><th>Fixed</th><th>Seed</th><th>Input mm</th><th>Best mm</th><th>Saved</th><th class=rt>Connected</th><th class=rt>Track mm</th><th class=rt>Vias</th><th class=fus>Fusion mm</th><th class=fus>DRC</th></tr></thead><tbody id=scores></tbody></table></div>
 <p class=muted>Lengths exclude GND. Fusion columns show original → placed. DRC includes inherited errors. Boards are unrouted.</p>
 <details><summary>Locked references on selected board</summary><p id=locklist></p></details></section><footer id=foot>Simulated annealing · 50.8 × 22.86 mm · Sampled solver states with interpolated motion. Airwires exclude GND. Clearances use simplified placement envelopes. Board by Limor Fried / Adafruit Industries.</footer></main>
 <script>
 const dataset=/*PLACEMENT_DATA*/, $=id=>document.getElementById(id);
-let data=dataset.boards?.[0]||dataset,parts=data.parts;
+let data=dataset.boards?.[0]||dataset,parts=data.parts,at=0,q=0,cues=[];
 let frames=data.frames||data.runs[0].frames, running=false, playing=true, t=0, selected=-1, last=0, dirty=true, screen=[], currentSeed=data.seed;
 const cv=$('board'),pi=Math.PI,rad=pi/180;
 let ctx=cv.getContext('2d');
@@ -93,7 +98,7 @@ function choose(k,trial=0,auto=false){
  data=collection[k];parts=data.parts;
  $('legend').textContent=data.analog?'● Movable   ◆ Fixed   ▧ Analog area   ▨ Keepout':'● Movable   ◆ Fixed   ◇ Underside';
  const run=data.runs[trial];
- frames=run.frames;currentSeed=run.seed;selected=-1;advance=0;
+ frames=run.frames;currentSeed=run.seed;selected=-1;advance=0;wide=!data.routes?.[1];cues=(data.routes||[]).map(cue);
  $('seed').value=currentSeed;$('design').value=k;$('msg').textContent='';
  $('runs').replaceChildren(...data.runs.map((r,i)=>new Option((i===0?'Best · ':'')+'Seed '+r.seed+' · '+r.frames.at(-1).wire.toFixed(1)+' mm'+(r.fusion?' · '+r.fusion.drc+' DRC':''),i)));
  $('runs').value=trial;
@@ -104,7 +109,7 @@ function choose(k,trial=0,auto=false){
  const note=data.failed.length?'No legal result for seed '+data.failed.join(', '):'';
  const alt=data.runs.find(r=>r.fusion&&r.fusion.drc<data.runs[0].fusion?.drc);
  $('failed').textContent=alt?'Seed '+alt.seed+' has fewer DRC errors than the shortest run. Select it above to replay.':note;
- document.querySelectorAll('#scores tr').forEach((r,i)=>r.classList.toggle('chosen',i===k));
+ document.querySelectorAll('#scores tr').forEach(r=>r.classList.toggle('chosen',r.dataset.k==k));
  history.replaceState(null,'','#'+data.key);
  setTour(auto);seek(0,true)
 }
@@ -120,19 +125,30 @@ function prepare(){
   $('compare').querySelectorAll('p')[1].textContent='Modeled airwire lengths exclude GND. These placements are unrouted and have not been checked in Fusion.';
  }
  document.body.classList.add('batch');document.title='Steinmetz · Placement trials';
+ if(!collection.some(d=>d.routes))document.body.classList.add('unrouted');
+ else{
+  document.title='Steinmetz · Placement and routing';document.querySelector('.name small').textContent=' / PLACEMENT + ROUTING';$('compare').querySelector('h2').textContent='Placement and routing comparison';$('banner').hidden=false;
+  $('seek').setAttribute('aria-label','Placement and routing timeline');
+  $('compare').querySelectorAll('p')[1].textContent='Airwire lengths exclude nets that run in a copper pour or plane. Connected, track and vias are for the routed layout, two layers, checked independently of the router. The saved trials do not hold each design\u2019s own rules, so boards 1 to 10 share common ones: 0.2 mm tracks, 0.15 mm at fine pads, 0.15 mm gaps, 0.6 mm vias. Atlas-48 uses its own. Not checked in Fusion.';
+ }
  $('single').hidden=true;$('measure').textContent='Original';$('near').id='original';
  $('finalbox').hidden=false;$('legend').textContent='● Movable   ◆ Fixed   ◇ Underside';
- $('foot').textContent='Adafruit & SparkFun · Interpolated samples of the placement search. Airwires exclude GND. Outlines and package bodies are approximate. Both faces share the same top-down coordinates.';
+ $('foot').textContent='Adafruit & SparkFun · Interpolated samples of the placement search. Airwires exclude GND. Outlines and package bodies are approximate. Both faces share the same top-down coordinates.'+(collection.some(d=>d.routes)?' Routing replays the recorded steps of the router: tracks laid, clashing nets ripped up and laid again. Trial changes it took back are left out.':'');
  for(const [i,d] of collection.entries()){
   $('design').add(new Option((i+1)+' / '+collection.length+'  ·  '+d.title,i));
-  const row=$('scores').insertRow();
+  const row=$('scores').insertRow();row.dataset.k=i;
   const last=d.runs[0].frames.at(-1),pct=100*(1-last.wire/d.original);
   const pair=key=>d.fusion?d.fusion.map(f=>f[key]).join(' → '):'—';
   const btn=document.createElement('button');btn.textContent=d.title;
   btn.onclick=()=>{choose(i);scrollTo(0,0)};
   row.insertCell().append(btn);
-  for(const entry of [d.movable,d.locks.length,d.runs[0].seed,d.original.toFixed(1),last.wire.toFixed(1),pct.toFixed(1)+'%',pair('signal'),pair('drc')]){
-   const cell=row.insertCell();cell.textContent=entry
+  const rt=r=>r?[r.end.made+' / '+r.total,r.end.mm.toFixed(1),r.end.vias]:['—','—','—'];
+  const cells=[d.movable,d.locks.length,d.runs[0].seed,d.original.toFixed(1),last.wire.toFixed(1),pct.toFixed(1)+'%'];
+  const add=(row,list,kind)=>list.forEach(v=>{const cell=row.insertCell();cell.textContent=v;if(kind)cell.className=kind});
+  add(row,cells);add(row,rt(d.routes?.[0]),'rt');add(row,[pair('signal'),pair('drc')],'fus');
+  if(d.routes?.[1]){
+   const other=$('scores').insertRow(),name=other.insertCell();name.textContent=d.title+', '+d.labels[0].toLowerCase();
+   add(other,['—','—','—',d.original.toFixed(1),'—','—']);add(other,rt(d.routes[1]),'rt');add(other,['—','—'],'fus')
   }
   if(d.fusion && d.fusion[1].drc>d.fusion[0].drc)row.lastChild.style.color='#ffac90';
  }
@@ -160,11 +176,11 @@ function boardShape(){
  }
  ctx.closePath()
 }
-function boardBase(){
- const red=['joystick','openlog','gps-rtk2'].includes(data.key);
+function boardBase(dark){
+ const red=!dark&&['joystick','openlog','gps-rtk2'].includes(data.key);
  local(0,0,0,-1.15);boardShape();fill(red?'#411c22':'#062822');stroke('#567d74');ctx.restore();
  local(0,0,0);boardShape();
- fill(gradient(data.bounds[1],data.bounds[3]-data.bounds[1],red?'#752836':'#104e42',red?'#b64041':'#1b7059'));
+ fill(dark?'#0d1f1f':gradient(data.bounds[1],data.bounds[3]-data.bounds[1],red?'#752836':'#104e42',red?'#b64041':'#1b7059'));
  stroke(red?'#fa9391':'#72b494');
  if(data.analog){
   const [x,y,u,v]=data.analog;
@@ -231,8 +247,9 @@ function local(x,y,deg,z=0){
 }
 function point(p,dx,dy){let a=p[2]*rad;return [p[0]+dx*Math.cos(a)-dy*Math.sin(a),p[1]+dx*Math.sin(a)+dy*Math.cos(a)]}
 function edge(a,b,col,w=.8){path([a,b],col,w)}
-function ratsnest(poses){
- for(const net of data.nets){
+function ratsnest(poses,laid){
+ for(const [n,net] of data.nets.entries()){
+  if(laid?.has(n))continue;
   const points=net.map(([i,x,y])=>point(poses[i],x,y)), used=new Set([0]);
   const active=net.some(v=>v[0]===selected);
   if(selected>=0&&!active)continue;
@@ -247,8 +264,8 @@ function ratsnest(poses){
  }
 }
 function plated(x,y,r,h){circle(x,y,r,gold,'#f9d385');circle(x,y,h,ink,'#936c3f')}
-function base(){
- if(collection)return boardBase();
+function base(dark){
+ if(collection)return boardBase(dark);
  local(0,0,0,-1.25);rect(0,0,50.8,22.86,2.54,'#062822','#507b65');ctx.restore();
  local(0,0,0);rect(0,0,50.8,22.86,2.54,gradient(0,22.86,'#104e42','#1b7059'),'#72b494');
  for(let [x,y] of data.holes){circle(x,y,1.86,null,'#a4c1ad');circle(x,y,1.27,ink)}
@@ -346,22 +363,128 @@ function fitStaging(w,h){
  unit=wide+(normal-wide)*ease;ox=w/2;oy=h/2+(cy-h/2)*ease;
 }
 const hits=new Map();
-let split=true;
+let split=true,wide=true;
+// Routing. One entry of a route is [net, open, paths, vias] for a net laid (again), or [-1, nets...] for a round's clashes.
+const HOLD=4000,TOP='#ff5d52',BOTTOM='#4ba6ff';
+const routed=()=>!!data.routes&&frames===data.runs[0].frames;
+function spans(){const p=staged()?48000:36000;return routed()?{p,h:HOLD,r:Math.max(...data.routes.map(r=>r.ms))}:{p,h:0,r:0}}
+function clock(ms){
+ const {p,h,r}=spans();at=Math.max(0,Math.min(p+h+r,ms));
+ t=Math.min(1,at/p);q=r?Math.max(0,Math.min(1,(at-p-h)/r)):0
+}
+const total=()=>{const {p,h,r}=spans();return p+h+r};
+const ended=()=>at>=total();
+const stage=()=>!routed()||t<1?0:at<spans().p+HOLD?1:2;
+// When each entry happens: the first pass gets the most time, later rounds speed up, tidying has its own share.
+function cue(route){
+ const ev=route.events,first=ev.findIndex(e=>e[0]<0),w=[];
+ const lone=first<0?ev.length:first,size=e=>{let s=0;for(const p of e[2])for(let i=4;i<p.length;i+=4)s+=Math.hypot(p[i]-p[i-4],p[i+1]-p[i-3]);return s};
+ const long=ev.slice(0,lone).reduce((s,e)=>s+size(e),0)||1;
+ const rounds=[];for(let i=lone;i<ev.length;i++){if(ev[i][0]<0)rounds.push([]);rounds.at(-1)?.push(i)}
+ const share=rounds.length>1?.48:.8,tidy=rounds.length>1?.16:.2,pace=rounds.slice(0,-1).map((_,k)=>1/(1+k/5)),sum=pace.reduce((a,b)=>a+b,0);
+ for(let i=0;i<lone;i++)w[i]=share*(.5/lone+.5*size(ev[i])/long);
+ rounds.forEach((list,k)=>{const part=k<pace.length?(1-share-tidy)*pace[k]/sum:tidy,rest=list.length-1;list.forEach((i,j)=>w[i]=rest?(j?part*.6/rest:part*.4):part)});
+ const end=[];let s=0;for(let i=0;i<ev.length;i++){s+=w[i]||0;end[i]=s}
+ return end.map(x=>x/(s||1))
+}
+function routeState(k,now=q){
+ const route=data.routes[k],end=cues[k],ev=route.events;let hi=end.length,lo=0;
+ while(lo<hi){const m=lo+hi>>1;if(end[m]<now)lo=m+1;else hi=m}
+ if(now>=1)lo=ev.length;
+ const state=new Map(),ghosts=[];let clash=new Set(),rips=0,round=0,part=null;
+ const fade=.03,since=now-fade;
+ for(let i=0;i<Math.min(lo+1,ev.length);i++){
+  const e=ev[i];
+  if(e[0]<0){if(i<lo||now>0){clash=new Set(e.slice(1));round++}continue}
+  const old=state.get(e[0]);
+  if(old?.[2].length){rips++;if(now<1&&end[i]>since)ghosts.push([old,Math.max(0,1-(now-(i?end[i-1]:0))/fade)])}
+  if(i===lo){const a=i?end[i-1]:0;part=[e,Math.max(0,Math.min(1,(now-a)/(end[i]-a||1)))];state.set(e[0],[e[0],route.conns[e[0]],[],[]])}
+  else state.set(e[0],e);
+  clash.delete(e[0])
+ }
+ let made=0,mm=0,vias=0;
+ for(const e of state.values()){if(!clash.has(e[0]))made+=route.conns[e[0]]-e[1];vias+=e[3].length/2;mm+=e.mm??=lengthOf(e,route)}
+ return {route,state,ghosts,clash,rips,round,part,made,mm,vias,done:now>=1}
+}
+function lengthOf(e,route){let s=0;for(const p of e[2])for(let i=4;i<p.length;i+=4)s+=Math.hypot(p[i]-p[i-4],p[i+1]-p[i-3]);return s*route.grid}
+function trackPath(p,route,face,share=1,color,extra=0){
+ const g=route.grid,[ox,oy]=route.origin;let left=Infinity;
+ if(share<1){left=0;for(let i=4;i<p.length;i+=4)left+=Math.hypot(p[i]-p[i-4],p[i+1]-p[i-3]);left*=share}
+ for(let i=4;i<p.length&&left>0;i+=4){
+  const [x,y,l,w]=p.slice(i-4,i);let X=p[i],Y=p[i+1];const d=Math.hypot(X-x,Y-y);
+  if(!d)continue;
+  if(d>left){X=x+(X-x)*left/d;Y=y+(Y-y)*left/d}
+  left-=d;if(l!==face)continue;
+  ctx.beginPath();ctx.moveTo(ox+x*g,oy+y*g);ctx.lineTo(ox+X*g,oy+Y*g);ctx.strokeStyle=color;ctx.lineWidth=Math.max(route.widths[w],1.2/unit)+extra;ctx.stroke()
+ }
+}
+function tracks(s){
+ const {route,state,ghosts,clash,part}=s,side=$('side').value,[ox,oy]=route.origin,g=route.grid;
+ local(0,0,0);ctx.lineCap='round';ctx.lineJoin='round';
+ for(const [face,color,hot] of [[1,BOTTOM,'#c7e4ff'],[0,TOP,'#ffd3cd']]){
+  if(side===(face?'front':'back'))continue;
+  for(const [e,a] of ghosts){ctx.globalAlpha=a;ctx.setLineDash([.5,.45]);for(const p of e[2])trackPath(p,route,face,1,'#ffe16b');ctx.setLineDash([]);ctx.globalAlpha=1}
+  for(const e of state.values())for(const p of e[2]){
+   if(clash.has(e[0])&&!s.done)trackPath(p,route,face,1,'#ffe16b',.22);
+   trackPath(p,route,face,1,clash.has(e[0])&&!s.done?hot:color)
+  }
+  if(part){
+   const [e,u]=part,n=e[2].length;
+   e[2].forEach((p,i)=>{const v=Math.max(0,Math.min(1,u*n-i));if(v)trackPath(p,route,face,v,color)})
+  }
+ }
+ const r=route.via/2,h=route.drill/2;
+ for(const e of [...state.values(),...(part&&part[1]>.98?[part[0]]:[])])for(let i=0;i<e[3].length;i+=2){
+  const x=ox+e[3][i]*g,y=oy+e[3][i+1]*g;circle(x,y,Math.max(r,2/unit),'#f3e3b8');circle(x,y,Math.max(h,.9/unit),ink)
+ }
+ ctx.restore();
+ if(s.done&&$('air').checked)for(const [x,y,u,v] of route.gaps){
+  const a=transform(x,y),b=transform(u,v);ctx.setLineDash([5,4]);edge(a,b,'#ffb13d',2);ctx.setLineDash([]);
+  for(const [m,n] of [a,b]){ctx.beginPath();ctx.arc(m,n,5,0,2*pi);ctx.strokeStyle='#ffb13d';ctx.lineWidth=2;ctx.stroke()}
+ }
+}
+const tally=s=>s.made+' of '+s.route.total+(s.round?' connected · ':' laid · ')+s.mm.toFixed(1)+' mm · '+s.vias+(s.vias===1?' via':' vias');
+// Always three lines, so the board does not jump when the text changes.
+function tell(kind,first,second,note){
+ const line=(...list)=>{const p=document.createElement('p');for(const [text,tag,cls] of list.filter(Boolean)){const e=document.createElement(tag||'span');e.textContent=text;if(cls)e.className=cls;p.append(e)}return p};
+ $('banner').replaceChildren(line([kind,'b'],...first),line(...second),line([note,'small']))
+}
 function display(f,g,u){
- const done=!running&&t===1&&f.phase==='Best legal';
- const both=done&&split;
- $('stage').classList.toggle('twins',both);
+ const done=!running&&t===1&&f.phase==='Best legal',step=stage();
+ const both=done&&(step===2?!wide:split),mine=step===2?routeState(0):null,other=step===2&&data.routes[1]?routeState(1):null;
+ $('stage').classList.toggle('twins',both);document.body.classList.toggle('routing',step===2);
  $('layout').hidden=!done;
- $('layout').textContent=both?'Enlarge optimized':'Side by side';
+ const names=data.labels||['Original','Optimized'];
+ $('layout').textContent=both?'Enlarge '+names[1].toLowerCase():'Side by side';
  if(both){
   const original={poses:parts.map(p=>[p.x,p.y,0])};
-  $('beforeValue').textContent=data.original.toFixed(2)+' mm';
-  $('afterValue').textContent=f.wire.toFixed(2)+' mm';
-  draw(original,original,0,$('before'));
+  $('beforeName').textContent=names[0];$('afterName').textContent=names[1];
+  $('beforeValue').textContent=other?tally(other):data.original.toFixed(2)+' mm'+(step===2?' of airwires':'');
+  $('afterValue').textContent=mine?tally(mine):f.wire.toFixed(2)+' mm';
+  draw(original,original,0,$('before'),other);
  }
- draw(f,g,u,cv);
+ draw(f,g,u,cv,mine);
+ if(!$('banner').hidden)announce(f,mine,other)
 }
-function draw(f,g,u,canvas){
+function announce(f,mine,other){
+ const rival=data.labels?'the layout '+data.labels[0].toLowerCase():'the original',open=s=>{const n=s.route.total-s.made;return n?[n+' open'+(s.route.walled?', '+(s.route.walled===n?'':s.route.walled+' of them ')+'walled in by a neighbouring part':''),0,'warn']:0};
+ if(!mine){
+  const i=frameIndex(t),note=data.planes?'Airwires leave out ground, 3.3 V and 12 V, which run in inner planes.':'Airwires leave out ground, which runs in the copper pour.';
+  if(t===1)tell('Placement settled',[[f.wire.toFixed(1)+' mm of airwires, '+Math.abs(100*(1-f.wire/data.original)).toFixed(1)+'% '+(f.wire>data.original?'more':'less')+' than '+rival]],[routed()&&['Next: routing this layout']],note);
+  else tell('Placement',[[staged()&&i<=freeCount()?'Parts coming onto the board':f.step.toLocaleString('en-US')+' of '+data.steps.toLocaleString('en-US')+' trials']],[[data.runs.length>1&&routed()?'Seed '+currentSeed+', the best of '+data.runs.length+' runs':'Seed '+currentSeed]],note);
+  return
+ }
+ const note=data.planes?'Ground, 3.3 V and 12 V run in inner planes. Their '+mine.route.end.drops+' surface pads each drop through a via, counted here.':'Two layers. Ground runs in the copper pour, so it is not counted.'+(data.remark?' '+data.remark:'');
+ if(mine.done&&(!other||other.done)){
+  if(other&&!wide){
+   const mm=mine.mm-other.mm,v=mine.vias-other.vias,[by,sim]=data.labels,state=(name,s)=>[name+': '+(open(s)?'':'every connection made')];
+   tell('Routed',[state(sim,mine),open(mine),['  ·  '],state(by,other),open(other)],
+    [[sim+' takes '+Math.abs(mm).toFixed(1)+' mm '+(mm>0?'more':'less')+' track and '+Math.abs(v)+' '+(v>0?'more':'fewer')+' vias. Bypass caps to their pins, in total: '+mine.route.bypass.toFixed(1)+' mm against '+other.route.bypass.toFixed(1)+' mm']],note)
+  }
+  else tell('Routed',[[tally(mine)]],[open(mine)||['Every connection made']],note)
+ }else tell('Routing',[[tally(mine)]],[[mine.round?mine.clash.size?(mine.clash.size===1?'1 net clashes':mine.clash.size+' nets clash')+': rip up and lay again':'No clashes left, tidying up':'First pass, tracks may still cross']],note)
+}
+function draw(f,g,u,canvas,laid){
  ctx=canvas.getContext('2d');
  const [w,h]=size(canvas);ctx.clearRect(0,0,w,h);
  const angled=$('view').selectedIndex===0;
@@ -372,8 +495,11 @@ function draw(f,g,u,canvas){
  }
  if(staged()&&t<.28)fitStaging(w,h);
  const poses=f.poses.map(([x,y,a],i)=>{const [v,z,d]=g.poses[i];return [x+(v-x)*u,y+(z-y)*u,a+((d-a+540)%360-180)*u]});
- base();parts.forEach((p,i)=>pads(p,poses[i],i===selected));
- if($('air').checked)ratsnest(poses);
+ const fade=stage()===2?Math.min(1,(at-spans().p-HOLD)/700):0;
+ base(fade>0);parts.forEach((p,i)=>pads(p,poses[i],i===selected));
+ if(laid)tracks(laid);
+ if($('air').checked&&!(fade&&!laid))ratsnest(poses,laid&&new Set(laid.part?[...laid.state.keys(),laid.part[0][0]]:laid.state.keys()));
+ else if($('air').checked)ratsnest(poses);
  if(t<1&&selected>=0&&!parts[selected].locked){
   const trail=frames.slice(0,frames.indexOf(f)+1).map(k=>transform(...k.poses[selected].slice(0,2)));
   path(trail,'#ffdd8f95',1.4)
@@ -382,7 +508,7 @@ function draw(f,g,u,canvas){
  const order=parts.map((p,i)=>i).sort((i,j)=>screen[i][1]-screen[j][1]);
  if(collection)order.sort((i,j)=>Number(parts[j].bottom)-Number(parts[i].bottom));
  for(let i of order){
-  ctx.globalAlpha=parts[i].bottom&&$('side').value==='both'&&i!==selected?.58:1;
+  ctx.globalAlpha=(parts[i].bottom&&$('side').value==='both'&&i!==selected?.58:1)*(laid&&i!==selected?1-.86*fade:1);
   body(parts[i],poses[i],i===selected);ctx.globalAlpha=1
  }
  const used=[];
@@ -395,51 +521,77 @@ function draw(f,g,u,canvas){
   y+=collection?unit*.38:n==='X1'?unit*1.25:n==='X3'?0:n==='IC1'?unit*1.55:n.startsWith('JP')?(n==='JP1'?-1:1)*unit*1.15:unit*.73;
   if(i!==selected&&(x<bw/2||x>w-bw/2||y<bh/2||y>h-bh/2))continue;
   if(i!==selected&&used.some(([a,b,c])=>Math.abs(y-b)<bh&&Math.abs(x-a)<(bw+c)*.5))continue;
-  used.push([x,y,bw]);rect(x-bw/2,y-bh/2,bw,bh,4,i===selected?'#f5df90':'#061219cf');
-  ctx.fillStyle=i===selected?ink:parts[i].bottom?'#a6d3ff':parts[i].locked?'#f9d485':'#a7f8de';ctx.fillText(n,x,y+font*.32);
+  used.push([x,y,bw]);ctx.globalAlpha=laid&&i!==selected?1-.5*fade:1;rect(x-bw/2,y-bh/2,bw,bh,4,i===selected?'#f5df90':'#061219cf');
+  ctx.fillStyle=i===selected?ink:parts[i].bottom?'#a6d3ff':parts[i].locked?'#f9d485':'#a7f8de';ctx.fillText(n,x,y+font*.32);ctx.globalAlpha=1
  }
  if(selected>=0){
   let p=parts[selected],[x,y,a]=poses[selected];$('pick').textContent=p.name+' · '+p.package+(p.bottom?' · back':'')+' · '+(p.locked?'fixed':'movable')+' · '+x.toFixed(2)+', '+y.toFixed(2)+' mm · '+Math.round((a+p.angle+360)%360)+'°'
- }else $('pick').textContent=t===1&&split?'Click a part to highlight it in both layouts':'Click a part to follow its motion'
+ }else $('pick').textContent=$('stage').classList.contains('twins')?'Click a part to highlight it in both layouts':'Click a part to follow its motion'
 }
 function chart(){
  const c=$('chart'),[w,h]=size(c),k=c.getContext('2d');k.clearRect(0,0,w,h);
  for(let [key,col] of [['overlap','#ff997e'],['wire','#74ebbe']]){
   const values=frames.map(f=>f[key]),min=Math.min(...values),max=Math.max(...values);
-  k.beginPath();values.forEach((v,i)=>k.lineTo(w*frameTime(i),6+(h-14)*(1-(v-min)/(max-min||1))));
+  k.beginPath();values.forEach((v,i)=>k.lineTo(w*frameTime(i)*spans().p/total(),6+(h-14)*(1-(v-min)/(max-min||1))));
   k.strokeStyle=col;k.lineWidth=1.6;k.stroke()
  }
- k.beginPath();k.moveTo(t*w,0);k.lineTo(t*w,h);k.strokeStyle='#d1dde4';k.stroke()
+ if(routed()){
+  const s=spans(),x0=w*(s.p+s.h)/total(),curve=data.curve??=Array.from({length:121},(_,i)=>{const z=routeState(0,i/120);return [z.made/z.route.total,z.clash.size]}),top=Math.max(1,...curve.map(c=>c[1]));
+  k.fillStyle='#22313d';k.fillRect(x0,0,w-x0,h);
+  for(const [j,col,scale] of [[1,'#ffe16b',top],[0,'#74ebbe',1]]){k.beginPath();curve.forEach((c,i)=>k.lineTo(x0+(w-x0)*i/120,6+(h-14)*(1-c[j]/scale)));k.strokeStyle=col;k.lineWidth=1.6;k.stroke()}
+ }
+ const here=w*at/total();k.beginPath();k.moveTo(here,0);k.lineTo(here,h);k.strokeStyle='#d1dde4';k.stroke()
 }
 function render(){
  const u=t===1?frames.length-1:frameIndex(t),i=Math.floor(u+1e-9),f=frames[i],g=frames[Math.min(frames.length-1,i+1)];
  display(f,g,Math.max(0,u-i));chart();
  $('phase').textContent=f.phase+'  /  seed '+currentSeed;
  $('progress').textContent=staged()&&i<=freeCount()?i+' / '+freeCount()+' on board':f.step.toLocaleString('en-US')+' / '+data.steps.toLocaleString('en-US')+' trials';
- $('status').textContent=running?'● SOLVING':playing?'▶ REPLAY':t===1?'✓ MODEL CHECKED':'Ⅱ PAUSED';
+ $('status').textContent=running?'● SOLVING':playing?'▶ REPLAY':ended()?routed()?'✓ ROUTE CHECKED':'✓ MODEL CHECKED':'Ⅱ PAUSED';
+ const routing=stage()===2;$('routeStats').hidden=!routing;$('placeStats').hidden=routing;
+ $('legend').hidden=routing&&!!$('legend');
+ if(routing){
+  const s=routeState(0),left=s.route.total-s.made;
+  $('rMade').previousSibling.textContent=s.round?'Connections made':'Connections laid';$('rMade').textContent=s.made+' / '+s.route.total;$('rMm').textContent=s.mm.toFixed(1)+' mm';$('rVias').textContent=s.vias;
+  $('rClash').textContent=s.clash.size;$('rRip').textContent=s.rips;$('rOpen').textContent=s.done?left:'…';$('rOpen').style.color=s.done&&left?'#ffb13d':'';
+  $('phase').textContent=s.done?'Routed  /  seed '+currentSeed:s.round?'Routing  /  round '+(s.round+1):'Routing  /  first pass';
+  $('progress').textContent='Step '+Math.min(s.route.events.length,Math.round(cues[0].findIndex(x=>x>=q)+1)||s.route.events.length)+' / '+s.route.events.length;
+ }
+ $('scale').innerHTML=routing?'<span style="color:'+TOP+'">━ Top</span> &nbsp; <span style="color:'+BOTTOM+'">━ Bottom</span> &nbsp; <span style="color:#f3e3b8">◉ Via</span> &nbsp; <span style="color:#ffe16b">━ Clash or ripped up</span>':'<span style="color:#74ebbe">━ Airwires</span> &nbsp; <span style="color:#ff997e">━ Overlap</span> · separate scales';
  $('wire').textContent=f.wire.toFixed(2)+' mm';if(!collection)$('near').textContent=f.near.toFixed(2)+' mm';$('temp').textContent=f.temp.toFixed(3);
  $('overlap').textContent=f.overlap.toFixed(2)+' mm²';$('overlap').style.color=f.overlap>.00001?'#ffa887':'#75ebbe';
  $('accepted').textContent=f.accepted.toLocaleString('en-US');
  const change=100*(f.wire/data.original-1);$('delta').textContent=(change>0?'+':'')+change.toFixed(1)+'% vs. input';
- $('seek').value=t*10000;$('play').textContent=playing?'Pause':'Play';$('reset').hidden=t===1
+ $('seek').value=at/total()*10000;$('play').textContent=playing?'Pause':'Play';$('reset').hidden=ended()
 }
-function seek(x,run=false){if(x<1)split=true;advance=0;t=Math.max(0,Math.min(1,x));playing=run;dirty=true}
-function step(s){seek(frameTime(Math.round(frameIndex(t))+s))}
+// Positions are shares of the whole replay, placement and routing together.
+function seek(x,run=false){advance=0;clock(x*total());if(t<1)split=true;if(stage()<2)wide=!data.routes?.[1];playing=run;dirty=true}
+function step(s){
+ const {p,h,r}=spans(),all=total();
+ if(stage()===2&&(q>0||s>0)){
+  const end=cues[0],i=end.findIndex(x=>x>q+1e-9),k=s>0?i<0?1:end[i]:(()=>{let j=i<0?end.length-1:i-1;while(j>=0&&end[j]>=q-1e-9)j--;return j<0?0:end[j]})();
+  return seek((p+h+r*k)/all)
+ }
+ const k=Math.round(frameIndex(t))+s;
+ if(routed()&&k>=frames.length)return seek((p+h)/all);
+ seek(frameTime(k)*p/all)
+}
 function loop(now){
  if(tour&&advance&&now>advance&&!document.hidden){
   const k=+$('design').value+1;if(k<collection.length)choose(k,0,true);else setTour(false)
  }
  if(playing&&!document.hidden){
-  t=Math.min(running&&staged()?Math.min(.24,.04+.20*(frames.length-1)/freeCount()):1,t+Math.min(70,now-last)/(staged()?48000:36000)*Number($('speed').value));if(t>=1){playing=false;if(tour)advance=now+9000}dirty=true;
+  const cap=running&&staged()?Math.min(.24,.04+.20*(frames.length-1)/freeCount())*spans().p:total();
+  clock(Math.min(cap,at+Math.min(70,now-last)*Number($('speed').value)));if(ended()){playing=false;if(tour)advance=now+(routed()?5000:9000)}dirty=true;
  }
  last=now;if(dirty){render();dirty=false}requestAnimationFrame(loop)
 }
-$('play').onclick=()=>seek(t===1?0:t,!playing);$('reset').onclick=()=>seek(0,true);
+$('play').onclick=()=>seek(ended()?0:at/total(),!playing);$('reset').onclick=()=>seek(0,true);
 $('start').onclick=()=>seek(0);$('best').onclick=()=>seek(1);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('seek').oninput=e=>seek(Number(e.target.value)/10000);
 $('chart').onclick=e=>seek(e.offsetX/$('chart').clientWidth);
-$('layout').onclick=()=>{split=!split;dirty=true};
+$('layout').onclick=()=>{if(stage()===2)wide=!wide;else{split=!split;if(data.routes?.[1])wide=!split}dirty=true};
 for(const c of [cv,$('before')])c.onclick=e=>{let index=-1,d=Infinity;hits.get(c).forEach(([x,y],i)=>{if(!visible(parts[i]))return;let r=Math.hypot(e.offsetX-x,e.offsetY-y);if(r<d&&r<unit*2.5){index=i;d=r}});selected=selected===index?-1:index;dirty=true};
 document.onkeydown=e=>{
  if(['INPUT','SELECT'].includes(e.target.tagName))return;

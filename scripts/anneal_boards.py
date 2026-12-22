@@ -249,8 +249,8 @@ def atlas_design():
                    movable=len(p.movable), gap=p.clearance, restrict=restrict, analog=analog)
 
 
-def run(key, source, folder, seed, steps, send=None, *, offboard=True):
-    p, data = atlas_design() if key == "atlas48" else design(key, ET.parse(source))
+def run(key, source, folder, seed, steps, send=None, *, offboard=True, model=None):
+    p, data = model() if model else atlas_design() if key == "atlas48" else design(key, ET.parse(source))
     frames = []
 
     def capture(f):

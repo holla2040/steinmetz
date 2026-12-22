@@ -1,0 +1,8723 @@
+(kicad_pcb
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(general
+		(thickness 1.6)
+		(legacy_teardrops no)
+	)
+	(paper "A4")
+	(layers
+		(0 "F.Cu" signal)
+		(4 "In1.Cu" power)
+		(6 "In2.Cu" power)
+		(2 "B.Cu" signal)
+		(13 "F.Paste" user)
+		(5 "F.SilkS" user "F.Silkscreen")
+		(7 "B.SilkS" user "B.Silkscreen")
+		(1 "F.Mask" user)
+		(3 "B.Mask" user)
+		(25 "Edge.Cuts" user)
+		(27 "Margin" user)
+		(31 "F.CrtYd" user "F.Courtyard")
+		(29 "B.CrtYd" user "B.Courtyard")
+		(35 "F.Fab" user)
+	)
+	(setup
+		(pad_to_mask_clearance 0)
+		(allow_soldermask_bridges_in_footprints no)
+		(tenting
+			(front yes)
+			(back yes)
+		)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(capping no)
+		(filling no)
+		(pcbplotparams
+			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(disableapertmacros no)
+			(usegerberextensions no)
+			(usegerberattributes yes)
+			(usegerberadvancedattributes yes)
+			(creategerberjobfile yes)
+			(dashed_line_dash_ratio 12)
+			(dashed_line_gap_ratio 3)
+			(svgprecision 4)
+			(plotframeref no)
+			(mode 1)
+			(useauxorigin no)
+			(pdf_front_fp_property_popups yes)
+			(pdf_back_fp_property_popups yes)
+			(pdf_metadata yes)
+			(pdf_single_document no)
+			(dxfpolygonmode yes)
+			(dxfimperialunits yes)
+			(dxfusepcbnewfont yes)
+			(psnegative no)
+			(psa4output no)
+			(plot_black_and_white yes)
+			(sketchpadsonfab no)
+			(plotpadnumbers no)
+			(hidednponfab no)
+			(sketchdnponfab yes)
+			(crossoutdnponfab yes)
+			(subtractmaskfromsilk no)
+			(outputformat 1)
+			(mirror no)
+			(drillshape 1)
+			(scaleselection 1)
+			(outputdirectory "")
+		)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "00352009-aea8-592c-8adc-6ea1b519358d")
+		(at 104.85 2.8 90)
+		(property "Reference" "R8"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "88a317c3-f991-4006-853e-e6306d0a2a87")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2978638a-70bf-48e5-b3cd-e797f66fdce2")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67bd9eb8-006e-4db7-83aa-6972761f98e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "869da76f-bceb-48ee-b7e9-ef48660d989e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/8f81a62f-d1c7-52b4-bd0b-a1061492131e")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6dc50245-3e68-4628-ac9c-0a2dbe191877")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SENSE")
+			(uuid "9e980e6b-807b-58db-b7f9-9df10fe34bbf")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "4871d287-9316-5ae4-abb9-570dea2cfc57")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR9"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "02f003f0-ab00-521b-b3b3-1970ac4551b7")
+		(at 104 24)
+		(property "Reference" "J13"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "6cbb4df0-41f5-42c2-aebd-8a932ee9aabc")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "GPIO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a05e8efc-924c-4c1f-acdf-6ac0182b28c1")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5644316d-44e2-4356-86d8-6f6499d58d34")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57582531-214f-4f78-84e9-7afac95d79ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/d03f661a-baa2-598a-8022-2dc6f4fe5566")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -11.36 -1.2)
+			(end 11.36 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "99270564-e4b2-4d55-8e9e-636d9efe16e9")
+		)
+		(pad "1" thru_hole rect
+			(at -10.16 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "IN1")
+			(uuid "5e61c4c5-f43c-5514-830b-d4c94877d6f3")
+		)
+		(pad "2" thru_hole circle
+			(at -7.62 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "IN2")
+			(uuid "4de51f7b-b1aa-5e38-9fd8-4c14b2823b44")
+		)
+		(pad "3" thru_hole circle
+			(at -5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "ADC_RDY")
+			(uuid "53e38ea9-12c7-53f4-926c-4501db278ccf")
+		)
+		(pad "4" thru_hole circle
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AUX2")
+			(uuid "6c948379-8527-5da0-acdf-cbf76962e062")
+		)
+		(pad "5" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AUX3")
+			(uuid "91b13554-3be1-5828-872d-babf6704c376")
+		)
+		(pad "6" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AUX4")
+			(uuid "28bc592d-9d8e-585f-832a-c872a45ae306")
+		)
+		(pad "7" thru_hole circle
+			(at 5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AUX5")
+			(uuid "dd44fc24-23b6-5e0d-8328-40e5559ed6f3")
+		)
+		(pad "8" thru_hole circle
+			(at 7.62 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AUX6")
+			(uuid "6413faf1-9682-5fec-8fd5-109d7c1f740c")
+		)
+		(pad "9" thru_hole circle
+			(at 10.16 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "a3322c95-e2e1-5354-899d-160431a41e5c")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR9.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "03ef0d57-4539-5ddd-992e-9a2c9530c08e")
+		(at 65.25 44.9 180)
+		(property "Reference" "R26"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "44b0cafa-0294-4b7a-b889-3a60d8052770")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2736ec4d-5555-459e-bce7-0567eb975e11")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ae4b2da-44af-4f7e-a389-ab24119180d9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87ae8980-602d-4ed8-8d81-f1e76ade0842")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/bf421d18-e86d-5d33-8670-b32e8f5805e3")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "f4751a14-4941-4d11-9096-4d032a36872a")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "98da2b96-ece7-5bdc-84e5-8e156d4f8b69")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC_RDY")
+			(uuid "4940c5d7-ff8c-5761-934e-b6f01f2e90fd")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "0cb7b268-eea2-501e-882f-6dd756eba71d")
+		(at 34.2 46.6)
+		(property "Reference" "R12"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "d7f5c9d5-36f1-4ebc-8ec5-86a01d6b789b")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bca2c998-9931-4b35-b9dc-180400d060d6")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af3e8df5-3802-49e5-9f4b-c1688516169d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1908640-6732-4807-beff-619a5561d8b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/652c1fe4-efca-5186-b199-1722e1b662b2")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3732beb8-c2d8-41ca-b290-bb3e046b42b7")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AIN2")
+			(uuid "0b961020-4d7b-595e-a1f6-8c3cf6d5fbe2")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC2")
+			(uuid "e48f762c-2138-5e67-82d8-37be178b84c5")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "1493a3be-9df8-5d68-8761-eeeea90e1a5b")
+		(at 107.75 4.95 90)
+		(property "Reference" "R7"
+			(at 1.25 2.25 0)
+			(layer "F.SilkS")
+			(uuid "a3fd25a5-82da-4978-96fe-b8f262c4ac8c")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d77cbae-cfa9-420b-830e-c691e27be78e")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2782567-5be0-4dbe-9e92-5c9e4d84cb9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b1fb8e3-2cbf-47ca-9a5b-be39c0611a74")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/9d24a58b-a60e-5561-bd6d-c971e863aaa5")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "5926819c-fb89-474b-837b-db865cabd9d0")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "VBUS")
+			(uuid "1451afa6-1c32-5ba0-ae4c-b5f22bd65ced")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SENSE")
+			(uuid "552e1a7a-c5e2-53f4-9a90-9552a576ae61")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "172570b5-8119-5f1d-a7da-32dd0b31ef94")
+		(at 41.8 4.5 180)
+		(property "Reference" "C6"
+			(at 2 -3.75 0)
+			(layer "F.SilkS")
+			(uuid "e4ed64fc-ba7a-4545-9a13-71ab1c95745e")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10u"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "089e3372-c814-4834-9adb-591c5959d248")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e559e106-2afb-4db1-b645-a158b1c624d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e892b4a6-fbe5-4812-84b2-7a7cf8c57f71")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U3.IN"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc4c86bb-c884-4bc0-b161-2b54961d506b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/c636be4e-b45c-5c74-9fdd-90862c85956c")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9bbc3d57-d288-4c21-b59d-0f06ce59edf7")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V5")
+			(uuid "36933413-a561-5d40-bae2-6a76bd1a801c")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "788ac20c-b25d-5456-9a9b-5bdbd1f02108")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:SOT23"
+		(layer "F.Cu")
+		(uuid "1bd694ea-a096-5f19-a93a-da617eb079a8")
+		(at 66.1 85.75 180)
+		(property "Reference" "Q2"
+			(at 3 0 0)
+			(layer "F.SilkS")
+			(uuid "c0fc38f6-612f-40c4-9275-f0c91c7054f6")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "NMOS"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "68a8ecff-a4e1-46b3-94de-c2c8f8aab89f")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7fe0125-ab2e-4ceb-b9ea-557b20cdd852")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cdee51ba-99bf-49e7-82d0-2f335e7d6d62")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SWITCH_PATH" "D>S"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9fb895d6-6de6-49e8-b9bb-153b19e985eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MAX_DRAIN_A" "0.120"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8769ab0-7d0f-445a-b4c8-7923a119471e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/e26778fc-ee5a-5cd6-9549-7eb5c87d4ff9")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.65 -1.8)
+			(end 1.65 1.8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b82f5cab-1e95-45a5-a4c4-b782d9b08ded")
+		)
+		(pad "1" smd rect
+			(at -0.95 1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE2")
+			(uuid "cfb94e8d-15dd-5d1f-b0a3-4d7b212d9011")
+		)
+		(pad "2" smd rect
+			(at 0.95 1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "dec039e8-85a0-5227-9956-66939144a525")
+		)
+		(pad "3" smd rect
+			(at 0 -1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT2")
+			(uuid "4f7bc6cb-2354-586e-8544-266a333b9d4e")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/SOT23.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "1c71d000-cc36-5a25-bc76-a5b7a3869b18")
+		(at 37.7 45.7 90)
+		(property "Reference" "C16"
+			(at 3 0 0)
+			(layer "F.SilkS")
+			(uuid "f11ecfd9-7cc5-46c4-a962-db7a36f4de8d")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10n"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b011e93-4627-48bb-a5c4-41bab7d4a93c")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86de03bc-4007-4ecd-9975-fd25e8fb7d67")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4edb4963-89a5-4386-92b0-ac465bb90453")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/15a51dce-92a5-5994-8eb1-e0e6844fec52")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "f7e6f940-bff5-42e1-9cb4-790937b66ac6")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC1")
+			(uuid "0c6ba2cb-0bb7-5ed3-a4fc-a0e805d78068")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "9c64f460-5ca1-5f8d-8dee-43362e755e85")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR6"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "1f11358e-109f-51b9-8d6e-c2b30db5ddda")
+		(at 39 61)
+		(property "Reference" "J10"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "d9969f09-2567-4a68-969f-17a4ac9d6158")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "SPI1"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7ba1926-d98f-4c48-94a2-147e4a125e7d")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1fcc2544-dbf6-4654-9306-aeb584babea8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69f2e7c5-c030-4acd-b310-b3372ed14f79")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/eb71a5cd-4295-5e3f-8ad2-3c52ae425260")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -7.55 -1.2)
+			(end 7.55 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0094c804-ce46-464e-a978-caa4a060f2e3")
+		)
+		(pad "1" thru_hole rect
+			(at -6.35 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V3V3")
+			(uuid "159bdd90-bff8-58af-bc0b-e83c145f59e9")
+		)
+		(pad "2" thru_hole circle
+			(at -3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "CS1")
+			(uuid "bbc9ec90-ce3c-5c2e-92b0-6932fee3ad97")
+		)
+		(pad "3" thru_hole circle
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SCK1")
+			(uuid "6c9c09f4-d943-5635-a3a0-3fd334da059f")
+		)
+		(pad "4" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "MISO1")
+			(uuid "4a8089b3-b617-5379-897b-a0793b8d09c6")
+		)
+		(pad "5" thru_hole circle
+			(at 3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "MOSI1")
+			(uuid "be2dc275-32b0-5c3d-aefe-ce4e5df66165")
+		)
+		(pad "6" thru_hole circle
+			(at 6.35 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "1eff927d-80a5-5034-8d8c-577c8c05b043")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR6.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "225bfd4c-9ee8-5cd4-b7e6-0634f5fcbd53")
+		(at 33.65 79.3 90)
+		(property "Reference" "C21"
+			(at 0 -2.75 0)
+			(layer "F.SilkS")
+			(uuid "5c92188f-f6ec-4856-9441-c56f24210b1c")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2533d9f1-eaa3-4c07-ad38-fb20724b46e4")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "935a0896-aaa8-4055-870c-ef294fb21bfe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75d9c308-2ace-4206-b209-5a8ee14f0068")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/3524d9c2-6b98-5960-b4a0-c07316a79d49")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "ea62d7df-ed0d-499e-a342-1eb74ea4dfe0")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "fc3e84a3-bded-5cff-aea4-713f004cd944")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "495352d9-7ec5-5757-81ad-798fb89a4451")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:BEAD"
+		(layer "F.Cu")
+		(uuid "23b91913-0c53-598f-bfb1-fe6976c8cdc0")
+		(at 42.1 7.4 -90)
+		(property "Reference" "L1"
+			(at 1 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "68501bc7-2878-459d-b329-aecf729cef92")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "600R@100M"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a95b102-218c-4622-8423-41f7370fb6b6")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24f63a93-3184-425b-b17b-7a1dfbd87629")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c3b8342-a872-486e-a6ec-efefb279a3f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/7adaa1ab-b447-5035-b21f-432cb65059b9")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "37a28b24-2cbe-43a3-af21-180a1456f29c")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "2c6409da-107b-5a59-8c7f-b8efbace220f")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AVDD")
+			(uuid "7b1ba1f8-f7d4-5316-a8ce-6c301fbeee71")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/BEAD.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:REG3"
+		(layer "F.Cu")
+		(uuid "29fe9338-2c12-55f5-b9e6-0d90fae352c3")
+		(at 88 91.55)
+		(property "Reference" "U2"
+			(at -2 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "a055480b-e00f-413a-b9bd-6f328e4f2763")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "12V to 5V"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35fc5a4f-243c-4b72-873d-c982487c7fdd")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4cc316d-d885-497f-b63a-787e6f8956c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e560ebe-7d26-468d-a979-988735f9b818")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SOURCE" "OUT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "48cc5dad-f215-4318-8e5b-12cec98ff92a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "INPUT" "IN"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47c43645-a357-42a1-949b-6d8c10aca7f4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN" "GND"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bcb3e5e-c0e4-42bc-a40f-57483c612ee0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/d74049c5-1a91-5411-b1d3-49ce321d4352")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.74 -1.2)
+			(end 3.74 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9afea9fe-bd58-4084-9fa6-197b920619fa")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V12")
+			(uuid "f4bdfef0-961d-5663-aa5c-7b717a2fa2af")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "09fb8eb8-2ccc-5a76-973a-358e28829536")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V5")
+			(uuid "1565d441-6d7b-5234-8fa9-8848ee35ab38")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/REG3.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "2dd7a5c8-b346-56ba-81b3-6fc47bb0a76b")
+		(at 66.15 51.95 -90)
+		(property "Reference" "C13"
+			(at 1.25 2.75 0)
+			(layer "F.SilkS")
+			(uuid "f9180615-4bd8-4b73-8739-767380605685")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d4e63b31-53e2-47b0-9966-fcf437bbcb2d")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8342c449-02e5-490d-8ba7-0c347102be16")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95ecd6ba-8302-4fc3-8930-ee58f06b71ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U1.VDDA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ed2fcdb-9153-4b8b-a8e5-190e92953ccd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/8b9633dd-ea15-5391-8d2a-d71c25a9b34f")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d425e45e-848d-439e-a168-268d953fe6ef")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AVDD")
+			(uuid "e96f4066-c2c2-5164-b590-e211787e728f")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "a153f0e6-5eea-5f6d-a094-ef5aa9b6fc70")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR4"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "32853ef7-c996-5525-b32c-b7538f7f6033")
+		(at 114 6)
+		(property "Reference" "J4"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "3459ef61-761a-4f61-a7a1-56a0307a45e8")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "USB DEVICE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e75acb85-2d05-4d42-b26d-a6da5be74eee")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94a16da5-7f31-4dc9-8901-8e40a91f5c57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6d27abc-3e3d-456a-9bdb-e9806cf67267")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/7e3849d5-59dc-5100-b703-2bd5ccbf1a85")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -5.01 -1.2)
+			(end 5.01 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "e563a591-c769-4b12-80ab-1f753678668f")
+		)
+		(pad "1" thru_hole rect
+			(at -3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "VBUS")
+			(uuid "8ac074ec-49ab-5b0e-bbe4-6f5f4e80366f")
+		)
+		(pad "2" thru_hole circle
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "DM")
+			(uuid "205e21fd-1ef4-5eb2-a43c-10ffc64d83b5")
+		)
+		(pad "3" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "DP")
+			(uuid "1ee767d8-0247-5b71-b0ca-21b983a2b993")
+		)
+		(pad "4" thru_hole circle
+			(at 3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "e7f6d2c5-1a12-527b-91b2-d47a3884359f")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR4.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR5"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "36dc712f-960c-54b3-b204-ad2c1df367a0")
+		(at 87 6)
+		(property "Reference" "J5"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "ddf04d18-0401-4e64-a68d-cbf8462cad75")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "SWD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9f2da2e-07c4-44a4-9c76-066525925875")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6257176b-0111-426d-9f03-b108b8784332")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2844bef4-ac6f-4ea2-9d06-df73b5035c76")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/e99a9b38-58df-5a47-b7f5-0264875e2c34")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6.28 -1.2)
+			(end 6.28 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6676b4e4-bc29-4b5a-b3fd-d0fa042e70ea")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V3V3")
+			(uuid "7ba8b732-394b-5b05-a12d-0257af4a93ea")
+		)
+		(pad "2" thru_hole circle
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SWDIO")
+			(uuid "5608e66b-5cb6-5c42-b2c8-a49f45e72077")
+		)
+		(pad "3" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SWCLK")
+			(uuid "882a7d8b-d9aa-5951-8049-06fb46dc3f0c")
+		)
+		(pad "4" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "RESET")
+			(uuid "d0097af1-1fa1-5a44-b85b-cbf803a2de3b")
+		)
+		(pad "5" thru_hole circle
+			(at 5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "f46eb60e-85af-5ff8-bea8-c35712fa08f5")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR5.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "3b7121d6-1e98-5208-a98e-871b119c8a7b")
+		(at 74.8 40.35 180)
+		(property "Reference" "C10"
+			(at -1.5 2 0)
+			(layer "F.SilkS")
+			(uuid "ff362afe-a44b-4dbc-aa2d-041cf2bb9c3e")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2f8d8559-f825-4a9f-bda1-a4e4a13aa333")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36c3500a-9264-43c3-860b-df5f9fb2c9fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "76b3707b-3107-4d81-b326-ab4ff2da9f7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U1.VDD3"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "788c5239-7312-4ea6-b77d-d3699c155f87")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/9a8dfefd-746f-56ec-b76d-28719058bb26")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "a425f496-adb6-46d0-a6ad-8f1b104bb6d0")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "5b4976af-d38c-51a4-a4d1-2b348adddc37")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "fd0358ba-06a5-5301-b2d8-12d79dcf2199")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "416ce135-25e4-5df8-8c01-60d963b925b2")
+		(at 90.4 66.05 180)
+		(property "Reference" "R10"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "ed6654d1-e038-4f3d-90f9-612d9c284770")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b18d734c-74de-4673-bab5-15295f9d8067")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba3a5329-e3a3-4027-a23e-0aec78f346d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd7f7b1e-7649-4a0a-8c6c-e6a7ec26a225")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/599ae55d-9881-5453-8c61-2baf141cbbd6")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "ef69e672-8777-4b86-bbb5-abcfe436fad8")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DE")
+			(uuid "6404cdf6-b821-5941-8102-421433467fb5")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "36125b9a-3fde-5a57-9917-bd2d45d60d23")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:LQFP48"
+		(layer "F.Cu")
+		(uuid "44ec79e0-edb5-5a4a-8fca-616a056b38fc")
+		(at 72.55 48.85)
+		(property "Reference" "U1"
+			(at 6.75 0.25 0)
+			(layer "F.SilkS")
+			(uuid "c4a34a9e-df2a-4ae9-8775-f3d3b8741d24")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "STM32F103C8T6"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8f33ac1-7e86-4db3-8c9d-246e2b1dafc6")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bff2a6a3-dbdb-49a6-bc2b-35a115779bcc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c34fc788-32a4-4b25-bf74-cf829878da94")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "CURRENT_CORE_A" "0.120"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "754e9722-5bce-4596-adc7-2640dc3de9a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_CORE" "VDD1,VDD2,VDD3"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c9de1b1-ed76-4d1f-9b02-950a65952a2c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_CORE" "VSS1,VSS2,VSS3"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1f5bab9-16f7-4f4e-a7d9-19c11c2410f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SHARE_CORE" "EQUAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0e18aa31-8fc5-471d-896e-660c5f210613")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "CURRENT_ANALOG_A" "0.010"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b57e5fec-a988-4612-b96c-5e3c630e4080")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_ANALOG" "VDDA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f62091a-1bcb-421c-9eb7-16ad2035666a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_ANALOG" "VSSA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0cb93ed2-186c-4d06-ac58-25aa765a1350")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/2dcab5aa-4b6b-54cd-aad1-8db1e0855b3d")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -5.3 -5.3)
+			(end 5.3 5.3)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "01274347-f972-45ab-8069-c6ebdb94b0b8")
+		)
+		(pad "1" smd rect
+			(at -4.25 -2.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "b025c5dc-ab99-583f-81d1-38a41143eb3e")
+		)
+		(pad "2" smd rect
+			(at -4.25 -2.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "STATUS")
+			(uuid "fe5c246e-8a7a-5609-b84c-4a38b6618bdd")
+		)
+		(pad "3" smd rect
+			(at -4.25 -1.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "IN1")
+			(uuid "68beb103-3a91-58d0-bdfe-4463053387c4")
+		)
+		(pad "4" smd rect
+			(at -4.25 -1.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "IN2")
+			(uuid "5c4b65f0-f589-53b9-aca3-f4cd8679ab9e")
+		)
+		(pad "5" smd rect
+			(at -4.25 -0.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OSC_IN")
+			(uuid "16e839f5-25bb-5405-a3f6-ad6fc1e0b636")
+		)
+		(pad "6" smd rect
+			(at -4.25 -0.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OSC_OUT")
+			(uuid "fef0aa53-b80d-53a3-9713-7e79b329ce5e")
+		)
+		(pad "7" smd rect
+			(at -4.25 0.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "RESET")
+			(uuid "267b7e7a-6618-5734-b67e-a66d36baa548")
+		)
+		(pad "8" smd rect
+			(at -4.25 0.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "493b3bf9-4d68-57ac-b3a2-14c9e2526362")
+		)
+		(pad "9" smd rect
+			(at -4.25 1.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AVDD")
+			(uuid "cef6d051-6d95-51b5-94b9-9854e4eefcc5")
+		)
+		(pad "10" smd rect
+			(at -4.25 1.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC1")
+			(uuid "900821dc-4b7d-5579-9156-fe5187a16997")
+		)
+		(pad "11" smd rect
+			(at -4.25 2.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC2")
+			(uuid "06abe223-8089-5f9b-a987-4d51b1ba5fe7")
+		)
+		(pad "12" smd rect
+			(at -4.25 2.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC3")
+			(uuid "5285b906-a30c-55c4-916c-073bd3f779a6")
+		)
+		(pad "13" smd rect
+			(at 2.75 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC4")
+			(uuid "04fdfa54-cb9c-5676-a2ab-250d926a15b0")
+		)
+		(pad "14" smd rect
+			(at 2.25 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "CS1")
+			(uuid "be12ee90-3e5d-5799-a864-ec5bb641e856")
+		)
+		(pad "15" smd rect
+			(at 1.75 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SCK1")
+			(uuid "e414d424-260d-5b46-9843-2dea0b4811e3")
+		)
+		(pad "16" smd rect
+			(at 1.25 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "MISO1")
+			(uuid "5af44ba6-35fc-512b-bb47-e2546849dc17")
+		)
+		(pad "17" smd rect
+			(at 0.75 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "MOSI1")
+			(uuid "e9b6c3fa-79f6-596b-915e-0212d0c14321")
+		)
+		(pad "18" smd rect
+			(at 0.25 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE1")
+			(uuid "38254d99-35ae-564b-b2b7-3ca302686f00")
+		)
+		(pad "19" smd rect
+			(at -0.25 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE2")
+			(uuid "180aeef9-b0bb-582e-a584-fd1761ae1383")
+		)
+		(pad "20" smd rect
+			(at -0.75 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "BOOT1")
+			(uuid "75891690-02b8-5a49-8e19-b870605b9629")
+		)
+		(pad "21" smd rect
+			(at -1.25 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE3")
+			(uuid "b2c96dff-4342-53d7-ae2a-6b40f5ad23a6")
+		)
+		(pad "22" smd rect
+			(at -1.75 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE4")
+			(uuid "b0ed4802-5f1c-53fc-9f5c-8626e5aef86e")
+		)
+		(pad "23" smd rect
+			(at -2.25 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "9f383eb7-58f6-5d6a-b53c-d20d3762947a")
+		)
+		(pad "24" smd rect
+			(at -2.75 4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "d63ca126-a39e-5627-87d9-96fee68708a8")
+		)
+		(pad "25" smd rect
+			(at 4.25 2.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "CS2")
+			(uuid "67977a18-d630-5445-a274-f74716f9990f")
+		)
+		(pad "26" smd rect
+			(at 4.25 2.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SCK2")
+			(uuid "1302050b-bf83-5595-9a37-7d2445bf6501")
+		)
+		(pad "27" smd rect
+			(at 4.25 1.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "MISO2")
+			(uuid "59ce6e83-c4b2-537c-9f04-427663e586c6")
+		)
+		(pad "28" smd rect
+			(at 4.25 1.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "MOSI2")
+			(uuid "6bbc8bb6-306b-5918-8c20-4e6f10841d6c")
+		)
+		(pad "29" smd rect
+			(at 4.25 0.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DE")
+			(uuid "d9cd631b-bc8d-5b43-8348-c2c5de64423d")
+		)
+		(pad "30" smd rect
+			(at 4.25 0.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "TX")
+			(uuid "82674bb0-7128-50da-a4d2-92c123bbfb92")
+		)
+		(pad "31" smd rect
+			(at 4.25 -0.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "RX")
+			(uuid "c89c9de7-94cf-5793-aa4b-e9a538f1ffd7")
+		)
+		(pad "32" smd rect
+			(at 4.25 -0.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "USB_DM")
+			(uuid "2bb85f32-6c2c-593f-b63f-cedced7f405f")
+		)
+		(pad "33" smd rect
+			(at 4.25 -1.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "USB_DP")
+			(uuid "379c4160-d60f-5713-bf79-cefd2160d84a")
+		)
+		(pad "34" smd rect
+			(at 4.25 -1.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SWDIO")
+			(uuid "03e559e2-4f9d-53a3-929a-d22e2619ac6e")
+		)
+		(pad "35" smd rect
+			(at 4.25 -2.25)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "9ed0d10c-43fb-53bf-a25c-a489dd96343c")
+		)
+		(pad "36" smd rect
+			(at 4.25 -2.75)
+			(size 1.5 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "950fa02d-7b2d-54e9-a4ce-0d9c575ddb90")
+		)
+		(pad "37" smd rect
+			(at -2.75 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SWCLK")
+			(uuid "cde0f590-dbc6-5fea-ad2d-3bc8851ea22b")
+		)
+		(pad "38" smd rect
+			(at -2.25 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC_RDY")
+			(uuid "afc999e5-bd50-5ed7-95df-a0c316a9fe8b")
+		)
+		(pad "39" smd rect
+			(at -1.75 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AUX2")
+			(uuid "e7da4986-f628-59dd-bc9a-0da5dba84629")
+		)
+		(pad "40" smd rect
+			(at -1.25 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AUX3")
+			(uuid "1d4fc799-0c93-5a10-9cda-f330b5ff05f7")
+		)
+		(pad "41" smd rect
+			(at -0.75 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AUX4")
+			(uuid "15bc7435-638b-5274-87d2-4edc935606d6")
+		)
+		(pad "42" smd rect
+			(at -0.25 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SCL")
+			(uuid "129fdd2f-04e3-5a2c-91a7-469b10149523")
+		)
+		(pad "43" smd rect
+			(at 0.25 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SDA")
+			(uuid "dfa7376f-56ef-5f96-9f18-b162c9d17093")
+		)
+		(pad "44" smd rect
+			(at 0.75 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "BOOT0")
+			(uuid "0f09e7cb-6bd0-5f7e-9194-eaf7fe3538fb")
+		)
+		(pad "45" smd rect
+			(at 1.25 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AUX5")
+			(uuid "931e5bcc-caa3-52ff-85ac-8442f8bd8575")
+		)
+		(pad "46" smd rect
+			(at 1.75 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AUX6")
+			(uuid "a0dec2a9-ff90-50a4-bf2d-134b037db89b")
+		)
+		(pad "47" smd rect
+			(at 2.25 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "59fd75d0-758f-5427-849f-d90192ad581b")
+		)
+		(pad "48" smd rect
+			(at 2.75 -4.25)
+			(size 0.28 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "39d421a1-3399-5ff0-919d-476068d288b7")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/LQFP48.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "47090378-a723-5950-a392-1178580feec0")
+		(at 71.9 24.15 180)
+		(property "Reference" "C14"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "49541e2e-ef6a-4e46-a45b-b482c3f875c9")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "4u7"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ecbd965-e4bf-4ef2-b480-faa0fb9e3506")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca2a1005-dee2-465a-9bee-25950f447917")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aae5ffd0-5e74-405b-8266-7e70321d879b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/452d1eef-27bb-59d5-b073-dbd2c78b2634")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b8053008-c0b6-487e-a946-42e77548136e")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "8d5326ee-66c0-5153-9bc5-d9c64acc8210")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "bf7ed250-d3c7-5cdc-93f8-bbcf22223a9b")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "48c62f9a-f97e-5e22-8ec0-a13269bafe15")
+		(at 40.75 48.4 180)
+		(property "Reference" "C18"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "3c598497-dc0d-47d3-b3df-9875fa7a3abf")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10n"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c79c2d47-aa45-4cb8-a82d-92280c4d95c9")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4800a1a7-eaa8-4920-9b8c-7af6bb4fc197")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43d070a0-6800-4577-a8c0-ebb0875f3ff6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/2b549994-54de-501a-bbb5-6349338ea2be")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4a7d1a10-be1b-401d-a856-a754e353a9a6")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC3")
+			(uuid "05aa3394-a241-5412-b22b-c6cadf245f46")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "d2ec810b-5845-57e8-a0a9-4861e607cdb6")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:DIODE"
+		(layer "F.Cu")
+		(uuid "49d99800-3274-5470-9140-46187eb229ff")
+		(at 66.45 95.05 180)
+		(property "Reference" "D3"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "44555b43-c79b-4e0f-a2b4-7330e0eb7fb2")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "FLYBACK"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64bbc494-fc64-4923-8d9d-d86deaf4f7c0")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e01ed2dc-bf9f-45e1-8a42-22f2b6b070c7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8603cd5-1871-4dde-8ca0-5f24a5285acf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/caf8ccca-0165-5590-a965-5ac970cc4b51")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.55 -0.95)
+			(end 2.55 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b70f457a-57db-4c00-828e-ec2917cb08aa")
+		)
+		(pad "1" smd rect
+			(at -1.75 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "0aa80569-2f57-57d3-b0dd-4efc89924c8e")
+		)
+		(pad "2" smd rect
+			(at 1.75 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT2")
+			(uuid "a0a5fbd2-4fb2-5fef-8c6b-787958704ea6")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/DIODE.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR2"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "4cfc502e-7e68-5a76-a413-443f7a1e016f")
+		(at 109 102)
+		(property "Reference" "J17"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "558cd1b3-b6ce-4a19-82e5-2fd50d8ae322")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "INDUCTIVE LOAD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23446da3-dc74-49cb-8681-71ef9e436ab9")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d36d72a-bf86-46b8-8ac6-e3858f2ef602")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e1b902a-f2dd-46aa-9f91-943eef4b165f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "CURRENT_LOAD_A" "1.000"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8f93f24-7de7-4d42-8143-e4b653637d20")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_LOAD" "1"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70b50b40-ad25-4ca5-93ff-2fa498283236")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_LOAD" "2"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c39e4ac-960f-4f31-ba56-19c65b5d059f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/a92ac491-bee4-5390-a94e-82727a287e9a")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.47 -1.2)
+			(end 2.47 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "89f71cf0-56c3-4978-988c-cd1d769e19af")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V12")
+			(uuid "4c6feb87-2649-5e74-b6bf-e39486b74070")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "OUT4")
+			(uuid "9204b85f-4475-5527-ba0e-5a870643ed48")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR2.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "502bf0bc-15a3-5281-95c8-9c0a839ae9ef")
+		(at 86.75 93.85)
+		(property "Reference" "C4"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "0c3e2635-dd91-49e6-b12f-58fd23873453")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10u"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b42f0e8-0ba0-436c-aca2-68c95ddf3e99")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d713275-433a-41c9-a69c-74f393b5911d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5df5008d-1f54-4a0f-b299-9dcdd7d1b7fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U2.IN"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0b70346-ef80-43ae-b19b-b6acaa764709")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/8f805aa7-542d-5907-aaf7-323bc8f4a7ec")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d5e27070-3928-4fdd-ade3-2b0439995f25")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "bf2586cc-868c-5e78-b200-905cbd8f8f48")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "f667215c-e73b-5e2e-8709-ba483e1921e8")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "52d8ea53-302e-5fa9-bad2-0459268d90a6")
+		(at 74.95 69.5 -90)
+		(property "Reference" "R22"
+			(at 0 2.75 0)
+			(layer "F.SilkS")
+			(uuid "e2ce3aeb-ff8e-41b7-b45c-97220ba11811")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100R"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "028effd8-478f-4eab-b43a-dedb625334ba")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3331cee5-d6b7-4706-b543-acefcf972098")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d4fba1c1-395b-4d5a-b058-bb5e9da43dc4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/d340a95c-696c-51a8-b195-3857d2df3734")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c6c41d23-194f-4918-a176-7631c392612e")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE3")
+			(uuid "f687bd5d-1e73-5e35-a26e-7a5dd4b3ad74")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE3")
+			(uuid "6680d030-0990-533e-88ac-92d075388f2c")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "5991bc4e-72f5-531e-91a5-0e4949358595")
+		(at 91.1 49 180)
+		(property "Reference" "R9"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "652f109d-c460-4a8d-9336-034badbe58fc")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "120R"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7d2990d-0ad0-42f9-b246-f43595286f10")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a8d9f11-6040-4346-8220-2e4c28ab72b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c59bad25-ad40-4f37-bbf6-f2df50cc6f93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/9fc91f3a-4497-531c-921b-a3d7978e4176")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2bf55e16-da58-4f97-a946-521b2d2e237f")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "A485")
+			(uuid "61f7e917-f39a-5d78-92ec-a791c02ee1ed")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "B485")
+			(uuid "c3e16945-059c-59f8-883b-16e6775b5acf")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR2"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "5bf7c482-d1a0-5e93-a727-85e48dd296e8")
+		(at 13 6)
+		(property "Reference" "J2"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "bda5d549-dad5-4b97-9cc0-90d8f2c86586")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "12V IN"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8cdfb26-7d45-4ecc-855f-36ae7eba54a1")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e90bd3a5-a586-47dd-8a37-03e4866a7892")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a32bbe0c-d94d-4d75-8057-aed8ff37af86")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/ee0fe4c5-b5f6-56a1-b85d-876ce5b4de73")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.47 -1.2)
+			(end 2.47 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "933a2578-2a81-413a-aba1-a36f00f31ae8")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V12")
+			(uuid "cd14a420-941c-5771-87a1-d1c730efb759")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "8f350689-effc-565f-ac90-294c541a48aa")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR2.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "5c4baa69-ccdc-5355-a6bf-f75f16a7eea9")
+		(at 41.25 45.35 90)
+		(property "Reference" "C17"
+			(at 0 2.75 0)
+			(layer "F.SilkS")
+			(uuid "5fa08a57-ca63-4814-bea8-0fbf0b7bf5c8")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10n"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1610ce85-dddb-4175-8b5c-355b22cd3869")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34ea5f43-8467-4292-81a2-ce59222cff5f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "167c9938-86a4-4e74-8326-87ccd1cee679")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/4255e601-e06b-5c85-8774-221f82546729")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "222ac284-e920-4f59-a33b-9c12d2014517")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC2")
+			(uuid "814f3917-7288-5e29-b30c-78457b0818d3")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "e72d06e5-b680-5cb0-8728-84e05b1a2921")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "5c949e99-63d4-5ee8-8570-98205df9ebff")
+		(at 51.6 9.15 -90)
+		(property "Reference" "R16"
+			(at 0 2.75 0)
+			(layer "F.SilkS")
+			(uuid "6ca70fe3-d0c5-4b2a-9dc9-5399287847ca")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "4k7"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6be3c022-f4c7-413b-b82f-a4790e18dcca")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2dfe3e3e-df18-4b92-b918-86ed45406e93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7f9a21b-94ac-41bc-a354-2d372a7afee3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/02ddcf60-d5d8-5fbb-b81f-9f7d94ffbd25")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "93a2c83a-3681-4b8f-ad08-a1d90b8e6522")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "d735018b-b192-59cc-9b73-84754425f297")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SDA")
+			(uuid "06379736-b742-5a6e-b4b0-6b471c01466c")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "60ac54a8-5583-5dda-b2dc-b5a49d5e252f")
+		(at 92.8 31.65 -90)
+		(property "Reference" "R5"
+			(at 0 2.25 0)
+			(layer "F.SilkS")
+			(uuid "e8b83203-241d-4558-9e97-73e939c1f3b2")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "22R"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fba964c1-1069-42b8-b5e7-1600169163f4")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa07d959-a912-42d0-acf3-37100761b713")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "095af85a-8a62-43f4-a622-d2a61f33f7d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f90cb000-b277-579c-b955-a41dd6861378")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "983a02fd-1ccb-4829-b8f7-5c0abf0e1675")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DP")
+			(uuid "c8532b8c-d6cb-5a85-8303-fce3e4767950")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "USB_DP")
+			(uuid "f1a3568a-0d07-5008-9b97-5d098c4c83b5")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "60d0075e-1283-56b2-9fb0-64369276b67a")
+		(at 78.95 45.5 90)
+		(property "Reference" "R15"
+			(at 3 0 0)
+			(layer "F.SilkS")
+			(uuid "bfe90b59-e47c-4dfa-80be-218e52839ba9")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "4k7"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1fccc3d2-d195-4623-937e-c198fb87e722")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bcb9b0c1-7520-428c-88c4-67b0c1fdcaaf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "704de9ef-41f8-40b7-abad-fb451f19c4bb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/eb498c3d-48a3-555e-a1a3-0bd6cf4e60ce")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "980b5c42-8be1-4550-b0bf-e818d2aeae8d")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "0f154528-87a2-52d9-a9de-57db4a4f5f33")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SCL")
+			(uuid "a9dc7cb0-1299-5023-a578-fb28d8f8bffb")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:RELAY"
+		(layer "F.Cu")
+		(uuid "623ef95b-4f46-5971-aaa7-2695d9db2bca")
+		(at 25.85 95.2)
+		(property "Reference" "K1"
+			(at 0 -6.5 0)
+			(layer "F.SilkS")
+			(uuid "00107e26-9d0f-404e-95ff-4fc8d0738ee0")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "SPDT 12V"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7aa38fef-d217-420b-99f5-e0996ce2682d")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "04a01355-7945-42c7-a8eb-9dffe4b02e35")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12367622-7ca9-4ed4-8eca-c3c90c945443")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "CURRENT_COIL_A" "0.080"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af44e03b-a084-4bcc-b634-6be769c30296")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_COIL" "A1"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b27a339-89d9-49b7-a2c0-5296e43644d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_COIL" "A2"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e57f0b76-dc0d-4154-b2f2-499ed280f486")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/4068f3d9-5b42-5a07-bfa4-7668c2ba80ea")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -7.4 -5.4)
+			(end 7.4 5.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "63ce9354-5fd5-4126-8628-017034848d91")
+		)
+		(pad "1" thru_hole rect
+			(at -6 -4)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V12")
+			(uuid "4f9afce0-3715-51fa-9d35-b8415e83639a")
+		)
+		(pad "2" thru_hole circle
+			(at 6 -4)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "OUT1")
+			(uuid "5a42f7e3-dab0-51c3-acf4-d74c7d8abb15")
+		)
+		(pad "3" thru_hole circle
+			(at 0 4)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "COM1")
+			(uuid "6c869ce4-e854-5d84-8fb6-983c0f22f837")
+		)
+		(pad "4" thru_hole circle
+			(at 6 4)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NO1")
+			(uuid "4c5c5689-9fd2-571e-8f8c-6e8c9b34095d")
+		)
+		(pad "5" thru_hole circle
+			(at -6 4)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NC1")
+			(uuid "83a6b08c-52d5-5a21-b7b0-373b00cf62eb")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/RELAY.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "665cb81e-8f0b-59f7-8822-e9956efe15c1")
+		(at 33.2 48.65)
+		(property "Reference" "R13"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "e038ed23-09dc-43a8-bcbd-8695a7969023")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a00244dd-0705-494d-a4e9-08508b7794a1")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2635143-125d-4752-a289-be95dce5387b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53bf26ed-4058-4257-8263-c2f848d5702b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/1ccd2ba4-0101-5498-8d4c-97ebeba77f04")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9d3a0360-61d9-4fa3-83c6-639b77e2ac29")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AIN3")
+			(uuid "dea00165-e33b-5077-9f9c-119b04350e67")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC3")
+			(uuid "55dbac6a-6cb7-5349-8fc8-0202e778a32f")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "695b61aa-ed9c-5a2e-ad0a-056f5c225527")
+		(at 84.05 48.4)
+		(property "Reference" "C15"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "0e157344-8ad5-4a65-af35-b9e884225b4e")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d77afab-6d89-46d7-bacf-26cfd1c7554b")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2f6f2a88-7689-4e40-bcc8-424942f4aac0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6303f9c6-1bbd-4010-bb58-42dd026effe2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U4.VCC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d156da20-6cf6-4ab2-9ce5-3f04e81305f6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/fdc5e904-d67f-5f6a-9f28-ebce396fdeee")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4c64badc-6a36-4b02-a857-791e580e124f")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "4535b465-27b6-57e1-a8dc-98c4b935a9e0")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "b18bf9d5-90bb-591f-8695-b603e5376bfe")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "7974f9ad-b655-56e5-83c6-99fad6b2fc49")
+		(at 59.9 48.7 180)
+		(property "Reference" "C2"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "9bb20fcb-5d58-415f-a3fb-a3171e2792e6")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "18p"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "11ae0970-3527-4bca-8efb-58dc09f38265")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b79975e-e9cc-4e7b-a094-83d35c15c9fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "340ead5c-0606-4745-a876-5bb7d45685d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/3028edc1-5c96-5d01-aebe-49696a0902b3")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "67a38280-a43b-430e-8eb1-f76ef6d68c83")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OSC_OUT")
+			(uuid "d707e881-7985-5a75-bcbd-f684b43ffe2d")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "034bbcc8-f3a6-51ca-b204-633d23b7fbba")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "79f80e77-dcf0-5f2f-8162-08748a5340ca")
+		(at 35.55 2.15 90)
+		(property "Reference" "C7"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "249a5fba-e212-4585-a60b-454f923a7d19")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10u"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35cad9cc-478c-4bf5-922a-5b8a3c7b4cdd")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa90ee0e-4827-403b-9b46-a88e071c112b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6aec174c-3ff3-4573-9721-341ede9111c7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U3.OUT"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b61c7fdd-c09a-4f6b-bc72-3995826f6764")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/03c926d5-1b6a-5b6c-a183-da0afb5dc7ee")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "95adfa62-f7bc-4d22-a460-b2a0bd0ca7fd")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "a2cf5c36-559b-52dd-b1f6-5b76737a0b3e")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "a787efda-f98b-54f4-9591-2c6fb6b6b26e")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "7a672034-abeb-5635-b6a4-e04f1123e87c")
+		(at 77.7 81.5 90)
+		(property "Reference" "R23"
+			(at 0 -2.75 0)
+			(layer "F.SilkS")
+			(uuid "afc865fb-aab3-4128-b62b-7a35a81b0de8")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93f9e946-6534-4be4-b261-8ff7143ed615")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78b67652-a0ea-4270-93d6-894a87185e93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22eaa390-8e71-45e8-aff4-54d24234a6f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/13ace1b4-a16c-52e8-bf6f-6a79e7118dbd")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c7b6b7e2-409f-472c-9a2f-6f92e5824df3")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE3")
+			(uuid "98594675-7d3b-5f2f-bc77-ede2287bc53b")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "0dfd5ed9-5353-5a67-8b90-4e198a5fa5f5")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR5"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "7bff2210-599c-509a-a10f-298c1a862dda")
+		(at 33 6)
+		(property "Reference" "J3"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "733a213b-1b0d-45b8-beb3-a695e3bc445b")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "RAIL TEST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b51d53f-6d66-422e-94d0-c5c1db85c393")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7b2724f-6b9b-4ebd-a910-74c96c00dd7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d3c2a13-ae7f-47dd-aad7-266dbb12a8ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/15a2feaf-098c-5350-9531-fc7359e4703a")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6.28 -1.2)
+			(end 6.28 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d9c641fd-6770-43ed-b995-1f408110ed06")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V12")
+			(uuid "e9326f65-2b12-50ff-8517-8b08e3115b16")
+		)
+		(pad "2" thru_hole circle
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V5")
+			(uuid "b9d3d60e-846a-5648-b507-b8c3295743d2")
+		)
+		(pad "3" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V3V3")
+			(uuid "07e2b4bf-f0ab-51cd-ae7d-327b5c18502d")
+		)
+		(pad "4" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AVDD")
+			(uuid "8c39666e-7014-5893-8ee5-00e13d5392b1")
+		)
+		(pad "5" thru_hole circle
+			(at 5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "662d0d5d-520a-5332-a2c5-2713d88541fd")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR5.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "7fd1ddf2-36da-59dc-9bab-0df547279ace")
+		(at 27.25 47)
+		(property "Reference" "R11"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "ed1cac38-eb72-4947-9b0a-6da8426819f5")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62fc4e12-1663-4e65-8bec-ae3a5a37e109")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8022df34-a855-4f5b-b1fd-aad357381656")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d256852-a319-4c9b-81bf-7980c01e86d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/5117430d-7139-544c-a436-0ec5c75294eb")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4a378d85-1a2e-4f43-8498-7f0a2a6725ef")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AIN1")
+			(uuid "d57b9793-b74a-5682-9160-f570f09a02aa")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC1")
+			(uuid "e93c923c-5782-5ec9-9c4b-1651877832c2")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "824d9607-e1fb-5d38-837c-6f5218d97a6c")
+		(at 69.15 56.1 -90)
+		(property "Reference" "C12"
+			(at 3 2.5 0)
+			(layer "F.SilkS")
+			(uuid "99794c28-cd96-4d21-b1fb-c901bc3d245c")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f45d0915-4718-44ee-b6d1-c09e68e94939")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b158431-1ed8-454a-8628-54620133c66e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "405693f7-e8b2-48c1-92a2-64c34daf913f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U1.VBAT"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7e59636-8f7a-4f3a-9095-ed8067597d77")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/7166c4b2-77a1-5478-bdba-9b191a84b07a")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "957ed570-f822-4338-8429-318f748a5ad8")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "4ec4e603-d08d-594d-a200-93a06a72b940")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "72698ed1-4b77-5857-9186-53fcf578d0d8")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "8828045b-f600-59b8-9be3-0e60224a5741")
+		(at 81.05 46.25 90)
+		(property "Reference" "R6"
+			(at 1.5 2.25 0)
+			(layer "F.SilkS")
+			(uuid "fdbe26e3-67df-4116-9c9f-d9c9636037f3")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1k5"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96bd76ba-a4b9-49d5-ab1e-df8acbb0c6d0")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bbc496b0-f52a-45b8-8eaf-0374826c24aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5679af45-6484-43f0-a28b-9c37f02a4802")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/a94f3867-d2a8-590a-900d-c719d4f79d7b")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "59d469b2-0446-43d6-a15d-04921f5e66cd")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "f8fb5eb0-8b67-5c4a-a6df-ebcd8e8455e8")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "USB_DP")
+			(uuid "80dd0188-ef36-534c-97bf-ffc952a3cc1b")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "89e69e68-dd03-5552-adea-5547197dd605")
+		(at 75.3 12.2)
+		(property "Reference" "C3"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "ecb93450-9ab9-4ca1-bf10-0fb11943aa9a")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c0295680-23ea-43f1-b267-db750f90e723")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40340d43-e0f9-4c19-9f47-b5db42704118")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f77d8d4d-7530-48b6-a829-73026bed8e6f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/1d259497-6d12-52c8-9ba9-2a476465da54")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b67678e0-0120-4f9f-93ae-654a2a7c7da9")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "RESET")
+			(uuid "e8c15c31-54d9-59e5-b1b1-42a644fa53c5")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "e26742c4-5612-5380-bb3c-1b8071373207")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "8a972374-9e04-5ea0-9e11-94e18bd029c6")
+		(at 64.9 46.95)
+		(property "Reference" "C11"
+			(at 3.25 -4.5 0)
+			(layer "F.SilkS")
+			(uuid "6c61344c-3353-4e7c-abfc-fed0443d35c1")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd8214be-042d-4fbd-93f9-35310163e5ec")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae603ad7-d041-411c-b465-c7c1d5c5a134")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c231a50e-3f9d-45e9-ba82-df0ba8307344")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U1.VDDA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8534e2aa-c52c-4b8d-9fa8-c311ab942a56")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/e7fd963b-a5f2-53e7-82d1-3d3f2015e38f")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "abcbeb0a-ff0d-4186-8cca-615f890b35e6")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AVDD")
+			(uuid "120df525-51b9-548a-8333-65c2ae20cb84")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "6676d0d0-9a06-518c-8cb6-447d563634d5")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:DIODE"
+		(layer "F.Cu")
+		(uuid "92e06bbc-7617-5c6b-a5c9-a84db7ad52f4")
+		(at 105.45 99.15 90)
+		(property "Reference" "D5"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "aad783e9-67e4-4ffa-b466-cc21d0245b94")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "FLYBACK"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "198c4a7e-def4-4e97-bc0c-d5ae16fc6b76")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6f14929-3ebd-4921-a2bd-c33cf1e61e90")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "938c26a5-ff6f-4ec6-b022-111670fa361f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/23551578-4e2a-580d-8d3b-002848a1e2fe")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.55 -0.95)
+			(end 2.55 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "454a11b2-2b5d-496f-8df1-870c96a40751")
+		)
+		(pad "1" smd rect
+			(at -1.75 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "0cce9f0b-393e-5201-9f0d-d63d2f1b4b57")
+		)
+		(pad "2" smd rect
+			(at 1.75 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT4")
+			(uuid "dd96573e-cc6f-5fc9-b86a-ee4dc29554bd")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/DIODE.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "93abf692-757f-5770-b0f4-6e790ebe7736")
+		(at 84.95 38.2 -90)
+		(property "Reference" "R4"
+			(at 0 2.25 0)
+			(layer "F.SilkS")
+			(uuid "0eef68ee-d215-4292-9166-d0faf73f3b1d")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "22R"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d4136c7-960c-4019-954c-27e42d824b3c")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6942b008-faa1-47b0-8780-a77dd4931ea7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5fa8944-6953-4fa5-9e4e-0494b9bf32ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/8661cefa-38ba-56c2-a3fe-d2b6315d2987")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "1d146b6d-1163-40f3-b02d-ff404c46b256")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DM")
+			(uuid "649c3637-8a9a-57a6-b597-f40e67dbc3d1")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "USB_DM")
+			(uuid "74e05e10-1f52-59f4-8c7f-eda4beea9d23")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "944df008-085f-5301-bb73-ccc2859f6ff4")
+		(at 73.55 57.65 -90)
+		(property "Reference" "R24"
+			(at -0.5 -2.75 0)
+			(layer "F.SilkS")
+			(uuid "4bda961a-f91f-4340-9717-0000723f0a26")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100R"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "951b7663-84b1-4ba7-bf60-1a1cd498c424")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a1c7f87-fdba-400b-94ab-bde656655537")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ab2faad-2eae-4650-a767-0507045fab4c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/d0300813-4311-510f-9868-0c926b16c379")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "df3f5ae5-03f4-4aea-ac7d-7f60c425f9d3")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE4")
+			(uuid "41ea3f3b-9c4b-577f-b4bb-79ac4c10ab00")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE4")
+			(uuid "ebc73e24-34d8-5bef-bf2c-03c908c5462e")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "95c45c84-acbf-58e8-9c64-1e6da94199b4")
+		(at 71.95 11.45 90)
+		(property "Reference" "R1"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "ea545030-cd6b-4935-8c88-cc9d82839538")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3dbf6999-3231-42c3-a103-b5b0c4121ea0")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da7f1610-c9db-4a3e-91f3-4cb7cce61278")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dd9ca84d-5d1c-4fa4-8f1d-93ad9d6de4cb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/9acdde9c-b8fc-533b-a0ec-a9e66d65dcb9")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b15c3d44-9c73-48cb-acd3-f688d81f2a86")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "2efae3cf-b6a1-5b22-a835-b01dcdca7a64")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "RESET")
+			(uuid "f5f30926-390b-556a-9cc9-9627b42666a5")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR2"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "9b4a6255-0b25-55e5-a740-74347a43b0c7")
+		(at 79 102)
+		(property "Reference" "J16"
+			(at 0 2.25 0)
+			(layer "F.SilkS")
+			(uuid "eb58c67e-1ac6-4c8a-9216-538e395c5810")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "INDUCTIVE LOAD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f04805b-223a-4644-9808-44b4a4244b20")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14793790-4ac6-4077-b2fe-4ce47e2ad9be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cf0e9b85-8847-4514-8af8-b133f01b3318")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "CURRENT_LOAD_A" "0.500"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73e4cb8e-d9f6-4d80-8b02-1ea4786b76a5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_LOAD" "1"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a48ebe6-8e30-4a18-a40e-3f4a2088828e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_LOAD" "2"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45197181-b23d-4169-9932-0094869029cc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/b7fe7d98-5f5b-5777-a110-894c87703627")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.47 -1.2)
+			(end 2.47 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d83cc2a4-bec4-415f-a282-6fb569b227f8")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V12")
+			(uuid "a5fe1dd4-2a87-5ff4-953d-01b80badefad")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "OUT3")
+			(uuid "3a02ba0e-0219-53f2-8549-9208dd3c35b5")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR2.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:VSSOP10"
+		(layer "F.Cu")
+		(uuid "9bc298cc-6a1f-5374-9ffb-a0f8b1867667")
+		(at 59.9 45.55)
+		(property "Reference" "U5"
+			(at 2.75 -2.75 0)
+			(layer "F.SilkS")
+			(uuid "1f5c1b02-c169-4cfc-b8de-ee6dde98d189")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "ADS1115 16-bit"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4091393f-148d-4ffe-a2e2-668f27b392d0")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ae1bb70-a431-4878-a2c3-b4be02b92694")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3ce8172-3ded-4f77-8ffd-6b2dd109df60")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "REGION" "AFE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73217cc7-3969-410c-827d-a776ef650955")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "BITS" "16"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "adef12fe-628b-4738-b977-4d58b8136986")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_ANALOG" "VDD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed840441-4283-4920-afce-e46929060b9d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_ANALOG" "GND"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4a517ff-e7e5-4ce7-9de6-ab1bef26c868")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/27eec3ea-e14f-5516-b317-bf6a0a77239d")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -1.44)
+			(end 3 1.44)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "bf0736a3-af37-401a-a6a8-2026ad6ba7d3")
+		)
+		(pad "1" smd rect
+			(at -2.1 -1)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "7028136d-85f7-55a9-8e00-4eb49870c39c")
+		)
+		(pad "2" smd rect
+			(at -2.1 -0.5)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC_RDY")
+			(uuid "a0cac9ff-871f-5ed8-be3b-524af94cab62")
+		)
+		(pad "3" smd rect
+			(at -2.1 0)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "bc8295ab-f4f3-5fd0-b686-7dbf7c02ac51")
+		)
+		(pad "4" smd rect
+			(at -2.1 0.5)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC1")
+			(uuid "c6ff8e2d-3e15-5994-b8a9-a21367efa842")
+		)
+		(pad "5" smd rect
+			(at -2.1 1)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC2")
+			(uuid "7fc23fee-3a77-5823-8bf4-534a5939ef79")
+		)
+		(pad "6" smd rect
+			(at 2.1 1)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC3")
+			(uuid "0d18e488-f6d2-5008-b8fe-4d9f8d8db710")
+		)
+		(pad "7" smd rect
+			(at 2.1 0.5)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC4")
+			(uuid "f0315022-595d-5cc6-9aae-20ca3e22cc26")
+		)
+		(pad "8" smd rect
+			(at 2.1 0)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AVDD")
+			(uuid "7d4bee4f-e85e-5a60-9065-7d6383c07539")
+		)
+		(pad "9" smd rect
+			(at 2.1 -0.5)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SDA")
+			(uuid "5307da54-46df-56b6-a7c2-99a17f7bd531")
+		)
+		(pad "10" smd rect
+			(at 2.1 -1)
+			(size 1.2 0.28)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SCL")
+			(uuid "ab8222eb-64f6-5593-b11b-0eaff442015a")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/VSSOP10.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR4"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "9cc45eee-0836-5a7a-ab31-beea77f3a6f8")
+		(at 95 75)
+		(property "Reference" "J8"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "a407f930-55ab-4c7f-b3e3-dc732a8347f4")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "UART TEST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b13d44be-703d-4cf2-8dbb-9bce56899ebf")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "134255c2-7a79-4e18-86e4-0873648a9649")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a71e5a3c-352e-4451-94e0-b80965bf373a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/7bfb7922-0e3a-51d6-99be-ea02f24d9abb")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -5.01 -1.2)
+			(end 5.01 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "68e00782-bd44-408e-8d0a-c51494d147ff")
+		)
+		(pad "1" thru_hole rect
+			(at -3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "TX")
+			(uuid "8b3c05eb-0f1b-55fb-baaf-1a5628ae596e")
+		)
+		(pad "2" thru_hole circle
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "RX")
+			(uuid "1e149886-c766-5b5a-b4af-68ec1388d7c5")
+		)
+		(pad "3" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "DE")
+			(uuid "42b3ac29-8053-5247-99a7-f7fab77f721a")
+		)
+		(pad "4" thru_hole circle
+			(at 3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "9b25d24a-f1e8-5bd8-a8bd-8c80ecb0ea57")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR4.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "9d0ff343-0ef7-50f3-9893-8fcd5d719738")
+		(at 57.15 66.8 180)
+		(property "Reference" "R18"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "e6e0fc10-18d0-420b-9e8b-26a0877c4537")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100R"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69fa096f-8eb9-49da-a059-9e7ba51b95b1")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1fd9544f-62ce-49b3-a54f-e024931117b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d92d63af-8597-4e5b-aeaa-563fde0bdf09")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/28fb5c5e-e34a-5037-bc7c-53794e05dee3")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "513281f9-b03d-418e-b59e-d95c6777317b")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE1")
+			(uuid "49b94691-779f-5fe9-b25a-9e199e5d5040")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE1")
+			(uuid "1d10d1fd-47e4-5dc8-b5d6-f52239c8447c")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "9e278f9c-6209-523a-a37b-ba80b19a61ef")
+		(at 72.9 37.2 180)
+		(property "Reference" "R17"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "289e6af1-a87b-4fc0-b9b9-0f4013c895bd")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c02c753e-a425-4f44-ada7-25dbc57a610f")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "233a355b-cebe-4380-bd79-653f60ce3601")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "09a0c7a6-753e-4d86-ae11-c9d8e12960f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/54d896c9-1bc3-5cdd-aef7-ee1fa240ba58")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9c3e773d-e301-4547-ad34-05022bc471c1")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "859f987c-09af-5e27-a332-87285c075824")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_A")
+			(uuid "e7daa66f-fa10-57f0-b27a-59504181f56d")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "9fba70eb-1bad-59b4-9f1e-b1f70a00dd56")
+		(at 26.5 49.1)
+		(property "Reference" "R14"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "ad33ee83-bf0d-4077-9273-ba3a6a5b398f")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80fc14b2-c84f-433e-954f-0d7308dd6c02")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2695c687-c3e9-4e18-9b47-b78fb510d282")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1ef3311-ecdf-4952-b36c-a05ae81879c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/898043bf-bda3-56a6-a449-057e4e65896e")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "a42f3fef-e6d6-4460-bd0b-e79d531478f2")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AIN4")
+			(uuid "78dc4483-859e-5d1c-973c-b4fa5378245d")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC4")
+			(uuid "db5af394-acae-52ff-8e45-84b269da2bf4")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:DIODE"
+		(layer "F.Cu")
+		(uuid "9fbc0447-0306-5765-86eb-fd81c7a85611")
+		(at 71.05 40.85 90)
+		(property "Reference" "D1"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "7dfdc5f2-83dd-4d8d-9699-797e71ca9ba6")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "RED LED"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "290a5f8e-37b0-4323-96ac-372e60d63c46")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65ceef80-e421-4253-9615-d8d77e9339bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7835bf7-36e1-46c9-bbde-72b20b6d7a54")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/2077fa90-7609-504e-aeab-39d708ee4209")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.55 -0.95)
+			(end 2.55 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "712baeed-629d-4d89-b920-3aa9c4953e99")
+		)
+		(pad "1" smd rect
+			(at -1.75 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "STATUS")
+			(uuid "5eaf74e8-bbb1-5d9b-b50e-e69a49c3865c")
+		)
+		(pad "2" smd rect
+			(at 1.75 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_A")
+			(uuid "bf91cb5e-b7fa-5fbd-8ec5-68d146b8aa9c")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/DIODE.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR3"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "a76a42e7-d6e1-5a3c-bd2f-01159df63c43")
+		(at 49 102)
+		(property "Reference" "J15"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "e5ebc0ad-a824-4982-8d70-cc58317b7648")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "CONTACTS"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32e6edba-9f2c-4449-883a-a6cfc90a501a")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a783295-2163-42dd-8793-475aa8f67651")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "040e6e3a-861d-43f4-a21f-27af9f8b03ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/13bf2015-1ebf-5d1b-ad0b-ee84bdc39880")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.74 -1.2)
+			(end 3.74 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6612c484-4db6-4c5a-83d1-fd3c61e36d5b")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "COM2")
+			(uuid "f7177866-1b13-5229-bed6-0cd00a7c7c90")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NO2")
+			(uuid "75d12b8b-f328-5373-a9bb-6ea1fc762b35")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NC2")
+			(uuid "2891fd93-7b8f-582b-b6df-9ac1de61add0")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR3.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "aa84c91c-48ea-5053-a114-3dbbf5fb5d4f")
+		(at 67.05 56.25 90)
+		(property "Reference" "C8"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "5a49e8d1-f974-4cf4-a275-d5679b063904")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eacc7667-4824-414a-98a3-92747e61531e")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae62365b-2930-41a7-b1d4-bc585591e243")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca35351f-4dd7-414f-a32d-7cbcc0ed1c62")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U1.VDD1"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f09942d8-8091-4ddb-ad11-b7bec46a01d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/048b530e-3cbc-53fb-bd9d-329c1c9462a3")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "32fb3520-1d74-4631-b2aa-544bf3927ad1")
+		)
+		(pad "1" smd rect
+			(at -1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "9f46a7a8-3292-578d-b26b-e4fd24b9bbe6")
+		)
+		(pad "2" smd rect
+			(at 1 0 90)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "dc48a7df-1a6c-5829-bc5b-4e9751266688")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR5"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "aceebcad-edd5-53c5-948e-8a8ca3cb0864")
+		(at 18 48)
+		(property "Reference" "J9"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "6fc28add-f0ce-43dd-ae9b-1bd09eca70df")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "0-3V INPUTS"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12335132-ba02-4f01-a6bd-edcc0856d4d1")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5db8b353-3613-4a22-ab86-680baa9e3b07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18a513ad-d8b3-4bf1-b0ec-8d1fe971faa9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/ac8d0289-feb4-55c6-8159-acf68772411f")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6.28 -1.2)
+			(end 6.28 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6a96e346-71e3-4187-9bde-06abd231caec")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AIN1")
+			(uuid "f4b6f2cc-4f86-593c-8f3c-894f59138b18")
+		)
+		(pad "2" thru_hole circle
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AIN2")
+			(uuid "3ba251fc-997a-557e-b21c-3e5421d08e49")
+		)
+		(pad "3" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AIN3")
+			(uuid "207630b6-468a-558c-a495-e4bfe01b8d7c")
+		)
+		(pad "4" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "AIN4")
+			(uuid "7cb8b816-b7d7-5681-9716-2398caa1cc41")
+		)
+		(pad "5" thru_hole circle
+			(at 5.08 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "6b619754-f115-54fb-88fb-8222232eea7e")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR5.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "b2e54750-5477-594d-b021-6aa820cde9a1")
+		(at 67.9 23.55 -90)
+		(property "Reference" "R2"
+			(at 0 2.25 0)
+			(layer "F.SilkS")
+			(uuid "e1654b8c-d89e-4fd5-866e-437159d00238")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bcb2bac6-0a26-41bc-8ca7-3dcd8f1c6ce4")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2060c19-bb3f-4cb9-af2d-3969bd8ccdad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "796f81fe-1a57-4f0a-bb53-808e1cd53a84")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/a1e67d37-560b-5d76-85b0-d2f9993cde1f")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "8f20b5f8-7f0d-4a33-b6bf-b5f9b14c7df7")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "BOOT0")
+			(uuid "171c6d40-08e2-55cd-8c04-5414acff216f")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "0fdd8e53-0641-579e-aed9-6662fa14af57")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:RELAY"
+		(layer "F.Cu")
+		(uuid "b71e31c9-9ec0-53c4-839a-6c27f3dddf67")
+		(at 58.3 98.5 -90)
+		(property "Reference" "K2"
+			(at 0 6.75 0)
+			(layer "F.SilkS")
+			(uuid "6e165dbb-82e9-4f6f-9d94-6f15043c8070")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "SPDT 12V"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69d396b0-b972-4816-8001-076441748e9e")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c0bf22d9-47d0-410e-a383-983d7f4a753c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bfdfa5e3-c0b8-4a3c-9575-f1189c1f9ec4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "CURRENT_COIL_A" "0.120"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8901fbb9-8ef5-44ad-b750-63d41401f91e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_COIL" "A1"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c8c2d7b-d689-4c0b-b958-4eaddfb8ab6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_COIL" "A2"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bcd0a10c-5b30-4102-b5ce-bc404fc6599c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/3bd26234-3c2f-5e18-8946-12df6c38ea2b")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -7.4 -5.4)
+			(end 7.4 5.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "12d1b122-7be4-4451-83c0-cf0c8492d132")
+		)
+		(pad "1" thru_hole rect
+			(at -6 -4 270)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V12")
+			(uuid "e4adc5fa-4916-52e7-94ac-bf554d046ee1")
+		)
+		(pad "2" thru_hole circle
+			(at 6 -4 270)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "OUT2")
+			(uuid "9bb6c180-2db0-5e27-9f39-ed2ff50aae01")
+		)
+		(pad "3" thru_hole circle
+			(at 0 4 270)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "COM2")
+			(uuid "c67def8b-9599-5276-866c-94185f512bc9")
+		)
+		(pad "4" thru_hole circle
+			(at 6 4 270)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NO2")
+			(uuid "72277e78-596b-5515-8740-feed613ffb12")
+		)
+		(pad "5" thru_hole circle
+			(at -6 4 270)
+			(size 2.2 2.2)
+			(drill 1.1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NC2")
+			(uuid "6dfc82fc-61e7-5091-a8b6-2a72e90a2642")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/RELAY.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "bb9d5621-e8f6-5b06-a746-81213ca5cebe")
+		(at 69.6 69.2 -90)
+		(property "Reference" "R20"
+			(at 0 2.75 0)
+			(layer "F.SilkS")
+			(uuid "fed65baa-0f3f-41f2-8410-d8ec5baffe70")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100R"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9eed19a9-4d98-4055-a98b-f1960752fd89")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6cb86f5b-4978-41b1-a237-0d2006001e1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1da41bb2-972b-4464-bab9-96b924ea86ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/ab8ff575-30d8-5b54-b843-9eeff0e33fd2")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "8562630d-657a-4885-948e-39bce953a676")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRIVE2")
+			(uuid "9663ef7e-3029-564b-b27c-3fcc2087d779")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE2")
+			(uuid "b228acf6-7f72-54fc-8218-e93db9a93536")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR6"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "bc174812-7750-5df0-962e-dfaafb380e51")
+		(at 76 61)
+		(property "Reference" "J11"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "cfa41cd5-31b9-4726-91d4-647390f1bb36")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "SPI2"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50fe6836-b8fd-4d00-9346-138a98cf7b4a")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e93aa864-4671-4251-8240-f7e595200b75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8e411b1-e66d-4319-9824-dc48e27f86f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/56ef5617-4fa6-5a19-923a-1894744e1cc8")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -7.55 -1.2)
+			(end 7.55 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "5e829d61-8897-493a-bb94-324d067f207d")
+		)
+		(pad "1" thru_hole rect
+			(at -6.35 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V3V3")
+			(uuid "f0dd0d12-0357-56ad-82a4-f48b52eeb15b")
+		)
+		(pad "2" thru_hole circle
+			(at -3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "CS2")
+			(uuid "7804ce8a-cc4a-5a2b-9f88-bac27dcdc840")
+		)
+		(pad "3" thru_hole circle
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SCK2")
+			(uuid "b35b04ca-c80e-52a9-80f0-92cdd04fb77d")
+		)
+		(pad "4" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "MISO2")
+			(uuid "b670c770-960f-53c1-9235-7b1e8f3e9355")
+		)
+		(pad "5" thru_hole circle
+			(at 3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "MOSI2")
+			(uuid "36bc8aa2-a38c-5e7b-b945-d879465daa20")
+		)
+		(pad "6" thru_hole circle
+			(at 6.35 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "0efeaf82-7276-5dbc-a226-36db43079f8d")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR6.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR4"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "c3b00036-1fd7-5953-8bed-4c89394781b4")
+		(at 65 6)
+		(property "Reference" "J1"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "b37437fa-9f83-4732-ae13-2978a0fa4d14")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "BOOT / RESET"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9fd39478-b623-4c4a-a4fd-ab0ea69f0596")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3cccf333-ade7-46fc-95f2-4052be138a08")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "068819a3-702c-4d5e-aca8-9e2d8c6893de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/43f61bd6-7236-550a-9e37-863c3fbc59db")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -5.01 -1.2)
+			(end 5.01 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6206ce80-0d55-4041-9c38-8acaddb7cb58")
+		)
+		(pad "1" thru_hole rect
+			(at -3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V3V3")
+			(uuid "ed38b785-7253-5661-882c-53f5754e4660")
+		)
+		(pad "2" thru_hole circle
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "BOOT0")
+			(uuid "b80b20c7-5665-5875-8ae9-2de6ef0dec61")
+		)
+		(pad "3" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "RESET")
+			(uuid "a606b6da-3c25-5619-b191-333f40466389")
+		)
+		(pad "4" thru_hole circle
+			(at 3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "7fcb6c65-ce62-56a5-a8ce-a55d8f4d2035")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR4.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "c7194301-189b-5e14-88af-925fb7930097")
+		(at 63.1 51.1 180)
+		(property "Reference" "C1"
+			(at 2.25 -2 0)
+			(layer "F.SilkS")
+			(uuid "a7af47b1-3857-4b15-ba25-cc079105fcbd")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "18p"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9fd02ef8-402a-445b-ae8c-9b088331cc10")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58bf883c-2201-451c-99af-702a11459597")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1baaaaa3-08c3-4081-8525-d445877a5d0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/467789cd-6252-5c2e-bbb6-83300b5c6379")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c4abe836-dce6-4fb3-a7f5-795e3dd039e3")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OSC_IN")
+			(uuid "01aadf43-152a-5705-9510-8891a9dae10b")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "f3ab82f1-156f-5f2a-883e-5a9f85f51c81")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:SOT23"
+		(layer "F.Cu")
+		(uuid "c8bd6d4f-9de1-5086-813e-a6cd70d3d56d")
+		(at 78.75 91.6 180)
+		(property "Reference" "Q3"
+			(at 3 0 0)
+			(layer "F.SilkS")
+			(uuid "bd419c26-824f-4c5a-b909-c902c305a4a6")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "NMOS"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce2fa109-0f9d-4417-86dc-9b209d9be9d0")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43ef26e5-27dc-406b-b1ff-977664510b09")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8d0a3ee-daad-461f-9b40-2b4831c29bf5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SWITCH_PATH" "D>S"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9cca36a3-696f-4183-a143-6b524918eb72")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MAX_DRAIN_A" "0.500"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bc7298c-66fd-4ff6-842b-2fd704ae08e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/01259271-130e-5669-b439-1968e9abfa13")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.65 -1.8)
+			(end 1.65 1.8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4e4749b8-34dc-4617-9631-ab4f544735bd")
+		)
+		(pad "1" smd rect
+			(at -0.95 1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE3")
+			(uuid "5d0a77d1-053d-5933-98d4-82c708af9311")
+		)
+		(pad "2" smd rect
+			(at 0.95 1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "f5d83e67-99db-5c1f-9dd8-c1f054f121c0")
+		)
+		(pad "3" smd rect
+			(at 0 -1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT3")
+			(uuid "f8a5a9ec-613b-523e-986a-b0cc89dccec8")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/SOT23.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:DIODE"
+		(layer "F.Cu")
+		(uuid "caf26cd2-b49d-5a76-ad49-7a4e4e9d980e")
+		(at 78.5 99.05)
+		(property "Reference" "D4"
+			(at -0.5 -2 0)
+			(layer "F.SilkS")
+			(uuid "4d22af81-936d-4a30-8bf3-09a57940a7a9")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "FLYBACK"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4bbf7342-f471-479a-9bea-6a4a98faba02")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ccbee27-d694-4cef-8dc6-ad7a21baad9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2cfe61e7-6f25-4a1b-931c-0522fac233b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/41502bec-a33d-56d9-a289-2da16ca5a405")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.55 -0.95)
+			(end 2.55 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9c934ade-4b7b-4783-a28e-020d4755b7ef")
+		)
+		(pad "1" smd rect
+			(at -1.75 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "67c7cb46-58d5-505d-a46f-5a650e9c752f")
+		)
+		(pad "2" smd rect
+			(at 1.75 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT3")
+			(uuid "2bd4c13e-ead0-510a-8efa-68e30930121d")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/DIODE.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "cb2aced8-770e-5abe-a1e2-45ad1d661a55")
+		(at 74.85 42.45 180)
+		(property "Reference" "C9"
+			(at -3 1.75 0)
+			(layer "F.SilkS")
+			(uuid "4a65dc6a-ee54-4363-88f5-b89378d3f7c8")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9cb5a15d-cd46-4bdf-b61f-efd354845831")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74c4b9aa-ecf1-46eb-91d9-f442f04df536")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e11b71b3-4add-42e3-954b-6c632d32c4e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U1.VDD2"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "217dfb26-1ccc-4746-808f-c6f49d04fc34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/887339dc-e71c-5446-bc45-4381b64a68a4")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "8dc54ecf-4aff-48ce-903c-1dfda2b49090")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "2a8b375f-2ede-5492-8094-553cb3a181c2")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "a06ae7d9-ad75-5df4-b5a5-6651aa434d31")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "d140ae40-ead4-5c3a-8e5e-8fb192dee6bd")
+		(at 68.9 79.55)
+		(property "Reference" "R21"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "245b9094-3b26-4049-af58-71e040669256")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1cffa0f1-a845-4e2c-97ba-e2008b09dba6")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c32898e-8a03-4fe8-8e66-1d4d26ae6232")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b720a768-d7f3-4883-a955-5a8c5d77002e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/a6afaa0f-6669-5943-91ce-a55d4794584d")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6c1e91a9-11bd-42cc-b600-895995094684")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE2")
+			(uuid "e9082117-37ae-5d9a-9456-144d2663d743")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "505fda5c-5f15-56a7-80b3-8fc3b96a9207")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "d155f8c9-37e6-58e8-97ae-1b6ecb62c835")
+		(at 22.95 11.05 -90)
+		(property "Reference" "C20"
+			(at 0 2.75 0)
+			(layer "F.SilkS")
+			(uuid "baf4fe32-a9bd-4a52-a90d-d28c60ffa54f")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8bcdb1d8-17ba-4cd0-adbd-ae9970478f3c")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f41f96ed-80bb-46e9-87cc-70d37867a3bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58417ebb-18ab-4691-98f9-1738484d4ead")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/5fa9463e-9d0a-5e1d-970b-ebf025a93406")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b3459706-5b36-49ad-bbab-362de47eceab")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "f4e066cc-2c47-5c46-9747-83a55063f9ec")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "32f9f522-5898-5ffc-8e3d-0b00f39817f6")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "d32c99de-fc46-5693-bfbe-35e6cd42bd7e")
+		(at 89.05 89.25 180)
+		(property "Reference" "C5"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "7752d766-1ca0-49ed-85ce-997b8ce3c858")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10u"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c65fac5-69fb-4bbe-bd1b-93519babfd76")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9213588a-bb7d-4fae-8783-8abe72531807")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "100a64a1-62f3-4e71-80ff-ad84a846a65e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U2.OUT"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a89815a-ebf4-4807-8926-42eb87487715")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/3cfbb6ca-ed7e-5d48-9056-3ec1252b2d82")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d6c7afbd-a18a-4eda-958b-1b9dd6d5958c")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V5")
+			(uuid "9661bd45-65b8-5296-a8c9-9a6b7275a0b8")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "96d18738-5eb9-5687-b079-3e24cf66ec12")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:SO8"
+		(layer "F.Cu")
+		(uuid "db1d9f2e-1699-5822-9c09-3303db603b11")
+		(at 85.2 53.3 90)
+		(property "Reference" "U4"
+			(at 0 -3.75 0)
+			(layer "F.SilkS")
+			(uuid "275b194e-124a-4330-bec1-658d8bff7edb")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "3V3 RS485"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c699555-6beb-4979-a96a-bc53723d6338")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8ebbd50-293c-41ee-b0c1-584ac65a0ecc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a0415339-4c40-49fc-82ee-23ee8ecde877")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "CURRENT_BUS_A" "0.060"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ce18844-e48d-4c45-9b64-62be6580d4af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SUPPLY_BUS" "VCC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ac1f6f7-6f25-4f0c-87be-382d5af0a246")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN_BUS" "GND"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8821a8a-ee7e-4a03-837a-06ce3269a198")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/994fb392-ad15-5c52-949a-a8bc95f2717d")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.8 -2.505)
+			(end 3.8 2.505)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "7c2372f3-6cad-421e-970d-6e1eb12b20da")
+		)
+		(pad "1" smd rect
+			(at -2.7 -1.905 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "RX")
+			(uuid "4ca497e9-d87f-59ea-80cd-f4751b89cb69")
+		)
+		(pad "2" smd rect
+			(at -2.7 -0.635 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DE")
+			(uuid "a1f7cda3-8d35-5ef7-bb3f-1cb21ceb0b7c")
+		)
+		(pad "3" smd rect
+			(at -2.7 0.635 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DE")
+			(uuid "b795feef-a587-5801-8666-9e506e2a4163")
+		)
+		(pad "4" smd rect
+			(at -2.7 1.905 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "TX")
+			(uuid "6f4bc9c2-3983-5b71-9174-40c520c75384")
+		)
+		(pad "5" smd rect
+			(at 2.7 1.905 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "3156adc3-4e7e-59e0-a1a9-196331c95702")
+		)
+		(pad "6" smd rect
+			(at 2.7 0.635 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "A485")
+			(uuid "f0beef4b-97dd-54d6-82e0-2c513890b257")
+		)
+		(pad "7" smd rect
+			(at 2.7 -0.635 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "B485")
+			(uuid "556e0101-bfd6-5857-a7df-a391ff2082ec")
+		)
+		(pad "8" smd rect
+			(at 2.7 -1.905 90)
+			(size 1.6 0.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V3V3")
+			(uuid "c0af9cc1-6864-54c3-991a-d9576d690a2e")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/SO8.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR2"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "dbac9b3d-4b28-5e26-80bd-2eddc867c1cd")
+		(at 103 6)
+		(property "Reference" "J6"
+			(at 0 2.25 0)
+			(layer "F.SilkS")
+			(uuid "996c6a32-1293-4526-b28b-354ef427b1ea")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "VBUS TEST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5dd2e52e-d6d1-4b3c-abf8-886a945b971b")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b20ca22a-c11e-4933-a2e5-a32a0356ca52")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ef3c2b5-5e52-49e5-bcde-a9b429c3fbb6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/ba6b1c70-e0d7-5668-98ab-25fbd83e9bc1")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.47 -1.2)
+			(end 2.47 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "545c9177-e8ae-43a0-970f-01022505a3a0")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SENSE")
+			(uuid "acaea05c-4d27-5c55-a990-cf210da51ffa")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "18dbeb3f-e320-56cc-8d73-f643619cdfdf")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR2.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:DIODE"
+		(layer "F.Cu")
+		(uuid "dbda954b-70a0-5a69-a666-190ed38c9f85")
+		(at 37.8 83.6 -90)
+		(property "Reference" "D2"
+			(at 0 2.25 0)
+			(layer "F.SilkS")
+			(uuid "fc0819a8-1142-4caa-b08b-a92809008eb4")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "FLYBACK"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a3c2256-f3c6-491e-bdef-dadbc064900d")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f329a477-3a53-4cfc-a64d-eb917ad6ddd0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e135733-3a23-4568-a928-76f7337dccac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/641b6c10-0229-5edd-bb14-515ede69971e")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.55 -0.95)
+			(end 2.55 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "f1c46ae7-75bc-4070-9ddc-c6205eedb94b")
+		)
+		(pad "1" smd rect
+			(at -1.75 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "ad3ace9f-c052-588b-af1f-ca50d3ba1f7f")
+		)
+		(pad "2" smd rect
+			(at 1.75 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT1")
+			(uuid "1f3996aa-8124-5e70-9a32-2e9f7cf51af2")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/DIODE.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "dea6da74-5fb2-5435-a586-932ba37ebf31")
+		(at 71.5 56.1 -90)
+		(property "Reference" "R3"
+			(at -0.75 -4.25 0)
+			(layer "F.SilkS")
+			(uuid "8c1fbc23-470a-4561-9e49-166147f4a851")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b7b0f79-4cb3-45b8-98c8-5565e51a7830")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0cad2d10-25b5-4795-ab29-9f1dfb3007ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d4f50997-bc1f-45ad-8eb7-13d6c8c99730")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/876c8316-47bc-56a7-b61b-7f8848e89c6e")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "fc506347-26e4-4f5f-908e-546eb43b2825")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "BOOT1")
+			(uuid "93c25409-5d00-528b-b63a-66ccea6f2d45")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "7f226477-da12-5224-8f1e-5201b9590fa7")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:REG3"
+		(layer "F.Cu")
+		(uuid "dff57184-45a7-5e4c-9a7f-fdb49f3adf8a")
+		(at 40.4 2.2 180)
+		(property "Reference" "U3"
+			(at -5 0 0)
+			(layer "F.SilkS")
+			(uuid "dbedec5c-6d19-4120-a678-ccdc331664d9")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "5V to 3V3"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4dbd9d0-19fd-4c84-9bb1-eda535ca194f")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4b14c4d-f851-4eae-bb4d-54abcdb14024")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab5ae15e-c1e3-4e8f-8d5d-43648d710fc9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SOURCE" "OUT"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "efb7a2e5-6f21-4df6-a9bf-815d8d459e32")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "INPUT" "IN"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b49d6eaa-99df-4c98-be70-5f0c2daadaef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "RETURN" "GND"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3a2d7c76-5eb9-4c5f-be68-171ca17da8ba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/1043c14b-b762-5f08-af90-aa844c5ea5da")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.74 -1.2)
+			(end 3.74 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "a36f5498-0d86-4cd0-aa07-392757dc5010")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0 180)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V5")
+			(uuid "e7cea91b-9318-523d-905b-1efa7ffbc65f")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0 180)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "f034b981-2746-5aa1-be06-99b09e24bde5")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0 180)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V3V3")
+			(uuid "2e852bbc-f202-551c-af8d-8aeb1d44a353")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/REG3.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR3"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "e2418d59-4ae6-5179-986a-dacdd9ab2752")
+		(at 19 102)
+		(property "Reference" "J14"
+			(at 0 2.25 0)
+			(layer "F.SilkS")
+			(uuid "7da9de0a-2762-4959-95b8-af20584a96b3")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "CONTACTS"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46ef9250-c4f0-4b6c-af49-40b786269011")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f804ae1-5fac-47cc-80d0-2a8e3f0d0c2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03307a44-596d-4c26-a578-53b7af6ad2b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/99b1b118-2ab9-5cc6-acf6-55a45adcbc81")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.74 -1.2)
+			(end 3.74 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "e10c8f7a-ee46-4b1a-84a8-5ee9c8c174ba")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "COM1")
+			(uuid "ac41e861-2e27-5969-846c-a71a2380945a")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NO1")
+			(uuid "4d89b234-8a69-56e5-b6d8-c8c357efddae")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "NC1")
+			(uuid "9b7af42e-4b6c-5380-bf8e-978cc1cfc1ab")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR3.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "e27424ee-0ad1-5b0d-8f80-6de6a9c680e9")
+		(at 25.85 22.05)
+		(property "Reference" "C23"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "52be4571-e701-434d-9a3e-1a574c3ffc5d")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62edf933-2271-4e5f-83d9-43fa8eb73c81")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d1d68ed-f97c-4891-8832-45a304fe22a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "edf43179-4fb1-4129-9496-d4730848e746")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/ace66a28-5ff6-580f-95e4-0b860d8ab15b")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d5033a16-9c65-4dfc-99c4-542de507cb93")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "73560de1-d10e-5b77-8075-45cd2451ffc3")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "16574930-c5f7-5efc-83d7-f76f6d405e91")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:XTAL"
+		(layer "F.Cu")
+		(uuid "e3a15502-6aa2-59eb-aff7-2eb5f4064440")
+		(at 64.45 49.05 180)
+		(property "Reference" "Y1"
+			(at 1.75 -5.75 0)
+			(layer "F.SilkS")
+			(uuid "b685512c-4442-4301-8952-f1e65641acb5")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "8MHz"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a74687c8-8645-47ec-822d-93b49b1ec001")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86089413-aea6-47e3-a9b6-456db46c9998")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc6f0522-9e2b-40d4-b5b7-bca2b985fa32")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/a093c638-85ea-52bd-8b9f-9dbe708900d3")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.55 -0.95)
+			(end 2.55 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "93f03bcc-7a85-465c-8f16-390ff4c6d773")
+		)
+		(pad "1" smd rect
+			(at -1.75 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OSC_IN")
+			(uuid "488c58de-640b-5306-bd76-a9a2b56e78bc")
+		)
+		(pad "2" smd rect
+			(at 1.75 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OSC_OUT")
+			(uuid "00e3a209-f040-59a2-953c-9c70e2275108")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/XTAL.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "e455ae7a-8338-5c89-b6da-3253ec8a22dc")
+		(at 49.95 73.6)
+		(property "Reference" "R19"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "50925e5d-ad87-4d99-be4c-efa329c9f7d8")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ecd0ac8-5b12-4df6-8ccf-1f759b48b7ad")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6f4dd3f-9d9f-4d6e-83a5-fb9ad3697a2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12908b0b-cbd6-4fc6-85a8-1e7d64e52d55")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/7b1294f5-34de-571b-8b5b-16a9967a4517")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "8e95fa8c-b9f9-4fb1-8630-cc7333ed8667")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE1")
+			(uuid "865d0267-4992-5314-b2f5-7b24122d202d")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "fe50bb8e-18b2-5c38-9f25-4cd979ecc6ac")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR4"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "e4ef726f-923e-5ddc-8778-3f03eb2f2078")
+		(at 49 6)
+		(property "Reference" "J12"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "1f782387-b22f-4f62-b65d-006f8dc18fc7")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "I2C"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "108b7286-0c63-4edd-bde6-dafac3810435")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "add874ae-1fa5-47a6-b1f7-63e9ce5472b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c785706c-418e-4060-a6e3-be82c3997cd1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/0c28789e-095b-5a30-b262-6e11cd76443b")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -5.01 -1.2)
+			(end 5.01 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "49f36d1d-06cb-433c-ab93-8c91e4dfd400")
+		)
+		(pad "1" thru_hole rect
+			(at -3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "V3V3")
+			(uuid "5e8cbf53-a121-5076-a37f-082ec8e7a19e")
+		)
+		(pad "2" thru_hole circle
+			(at -1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SCL")
+			(uuid "73ca36f7-71db-59ab-9e6e-d32e5e5eb4f3")
+		)
+		(pad "3" thru_hole circle
+			(at 1.27 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SDA")
+			(uuid "429d8468-f075-56ed-86d4-9355397167bf")
+		)
+		(pad "4" thru_hole circle
+			(at 3.81 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "597a47b9-190b-56fe-85b8-72bad49ed87e")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR4.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "e8e53f90-c9c8-5da4-9acb-b14495b762be")
+		(at 29.85 50.1 -90)
+		(property "Reference" "C19"
+			(at 3 0 0)
+			(layer "F.SilkS")
+			(uuid "61987fad-056e-4743-b510-f5511766e873")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "10n"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43c0d33c-3e0f-4850-b4cc-4bb560865f24")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f387518-1c75-4366-901e-9da66adc0f06")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6eb36f8-5a69-44fa-8284-354953233297")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/8a7beec3-a07f-5c92-add1-60c923a49c2c")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "927793ec-d37e-48c9-960e-eeab2c89dba5")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "ADC4")
+			(uuid "c53a8b2d-f572-5438-8cae-a113b07c39db")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "796e2f12-a67e-565d-a4a4-191c833fb55d")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:R0805"
+		(layer "F.Cu")
+		(uuid "f21e914d-e419-5092-963a-c8b1bc337949")
+		(at 86.35 75.65 -90)
+		(property "Reference" "R25"
+			(at 0 2.75 0)
+			(layer "F.SilkS")
+			(uuid "e7042f3a-eacc-4481-b20d-6a1c3e1210fc")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9664722-551a-4349-82b9-532725e74cc8")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd2b2f31-57ba-496e-84cb-18ef2fce35ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8adfe1c-c21d-41dc-ab59-d33ebbc1b425")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/0b5d7237-d853-5e3a-9d50-7a9fd70e3a79")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "cad54a00-c9a6-4535-b370-979cfea4bf31")
+		)
+		(pad "1" smd rect
+			(at -1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE4")
+			(uuid "9faf0f86-5a68-5108-878b-e8ef970ff325")
+		)
+		(pad "2" smd rect
+			(at 1 0 270)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "c41b13a9-027c-5bb7-a7ed-7ed9893d8f9f")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/R0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:HDR3"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "f23dac3b-175d-5152-93f3-703c599448c1")
+		(at 117 42)
+		(property "Reference" "J7"
+			(at 0 -2.25 0)
+			(layer "F.SilkS")
+			(uuid "f29473b8-d49c-4c64-8bc8-0103854da8ba")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "RS485"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c70262a-0a77-4965-873f-a0696228933d")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31ce9ad6-7ded-443a-a78c-bc0a68d2e4d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08a7b194-094a-43fb-82ca-94554195a782")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/490af37d-b346-529a-a896-e3a1c2a5429a")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.74 -1.2)
+			(end 3.74 1.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4733d58b-47d9-4dcd-b0f6-3acee9099bb3")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "A485")
+			(uuid "ef70e4fd-8ffb-5623-8341-7832c6203255")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "B485")
+			(uuid "26ccafaf-6247-50ff-a65f-83444f6ce9a0")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "25f0f046-a61a-5503-9fd7-50b35396ef27")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/HDR3.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:SOT23"
+		(layer "F.Cu")
+		(uuid "f54f0cf8-2889-5734-9e1e-7efe7d5d2ca7")
+		(at 45.35 77.05 180)
+		(property "Reference" "Q1"
+			(at 3 0 0)
+			(layer "F.SilkS")
+			(uuid "6e901032-b3a8-4ba5-a663-1ab55988c2e9")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "NMOS"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3a52f28-36be-42a2-9a11-24f01afa1eaa")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd869d30-b54b-4fb7-8b02-009c5f831318")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "916b86c3-0bd0-479f-b37f-ded82ac8f52e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SWITCH_PATH" "D>S"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a5b05923-2932-435b-9c46-74cc32af2a80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MAX_DRAIN_A" "0.080"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9507746-ed8f-408c-8a66-75b504d05106")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/e4756b79-3dcd-515a-ad19-8bb625362b9d")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.65 -1.8)
+			(end 1.65 1.8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "817b9f7a-5655-4c1a-bdf1-634d6481976d")
+		)
+		(pad "1" smd rect
+			(at -0.95 1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE1")
+			(uuid "667a57a6-ad46-5330-b2d8-278b0668e77b")
+		)
+		(pad "2" smd rect
+			(at 0.95 1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "276ea8cd-44b6-547f-b6eb-ee15e927e524")
+		)
+		(pad "3" smd rect
+			(at 0 -1 180)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT1")
+			(uuid "ddd58fd5-94a7-5ee5-958c-93f5f92578a9")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/SOT23.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "f60455a0-2fd0-5a3d-b873-143716a584d8")
+		(at 59.6 43 180)
+		(property "Reference" "C24"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(uuid "584ce6de-10a5-4fad-aafa-58bd10b8c29e")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e708791c-8a6d-4f44-8032-0d889966bb37")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae33f732-d809-44f9-ac3c-1116c8bcdfa9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9fbbb57-587c-4913-bc3e-7752ccb56cc4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BYPASS_FOR" "U5.VDD"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "11270afb-264c-4801-aa41-e33bd7993083")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/41f3323d-0fc4-5c95-aa85-7ca7c64e5fb3")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "001ca9f9-52e9-4625-9d75-3330fe7b4b8b")
+		)
+		(pad "1" smd rect
+			(at -1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AVDD")
+			(uuid "b14c6089-cfde-5904-94d2-0b1908e2648b")
+		)
+		(pad "2" smd rect
+			(at 1 0 180)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "192d505a-74c1-55e7-b59d-6e1fc05bf5fe")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:SOT23"
+		(layer "F.Cu")
+		(uuid "f6a7512e-baed-5e32-9494-5af73d2c3443")
+		(at 96.75 87.5 -90)
+		(property "Reference" "Q4"
+			(at -2.75 0 0)
+			(layer "F.SilkS")
+			(uuid "dae28271-d9b5-4312-ac3e-91214a0a9ba2")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "NMOS"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47c23390-6e35-48db-a1a1-08fd2d942c13")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f9ead64-0abe-406c-bd03-5386e12baba8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94c74709-0265-4524-9072-d41ac9efd421")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SWITCH_PATH" "D>S"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0eeec3c-f0c1-4d5b-ac87-af3ab329ff22")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MAX_DRAIN_A" "1.000"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "49f7d4ee-007d-4905-834b-561066d4faa5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/0ac27bab-171b-54b8-96b0-2975db84af0f")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.65 -1.8)
+			(end 1.65 1.8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "1c5ce279-78c1-4fbc-a6b5-d5eb23495151")
+		)
+		(pad "1" smd rect
+			(at -0.95 1 270)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GATE4")
+			(uuid "5b9c5955-37ca-5fb1-970c-e8a0fb248566")
+		)
+		(pad "2" smd rect
+			(at 0.95 1 270)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "f622142e-47e0-5158-b831-6ed1d64b5aa2")
+		)
+		(pad "3" smd rect
+			(at 0 -1 270)
+			(size 0.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "OUT4")
+			(uuid "e1e66892-cd72-567b-841d-c1e4e35ed18d")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/SOT23.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(footprint "Atlas48:C0805"
+		(layer "F.Cu")
+		(uuid "fab55e75-5deb-5b93-a5c3-b3ec616c8489")
+		(at 81.1 97)
+		(property "Reference" "C22"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "9bd8cb74-2dd7-4c4f-b746-705823f95bc0")
+			(effects
+				(font
+					(size 0.85 0.85)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c54dc35b-4f44-433a-93f5-6bf436c6fa87")
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21c9c284-8b92-4551-9cfe-e04962e10586")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "514f6f62-e8a7-4d26-b73e-cfc77cc7111f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/28d7e024-9787-5a03-9f57-7940d2783ca4")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.8 -0.95)
+			(end 1.8 0.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "30b58137-4149-4f4b-86cd-2b79b922eb44")
+		)
+		(pad "1" smd rect
+			(at -1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "V12")
+			(uuid "b95dacd8-f4dc-5db3-84b3-e6ff56c1992c")
+		)
+		(pad "2" smd rect
+			(at 1 0)
+			(size 1 1.3)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "4c0c3239-f410-56a5-870f-03315dc816de")
+		)
+		(embedded_fonts no)
+	(model "${KIPRJMOD}/Atlas48.3dshapes/C0805.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	)
+	(gr_rect
+		(start 0 0)
+		(end 130 108)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "db82b322-43f4-4106-a30d-dce4b4e23fcf")
+	)
+	(gr_circle
+		(center 4 4)
+		(end 5.6 4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "9d4488a0-8698-59c3-8589-5efdf3995026")
+	)
+	(gr_circle
+		(center 4 104)
+		(end 5.6 104)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "f4bc053f-5a2b-5915-98d9-e2ea68e0b89d")
+	)
+	(gr_circle
+		(center 126 4)
+		(end 127.6 4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "2558520d-f76c-5650-9e06-6b50d613953f")
+	)
+	(gr_circle
+		(center 126 104)
+		(end 127.6 104)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "b9b23b33-6b92-599d-b034-81e9cdf7a93a")
+	)
+	(gr_rect
+		(start 9 37)
+		(end 44 57)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "258ef93d-1100-4a82-9df0-8e7518f0726f")
+	)
+	(gr_text "AFE / NO DIGITAL CROSSINGS"
+		(at 26 36 0)
+		(layer "F.Fab")
+		(uuid "c99b7dbb-b388-4dbd-8178-5ca83256ef43")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "3ed06402-8446-4fea-a2fb-af53cbd18190")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.1)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints not_allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 7 59) (xy 24 59) (xy 24 64) (xy 7 64)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "8cb839a0-82c5-4d11-97b2-3952de5bb5f6")
+		(name "AFE")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.1)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 9 37) (xy 44 37) (xy 44 57) (xy 9 57)
+			)
+		)
+	)
+	(zone
+		(net "GND")
+		(layer "In1.Cu")
+		(uuid "79892d55-4111-5278-9016-2ecd15b2e52f")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.2)
+		)
+		(min_thickness 0.2)
+		(fill
+			(thermal_gap 0.3)
+			(thermal_bridge_width 0.4)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 0.6 0.6) (xy 129.4 0.6) (xy 129.4 107.4) (xy 0.6 107.4)
+			)
+		)
+	)
+	(zone
+		(net "V3V3")
+		(layer "In2.Cu")
+		(uuid "690d221b-2258-59cc-b06c-f833bd87bd83")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.2)
+		)
+		(min_thickness 0.2)
+		(fill
+			(thermal_gap 0.3)
+			(thermal_bridge_width 0.4)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 29.5 0.6) (xy 129.4 0.6) (xy 129.4 66) (xy 8 66) (xy 8 24.5) (xy 29.5 24.5)
+			)
+		)
+	)
+	(zone
+		(net "V12")
+		(layer "In2.Cu")
+		(uuid "e2231514-f309-5bc6-b2f8-c6ebb157a60a")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.2)
+		)
+		(min_thickness 0.2)
+		(fill
+			(thermal_gap 0.3)
+			(thermal_bridge_width 0.4)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 0.6 0.6) (xy 29 0.6) (xy 29 24) (xy 7.5 24) (xy 7.5 66.5) (xy 129.4 66.5) (xy 129.4 107.4) (xy 0.6 107.4)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

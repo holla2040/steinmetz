@@ -1,0 +1,4 @@
+(version 1)
+(rule "AFE signal separation"
+    (condition "A.intersectsArea('AFE') && A.NetClass != 'ANALOG' && A.NetName != 'GND'")
+    (constraint disallow track via))
