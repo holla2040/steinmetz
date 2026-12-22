@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Run lib_api_repro.py inside Fusion through the bridge, one test at a time.
 
-    python scripts/insider_repro/run_repro.py --lib NAME --file-id URN reset
-    python scripts/insider_repro/run_repro.py --lib NAME deviceset CONN-ZIERICK1286
-    python scripts/insider_repro/run_repro.py --lib NAME device D-ZENER -SMB
-    python scripts/insider_repro/run_repro.py --lib NAME package3d C-0201
-    python scripts/insider_repro/run_repro.py --lib NAME rect SOT-223 0
-    python scripts/insider_repro/run_repro.py --lib NAME pins 0
+    python scripts/api_repro/run_repro.py --lib NAME --file-id URN reset
+    python scripts/api_repro/run_repro.py --lib NAME deviceset CONN-ZIERICK1286
+    python scripts/api_repro/run_repro.py --lib NAME device D-ZENER -SMB
+    python scripts/api_repro/run_repro.py --lib NAME package3d C-0201
+    python scripts/api_repro/run_repro.py --lib NAME rect SOT-223 0
+    python scripts/api_repro/run_repro.py --lib NAME pins 0
 
 `reset` closes the library tab WITHOUT saving and reopens the saved version from the hub, so
 every test starts from the same library. Use it only on a copy made for testing. The Fusion-side
-script is the same file Autodesk can run from Utilities > Scripts and Add-Ins.
+script also runs on its own from Utilities > Scripts and Add-Ins.
 """
 import argparse
 import json

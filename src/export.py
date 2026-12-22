@@ -5,7 +5,7 @@
     steinmetz export cam --out C:\\out --cam-job C:\\jobs\\house_2_layer.cam
     steinmetz export cam --out C:\\out --cam-job ... --allow-stale
 
-Uses ``Board.exportManager`` (measured on Fusion Insider 2707.1.23).
+Uses ``Board.exportManager`` (measured on Fusion 2707.1.23).
 
 **CAM output comes from the saved file, not from what is on screen.**
 ``executeCamExport`` runs the job on the board as stored; unsaved changes are

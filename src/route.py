@@ -11,7 +11,7 @@
 What it is: a *draw-and-check* loop, not a router. Fusion's routing calls
 (``SignalRouting.routeAirWires``) draw a path between an airwire's two ends
 and avoid nothing - a straight route goes through other parts' pads without
-complaint (measured on Fusion Insider 2707.1.23). So each candidate is drawn,
+complaint (measured on Fusion 2707.1.23). So each candidate is drawn,
 ``Board.runDrc()`` is run, and the route is kept only if DRC reports nothing
 new. Otherwise it is taken out again and the next bend style is tried.
 

@@ -2,7 +2,7 @@
 
 ``board.read_board`` reads the board through the MCP read tool. This module
 reads what that tool does not give, with one ``execute`` script per call, on
-builds with the preview object API (measured on Fusion Insider 2707.1.23):
+builds with the preview object API (measured on Fusion 2707.1.23):
 
 * :func:`read_live` - Fusion's own airwires (the ratsnest it draws), each
   signal's pours / routed length / hidden flag, element ``mirror`` / ``locked``

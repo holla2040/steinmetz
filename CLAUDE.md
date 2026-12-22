@@ -139,7 +139,7 @@ Commands that work this way: `MOVE`, `ROTATE`, `VALUE`, `CHANGE PACKAGE`,
 `ATTRIBUTE`, `EXPORT`, `script <file>`. If Autodesk ever makes the API
 read/write, only `bridge.py`'s write layer changes — tools on top are unaffected.
 
-**Update 2026-10-30 (Fusion Insider 2707.0.73, preview API):** that has started.
+**Update (Fusion 2707 and later, preview API):** that has started.
 `EcadDrawing.executeCommands` runs a batch of EAGLE commands and returns a
 status + messages per command, and most `adsk.electron` objects now have
 setters (`Element.x/angle/locked`, `Part.value`, `Net.name`, `Grid.distance`, …).
@@ -148,7 +148,7 @@ and falls back to `Electron.run` otherwise (`STEINMETZ_LEGACY_WRITE=1` forces
 the fallback); `place._read_main_grid_mm` reads `Board.grid` before falling
 back to the grid ULP. Selection capture still needs the `ingroup()` ULP — the
 API has `Schematic.selectObjects` but no way to read the current group. Details
-in `docs/fusion-bridge.md` → "The command API (Insider builds)".
+in `docs/fusion-bridge.md` → "The command API (Fusion 2707 and later)".
 
 ## Conventions and gotchas
 
@@ -177,11 +177,11 @@ in `docs/fusion-bridge.md` → "The command API (Insider builds)".
   Hendley/ThomsonLint). Otherwise switch programmatically with `Document.activate()`
   via `execute`, and switch before firing editor-specific EAGLE commands. See
   "Switching document tabs" in `docs/fusion-bridge.md`.
-- **Board MOVEs need Ignore Violators (Insider builds).** Live DRC refuses
+- **Board MOVEs need Ignore Violators (Fusion 2707 and later).** Live DRC refuses
   them (status 2, 'Switch to "Ignore Violator"'), and the mode resets on every
   Fusion restart. Turn it on from a script with the `IgnoreViolatorsCommand`
   command definition; toggle-off behavior is unverified. See "The command API
-  (Insider builds)" in `docs/fusion-bridge.md`.
+  (Fusion 2707 and later)" in `docs/fusion-bridge.md`.
 - **Finish a placement by making the part names readable, if there's room.**
   Once every part is placed and legal, put each name just outside its part
   (0.6096 mm text, ratio 21) and nudge parts apart a little where names would
@@ -189,7 +189,7 @@ in `docs/fusion-bridge.md` → "The command API (Insider builds)".
   This is optional: on a dense board, leave names overlapping or skip the step.
   Never fail a placement, spread the parts out or grow the board for it. Craig
   may turn names off on boards like that.
-- **Schematic auto-routing: `NETROUTE` (Insider builds).** Connect pins by
+- **Schematic auto-routing: `NETROUTE` (recent builds).** Connect pins by
   ref+pin name (`NETROUTE N 2 D1 C Q9 D;`) instead of drawing coordinate `NET`
   wires; run `SET CONFIRM YES;` first so prompts don't block the channel.
   Syntax and examples in `docs/fusion-bridge.md`.

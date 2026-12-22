@@ -8,7 +8,7 @@ client library, no plugin. Two capabilities:
 * **write** — :meth:`FusionBridge.execute` runs Python inside Fusion;
   :meth:`run_eagle` / :meth:`run_scr` drive the EAGLE command interpreter.
   On builds whose ``adsk.electron`` has ``EcadDrawing.executeCommands`` (Fusion
-  Insider 2707.0.73, preview API) :meth:`run_eagle_batch` goes through
+  2707 and later, preview API) :meth:`run_eagle_batch` goes through
   :meth:`execute_commands`, which returns a status and messages per command;
   older builds fall back to ``Electron.run`` (no echo).
 
@@ -562,7 +562,7 @@ class FusionBridge:
         syntax; a trailing ``;`` is accepted. Preview API — needs a build where
         :meth:`has_command_api` is true.
 
-        Verified live (Insider 2707.0.73): NET / NAME / MOVE in a schematic and
+        Verified live (Fusion 2707.0.73): NET / NAME / MOVE in a schematic and
         RIPUP / ROUTE on a board run non-interactively; ``rollback_on_error``
         undoes earlier successful commands in the batch. Still true here: board
         MOVEs fail with 'Switch to "Ignore Violator"' while live DRC is on, and

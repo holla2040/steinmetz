@@ -1,7 +1,7 @@
 """Fusion script: reproduce Electronics library API problems on a COPY of a library.
 
 Runs inside Fusion (Utilities > Scripts and Add-Ins > + > this file, then Run), or through
-steinmetz's bridge (`scripts/insider_repro/run_repro.py`). Standard library only.
+steinmetz's bridge (`scripts/api_repro/run_repro.py`). Standard library only.
 
 Set LIB_NAME to the open library tab, TEST to one test, and TARGET for that test. Every test:
   1. takes a snapshot of the whole library (device sets and their versions, footprints and their

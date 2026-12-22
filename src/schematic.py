@@ -1,6 +1,6 @@
 """Schematic edits through the object API: place parts, connect pins, check.
 
-The Insider 2707.1.23 API places parts (``Instances.add``) and connects pins by
+The Fusion 2707.1.23 API places parts (``Instances.add``) and connects pins by
 reference (``Nets.addByPins``) without the command-line quirks documented in
 ``docs/fusion-bridge.md`` (``ADD`` parsing a name as a rotation, ``NETROUTE``'s
 merge prompt). Measured on that build: 13-25 ms a part, 12-60 ms a net, no

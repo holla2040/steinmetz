@@ -116,7 +116,7 @@ strategies performed on two layers with vias.
 
 ## Live Fusion check
 
-Fusion Insider 2707.1.23 on Windows ran four separate placements of the
+Fusion 2707.1.23 on Windows ran four separate placements of the
 Feather rev B board. For each run I removed the original signal wires and
 vias from a local EAGLE copy, deduplicated contact references, retained
 pours and imported a fresh unsaved document. I ran `RATSNEST;` to initialize
@@ -162,7 +162,7 @@ including rotation and side. Each copy started with zero signal wires and
 vias, the original pours and design rules, and 30 active board outline
 clearance errors.
 
-Each trial used Fusion Insider's `AUTO;` once on all signals. The input
+Each trial used Fusion's `AUTO;` once on all signals. The input
 requested a 5 mil grid. All four job reports recorded **8 mil**, two layers,
 TopRouter, Route and four optimization passes. I ran `RATSNEST;` again and
 checked DRC before reading the results. The table counts only the 37 nets

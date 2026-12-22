@@ -970,7 +970,7 @@ def main():
             return
         setting("Selected", f"{len(only)} ({', '.join(only)})")
 
-    # Fusion's own view through the object API (Insider builds): airwires,
+    # Fusion's own view through the object API (Fusion 2707 and later): airwires,
     # pours, locked parts. None on a build without it - the placer then runs
     # on the MCP read alone, as before.
     live = _read_live(bridge, args.doc)

@@ -65,8 +65,8 @@ baseline screenshot to `C:\tmp\place_before.png` and create
 **Each iteration**
 1. Run `python src/place.py --rotate 90`; parse BEFORE and AFTER airwire from its
    output.
-2. Read the two lines `place.py` prints after its verify step (Insider builds
-   with the object API):
+2. Read the two lines `place.py` prints after its verify step (Fusion 2707
+   and later, with the object API):
    - `Fusion airwires, signal nets: <BEFORE> mm -> <AFTER> mm (model after: …)`
      is Fusion's own ratsnest. It should match the model unless some nets
      already have copper.

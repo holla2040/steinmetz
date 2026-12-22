@@ -81,8 +81,7 @@ Facts here carry one of these labels. Keep them honest when you edit this file.
 This is a preview API. On a build other than the one given with a fact, treat that fact
 as documented at best.
 
-Read `docs/fusion-bridge.md` ("The command API", the object API section for
-2707.1.23) before the first write. Do not re-derive what it records.
+Read `docs/fusion-bridge.md` ("The command API", "The object API") before the first write. Do not re-derive what it records.
 
 ### Known gaps: do not retry, report
 
@@ -196,7 +195,7 @@ the logs they mean; that request is the only time an earlier log is read. Calls 
 2. List what will be deleted. Leave out, and report, any item that something outside the log uses (another
    device set using the symbol or footprint) or that changed since the run. Deleting a saved model file
    can't be undone, so get the user's yes to this list.
-3. In the library, `EDIT` an item that stays, then delete with commands and `library_edit.py` (never `deleteMe()`, see [Changing existing parts](#changing-existing-parts)) in this order: device set, 3D package,
+3. In the library, `EDIT` an item that stays, then delete with `library_edit.py` (`deleteMe()` only for a 3D package, with the guard in [Changing existing parts](#changing-existing-parts)) in this order: device set, 3D package,
    symbol, footprint. Read the lists back: only logged items may be gone. Save the library.
 4. Then the cloud files: close their tabs, `app.data.findFileById(<file ID>)`, check that the name matches
    the log, `deleteMe()`. It fails while the file is open or referenced; report that, don't force it.
@@ -747,7 +746,7 @@ Attribute each error before acting:
 
 Change **only what you created in this run**. Fix the footprint in place where you can, because the 3D
 model is already attached to it: then re-check from step 3, and repeat the model-to-pad checks of step 6 if
-a pad moved or changed size. If it has to be rebuilt, delete with `library_edit.py` (never `deleteMe()`; a footprint with a 3D model can't be deleted, so give the rebuilt one a new name) in the order device set,
+a pad moved or changed size. If it has to be rebuilt, delete with `library_edit.py` (`deleteMe()` only for the 3D package, with the guard in [Changing existing parts](#changing-existing-parts); if the 3D package won't go, neither will its footprint, so give the rebuilt one a new name) in the order device set,
 3D package, symbol, package, delete the old model's file as in step 9, and redo steps 3 to 6. `deleteMe()`
 is refused for an item that is in use or open in the editor (documented), so `EDIT` another item first.
 Log every deletion and new item.
@@ -802,12 +801,22 @@ version went up and `isModified` is False. Making a 3D model needs a saved libra
 | `package_model.py` | 3D bodies from datasheet sizes: two-pin parts, gull-wing ICs (two or four sides, exposed pad), DFNs, or any boxes, cylinders and spheres |
 | `model_ui.sh` | the dialogs around a new 3D model |
 
-Use `library_edit.py` for every delete and every footprint change. **Never call `deleteMe()` on a device, a version or a 3D model**: it can return True and
-delete a footprint that is in use (4 times on 2707.1.23, 2026-12-16). **Never `REMOVE '<name>.p3d'`**: it crashed Fusion. So an old 3D model can't be
-removed, nor the footprint it hangs on; rename that footprint to `OLD-DO-NOT-USE-<name>` and say in its description what replaced it. New names can't
-contain parentheses.
+Use `library_edit.py` for every delete and every footprint change. New names can't contain parentheses.
 
-**Never read every pin of a whole library in one call.** It hung Fusion. Read names for all, pins only for the devices you change.
+**Until the delete bugs are fixed** (seen on 2707.1.23 and 2707.1.38). "Untried" below means it should work but has not been run here yet.
+Drop this section only when a fixed build has been checked on a copy.
+
+| To do | Do this | Never |
+|---|---|---|
+| Delete a 3D model | Untried: `m = [x for x in lib.packages3d if x.name == '<name>'][0]; m.deleteMe()`. Only with the guard below | `REMOVE '<name>.p3d';`: it crashes Fusion |
+| Delete a device set | `library_edit.py delete-device`, which sends `SET CONFIRM YES;`, `REMOVE '<name>.dev';`, `SET CONFIRM OFF;` through `executeCommands` | `DeviceSet.deleteMe()`: it can delete something else |
+| Delete one version of a device | `library_edit.py move` does it with `PACKAGE -<version>;` in the open device (worked here). Otherwise delete it by hand in the Device editor | `Device.deleteMe()`: it returns True and the version stays |
+| Read many pin connections | Untried: export the library and read the connections from the XML: `opts = lib.exportManager.createEagleLbrExportOptions('<path>.lbr'); lib.exportManager.execute(opts)` | `contactsOfPin` over the whole library: it froze Fusion for 5 minutes. Use it only for the devices you change, one per call |
+
+- **Guard for any `deleteMe()`:** the first one after Fusion starts deleted an unrelated footprint in 4 of 4 sessions (2026-12-18), so spend it on a test copy of the
+  library, never on the real one. Then delete one object per call.
+- **`True` proves nothing.** Compare the whole library after every delete. If anything but the target changed, stop, and close without saving.
+- If a 3D model can't be removed, neither can its footprint: rename that to `OLD-DO-NOT-USE-<name>` and say in its description what replaced it.
 
 **Which way round, for JLCPCB.** Two-pin diodes and LEDs: cathode on the left at 0 degrees. Confirmed in JLC's preview for two of them; they need no correction.
 **ICs: pin 1 at the upper left at 0 degrees, always,** counting down the left side (IPC-7351B, IEC 61188-7 level A). Pin 1 in the middle of a side goes to the top centre.

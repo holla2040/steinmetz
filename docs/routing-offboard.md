@@ -78,7 +78,7 @@ The main table counts active errors after routing, excluding approved findings, 
 
 ## Procedure and limits
 
-- Windows, Fusion Insider 2707.1.38. Each trial imported a disposable EAGLE copy from the off-board gallery. The original placement kept the designer's part coordinates. Both copies retained the same contacts, polygons and rules. The experiment removed existing signal wires and vias. It does not compare against the designer's finished routing.
+- Windows, Fusion 2707.1.38. Each trial imported a disposable EAGLE copy from the off-board gallery. The original placement kept the designer's part coordinates. Both copies retained the same contacts, polygons and rules. The experiment removed existing signal wires and vias. It does not compare against the designer's finished routing.
 - Check position, angle, side and lock flags against each input, recalculate polygons with `RATSNEST;` and run DRC. Run `AUTO;` once through `Electron.run`, export the raw result, then recalculate and run DRC again. Use the live connectivity after that check, even when the router reports 100%. No manual repairs or rerolls.
 - Verify placements are unchanged and count each signal's vias and trace centerlines against the exported board, including inner copper layers and arcs. Exclude vertical via travel and polygon area. The workflow closes only its own unsaved scratch document after measurement.
 - A [separate MAX31865 pilot](fusion-auto-undo.md) encountered an undo warning through the preview command API. The comparison excludes the pilot. No changes to production designs or cloud files were required.

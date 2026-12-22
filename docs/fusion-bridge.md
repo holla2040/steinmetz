@@ -124,9 +124,9 @@ Coordinates are returned in the document's active unit, reported as
 
 ## The write path — driving the EAGLE command line
 
-The Electronics **object** API was read-only in the production build tested
-here (2026-06-30); Fusion Insider 2707.0.73 adds setters and a batch command
-API — see "The command API (Insider builds)" below. Without those, the writable
+The Electronics **object** API was read-only in the build tested
+here (2026-06-30); Fusion 2707 adds setters and a batch command
+API — see "The command API (Fusion 2707 and later)" below. Without those, the writable
 channel is the **EAGLE command interpreter**, reached by running Python in Fusion via
 `fusion_mcp_execute` and wrapping each command in **`Electron.run "…"`**:
 
@@ -156,9 +156,9 @@ def run(_context):
 Commands that work this way include `MOVE`, `ROTATE`, `VALUE`, `CHANGE PACKAGE`,
 `ATTRIBUTE`, `EXPORT`, and `script <file>`.
 
-### The command API (Insider builds)
+### The command API (Fusion 2707 and later)
 
-Fusion Insider 2707.0.73 adds a preview API that replaces `Electron.run` for
+Fusion 2707 adds a preview API that replaces `Electron.run` for
 batches: `Board` / `Schematic` / `Library` (all `adsk.electron.EcadDrawing`)
 have `createCommandInput()` and `executeCommands(input)`.
 
@@ -236,12 +236,12 @@ def run(_context):
   so semantics match `Electron.run`) and returns the results under
   `"commands"`; `check=True` raises on any failed command.
   `STEINMETZ_LEGACY_WRITE=1` forces `Electron.run`.
-- **Preview API** ("may change in future releases"). Production builds without
+- **Preview API** ("may change in future releases"). Older builds without
   it keep working through the `Electron.run` fallback.
 
-### The object API on Insider 2707.1.23
+### The object API (Fusion 2707 and later)
 
-2707.1.23 adds object-API calls for the things steinmetz used to do through
+Fusion 2707 also adds object-API calls for the things steinmetz used to do through
 command strings or could not do at all: airwires, DRC, routing, pours, part
 and net creation, exports, library search. This section is what the
 steinmetz code relies on. Everything is a **preview API** ("may change in
@@ -384,9 +384,9 @@ The bridge cannot answer it, and the answer decides whether the recovery file
 is deleted, so it is a person's call. After a crash, have a person restart
 Fusion; do not reopen documents from a script.
 
-### Schematic auto-routing — `NETROUTE` (Insider builds)
+### Schematic auto-routing — `NETROUTE` (recent builds)
 
-Recent Insider builds add `NETROUTE`, a schematic **auto-router by pin
+Recent Fusion builds add `NETROUTE`, a schematic **auto-router by pin
 reference** — no more computing wire coordinates to connect pins. Run it from
 the schematic command line or through `Electron.run` like any other command.
 
@@ -409,11 +409,10 @@ NETROUTE P 3 X1 2 X2 2 X3 2;                        # pin 2 of X1–X3
   NETROUTE** — `Electron.run "SET CONFIRM YES;NETROUTE N 2 D1 C Q9 D;"`. A
   separate `SET CONFIRM YES;` call does **not** suppress the *"Merge net
   segment 'N$nn' into net '<NAME>'?"* modal (each NETROUTE then queues one,
-  and a human must click Yes on each). The same-string form came from
-  Autodesk support and was A/B-verified on 2026-08-26: on the identical
+  and a human must click Yes on each). The same-string form was
+  A/B-verified on 2026-08-26: on the identical
   merge, in the same session, the bare NETROUTE prompted and the same-string
-  form ran silent with the merge applied. Both the separate-call gap and the
-  hidden-dialog block below are under investigation at Autodesk.
+  form ran silent with the merge applied.
 - **The merge modal only fires on a true merge.** Routing a *virgin* pin to a
   pin on a named net attaches it directly — no anonymous segment exists, so
   no prompt, with or without `SET CONFIRM`. The prompt appears only when an

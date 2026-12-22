@@ -7,7 +7,7 @@ clearance errors remain. This is a routing experiment, unsuitable for fabricatio
 I started with the [escape placement](placement-strategies.md#fusion-autorouting)
 of Limor Fried / Adafruit Industries' Feather 32u4 Basic Rev B. I kept the
 original board outline, pours, 8 mil trace and clearance rules, 15.5 mil drill
-minimum and all net assignments. Fusion Insider 2707.1.38 on Windows checked
+minimum and all net assignments. Fusion 2707.1.38 on Windows checked
 the boards. The exported result has the same contact references on all 80
 signals as the input. Only the 37 signals with multiple contacts need routing.
 

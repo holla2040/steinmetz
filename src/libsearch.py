@@ -5,7 +5,7 @@
     steinmetz libsearch LED --in-design            # only libraries this design uses
     steinmetz libsearch --sql "SELECT library, component, device FROM components_v1 WHERE component LIKE 'R-%'"
 
-Uses ``LibraryManager.search`` / ``executeQuery`` (measured on Fusion Insider
+Uses ``LibraryManager.search`` / ``executeQuery`` (measured on Fusion
 2707.1.23: 16-230 ms a search, 1-70 ms a query, 443 libraries indexed). Each
 hit prints its ``ref``, which is what ``schematic.add_parts`` places.
 

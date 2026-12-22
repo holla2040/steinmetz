@@ -1,6 +1,6 @@
 # Fusion Electronics undo warning after AUTO on an imported board
 
-Local draft for Autodesk Insider, 20 December 2026. Windows, Fusion Insider 2707.1.38.
+20 December 2026. Windows, Fusion 2707.1.38.
 
 ## How to reproduce
 
@@ -15,7 +15,7 @@ The command reported success (status 0, no messages). Fusion Electronics display
 
 The router reported 100% on an 8 mil grid and two layers after 46 seconds. After recalculation the board had five GND airwires, 61 active acute-angle errors, 209.833 mm of signal traces and six vias. The remaining GND connections may reflect polygon refill. Their relationship to the undo warning is unknown. We have no confirmation of file corruption.
 
-Expected behavior is a completed command that leaves the editor responsive, with any problems returned to the caller. Please check undo handling when the autorouter completes through the command API.
+Expected behavior is a completed command that leaves the editor responsive, with any problems returned to the caller.
 
 Local evidence is under `output/routing-offboard/max31865-input.*`. The input board, router report, raw and recalculated exports, and before/after measurements are separate files. Review and remove local paths and document identifiers before sharing any logs.
 

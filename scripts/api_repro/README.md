@@ -1,7 +1,7 @@
-# Reproducing Fusion Electronics API problems for Autodesk
+# Reproducing Fusion Electronics API problems
 
-Use this when filing or answering a Fusion Insider problem report. A report should come with what
-Autodesk needs to see the problem themselves: the library or design it happened in, the exact
+Use this when reporting a Fusion problem. A report should come with what the reader needs to
+see the problem themselves: the library or design it happened in, the exact
 script, and a log of what the call returned and what it changed.
 
 ## Rules
@@ -14,7 +14,7 @@ script, and a log of what the call returned and what it changed.
 - **Report what happened, not what we remember.** If a claim doesn't reproduce, say so in the reply.
   Count the tries: "once in 16" is a finding; "it deletes the wrong item" without the count is not.
 - **Save everything before a test that may crash** (REMOVE of a 3D model, large reads). If Fusion
-  crashes, send the crash report with the PR number in its description.
+  crashes, send the crash report with the report's number in its description.
 
 ## Files
 
@@ -29,10 +29,10 @@ Tests: `deviceset` (`DeviceSet.deleteMe()`), `device` (`Device.deleteMe()`), `pa
 device so a freeze shows where it stopped).
 
 ```
-python scripts/insider_repro/run_repro.py --lib COPY --file-id URN reset
-python scripts/insider_repro/run_repro.py --lib COPY deviceset CONN-ZIERICK1286
-python scripts/insider_repro/run_repro.py --lib COPY device C -0201
-python scripts/insider_repro/run_repro.py --lib COPY pins 0
+python scripts/api_repro/run_repro.py --lib COPY --file-id URN reset
+python scripts/api_repro/run_repro.py --lib COPY deviceset CONN-ZIERICK1286
+python scripts/api_repro/run_repro.py --lib COPY device C -0201
+python scripts/api_repro/run_repro.py --lib COPY pins 0
 ```
 
 ## What to attach to the report
@@ -41,4 +41,4 @@ python scripts/insider_repro/run_repro.py --lib COPY pins 0
 2. `lib_api_repro.py` and the JSON logs of every run, failed and correct ones.
 3. A short results table: claim, tries, outcome, log file.
 4. Fusion's diagnostic logs from the session (Help > Support and Diagnostics > Diagnostic Log Files).
-5. For a crash: the crash report sent from Autodesk's own dialog, with the PR number in it.
+5. For a crash: the crash report sent from Autodesk's own dialog, with the report's number in it.

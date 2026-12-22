@@ -7,7 +7,7 @@
 
 Uses ``Board.runDrc()`` with **no rules file** (a file argument would replace
 the board's design rules). The check takes 0.02-0.24 s, opens no dialog and
-does not mark the document modified (measured on Fusion Insider 2707.1.23).
+does not mark the document modified (measured on Fusion 2707.1.23).
 
 Fusion's DRC errors carry a position and a layer but no net or part names, so
 each error is attributed to the nearest part by position: the distance from

@@ -50,19 +50,19 @@ running Fusion Electronics session, in both directions.
   first built on, but the EAGLE command interpreter is reachable over the same
   endpoint via `Electron.run`, so `MOVE` / `ROTATE` / `VALUE` /
   `CHANGE PACKAGE` / `ATTRIBUTE` / `script …` all run headlessly. Fusion
-  Insider 2707.0.73 adds setters and a batch command API
+  2707 adds setters and a batch command API
   (`EcadDrawing.executeCommands`); Steinmetz uses that when present.
 
 > **The write path is a workaround.** As of **2026-06-30** the Autodesk Fusion
-> Electronics API was **read-only** in the production build tested here.
+> Electronics API was **read-only** in the build tested here.
 > Driving the EAGLE command line (`.scr` / `Electron.run`) is how Steinmetz
-> writes there — a deliberate stopgap. **Fusion Insider 2707.0.73** (tested
-> 2026-10-30) adds setters on most `adsk.electron` objects and
+> writes there — a deliberate stopgap. **Fusion 2707** (the public
+> release is 2707.1.38) adds setters on most `adsk.electron` objects and
 > `executeCommands`, which runs the same EAGLE commands with a status per
 > command; `src/bridge.py` uses it when present and falls back to
 > `Electron.run` otherwise, with no change to the tools built on top. See
-> [`docs/fusion-bridge.md`](docs/fusion-bridge.md) → "The command API (Insider
-> builds)".
+> [`docs/fusion-bridge.md`](docs/fusion-bridge.md) → "The command API (Fusion
+> 2707 and later)".
 
 On top of that base, tools get added — placement, swaps, checks, exports. The
 first proof of concept is a minimal-airwire **parts placer** that reads a live
@@ -134,7 +134,7 @@ flowchart LR
 | `src/selection.py` | Read the user's live selection over the bridge — GROUP-select parts in Fusion and a ULP (`ingroup()`) captures their refs. The "what's selected" layer. |
 | `src/place.py` | **Tool:** minimal-airwire placement of the **selected** parts (everything else frozen) — chooses position and rotation jointly, snaps origins to a live Fusion-derived grid, legalizes against component-exclude regions, writes `ROTATE`/`MOVE`s back, verifies. Methodology + before/after: [docs/PLACE.md](docs/PLACE.md). |
 | `src/placevec.py` | The placer's numpy engine — the optimization loops, batched (seconds instead of minutes; even `--rotate 1` is tractable). The scalar methods on `Placer` remain the readable spec. How and why: [docs/PLACE-VECTOR.md](docs/PLACE-VECTOR.md). |
-| `src/boardapi.py` | What only the object API has (Insider 2707.1.23): Fusion's own airwires, pours per net, routed length, lock state, `Board.runDrc()`, exact pad geometry. Millimetres out; read-only apart from running DRC. |
+| `src/boardapi.py` | What only the object API has (Fusion 2707 and later): Fusion's own airwires, pours per net, routed length, lock state, `Board.runDrc()`, exact pad geometry. Millimetres out; read-only apart from running DRC. |
 | `src/drc.py` | **Tool:** `steinmetz drc` — run Fusion's DRC (never with a rules file) and attribute each error to the nearest part. The legality check `place.py` runs after it writes. |
 | `src/airwires.py` | **Tool:** `steinmetz airwires` — Fusion's airwires next to the placer's MST model, per net (read-only). |
 | `src/route.py` | **Tool:** `steinmetz route` — draw short same-layer airwires with `routeAirWires`, DRC-check each one, take it out again with `RIPUP` if DRC objects. A draw-and-check loop, not a router. |
@@ -156,7 +156,7 @@ flowchart LR
 | `docs/library-migration.md`, `docs/library-migration.json` | What changed in the `holla` library (names, pads, diode direction, origins) and how to move an older design over. |
 | `docs/jlcpcb-limits.md`, `docs/pcbway-limits.md` | Board maker limits as ERC, DRC and assembly values for Fusion. The PCBWay page has had no independent check, and its `.dru` lines have not been loaded in Fusion. |
 | `docs/component-zero-orientation-*` | Research on which way a footprint should face at 0 degrees: the standards, and what board houses and libraries do. |
-| `docs/todo.md`, `docs/autodesk-insider.md` | Open work on the `holla` library, and gaps in the Fusion API to report to Autodesk. |
+| `docs/todo.md`, `docs/fusion-api-gaps.md` | Open work on the `holla` library, and gaps in the Fusion API. |
 | `.claude/skills/fusion-library-part/` | Claude Code skill for making and changing library parts. See [Library parts](#library-parts). |
 | `examples/` | `read_design.py` (read + summarize), `run_command.py` (prove the write path). |
 
@@ -269,7 +269,7 @@ optimizes in ~2 s on the numpy engine (was ~3.5 min scalar). Next up: swaps,
 inventory checks, exports.
 
 The `holla` library (an EAGLE library about 20 years old) has been cleaned up with the
-library-part skill on Fusion Insider 2707.1.23. It is at version 908: 413 devices and
+library-part skill on Fusion 2707. It is at version 908: 413 devices and
 610 footprints, with no broken parts. ICs have pin 1 at the upper left, SOTs and
 DPAKs at the lower left, diodes their cathode on the left, and footprint origins sit in
 the middle of the pads. 244 device versions have a 3D model, up from 163. The

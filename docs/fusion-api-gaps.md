@@ -1,7 +1,7 @@
-# Things to post to Autodesk Insider
+# Gaps in the Fusion Electronics API
 
 Where the Fusion Electronics API stops short and a library job has to be done by hand, or by driving the mouse. Seen on Fusion 2707.1.23 unless noted.
-Nothing here has been posted yet. Check each one again on the current build before posting.
+Check each one again on the current build before relying on it.
 
 ## Missing from the API
 
@@ -17,7 +17,7 @@ Nothing here has been posted yet. Check each one again on the current build befo
 | **Take a picture of a board or footprint** | `activeViewport` is `None` in the PCB editor | `EXPORT IMAGE` through the command line |
 | **Undo for electronics** | The MCP server's undo does nothing there | `UNDO;` as a command, or reopen the saved version |
 
-## Bugs to report
+## Bugs seen
 
 - **`deleteMe()` on a device, a version or a 3D package can delete a footprint that is in use,** and still return `True`. Seen four times on 2026-12-16.
 - **`REMOVE '<name>.p3d';` crashed Fusion.** So an unused 3D package can't be removed, and neither can the footprint it belongs to.
