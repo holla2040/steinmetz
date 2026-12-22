@@ -90,7 +90,7 @@ def snapped_paths(tree, lines):
             y += r if y < 10 else -r
         for bit, layer in ((1, 1), (2, 16)):
             if mask & bit:
-                terminals[name, *pos, layer] = (x, y)
+                terminals[(name, *pos, layer)] = (x, y)
     grid = {}
     for line in lines:
         name, *coords = line.split()
